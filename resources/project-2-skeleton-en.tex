@@ -1,0 +1,376 @@
+% TeX — Priority 2 article
+% "Election Forecasting as Martingales: Taleb, Ernst--Kendall--Rosenthal,
+%  and the Mexican Election of 2024"
+% English version. Built from the Google Doc draft
+% "Cómo aplicaría estos dos modelos para analizar el..." (6 Nov 2026),
+% with the calibration of 30 Nov 2026 (§4 filled with the calibrated
+% milestone table; §2 updated to the calibrated tail volatility).
+% The Doc's equation objects could not be extracted as text; the
+% formulas marked [reconstructed] below are rebuilt from the demo
+% demos/election_martingales.html (functions talebB / ekrB) and the
+% draft's prose. Check them against the Doc's equations before
+% publishing.
+% ATTRIBUTION FLAG (30 Nov 2026): the draft attributes the Bayesian
+% model to "Ernst, Kendall & Rosenthal (2019)", citing arXiv:1907.01576.
+% That identifier is in fact Aubrey Clayton, "Election predictions are
+% arbitrage-free: response to Taleb" (2019); no paper by Ernst, Kendall
+% and Rosenthal on election forecasting was found. "EKR" is kept as the
+% article's name for the Bayesian model, and the bibliography cites the
+% verified source; see the footnote at the first mention in §3.
+% Standard packages only (plus booktabs for the §4 table).
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{booktabs}
+
+\title{Election Forecasting as Martingales: Taleb, Ernst--Kendall--Rosenthal, and the Mexican Election of 2024}
+\author{Félix Alfonso Camacho Moya}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Applying the mathematical debate between Nassim Taleb (2017) and the
+Bayesian response to Taleb to the 2024 Mexican presidential election
+(2~June 2024) offers an ideal empirical stress test. The race had two
+defining quantitative features --- a wide, remarkably stable polling
+lead, and a hidden correlated polling bias --- and the two frameworks
+read them in opposite ways. The verdict of the article is
+complementary: build the engine with the Bayesian model, audit it with
+Taleb.
+\end{abstract}
+
+Applying the mathematical debate between Nassim Taleb (2017) and
+Ernst, Kendall \& Rosenthal (2019) to the 2024 Mexican Presidential
+Election (held on June 2, 2024) offers an ideal empirical stress test.
+
+That race had two defining quantitative features:
+
+A wide, remarkably stable polling lead: Aggregators like Oraculus
+(Poll of Polls) tracked Claudia Sheinbaum around 56\% to 60\% of
+effective vote intention for nearly nine months, with Xóchitl Gálvez
+between 30\% and 34\% and Jorge Álvarez Máynez around 10\%.
+
+A hidden correlated polling bias: The final official vote (INE
+Cómputos Distritales) delivered 59.76\% for Sheinbaum, 27.45\% for
+Gálvez, and 10.32\% for Máynez. While aggregators got the baseline
+right, individual polls (especially online/IVR trackers vs.\ household
+face-to-face surveys) showed a bitter split prior to election day.
+
+To analyze this race using both frameworks, the electoral system and
+polling data must be translated into stochastic variables.
+
+\section{Translating Mexico's Plurality System into the Underlying Variable}
+
+Unlike the US Electoral College or a two-round runoff, Mexico's
+presidency is won by simple plurality (mayoría relativa) in a single
+round. Because there were three candidates, Sheinbaum did not strictly
+need $50\%$ of the total vote to win; she simply needed more votes
+than Gálvez.
+
+To fit a binary option framework with strike $K$, the underlying
+variable $Y_t$ is defined as Sheinbaum's two-candidate vote share
+against her main challenger:
+% [reconstructed] The Doc's equation here is an equation object;
+% the definition is $Y_t = S_t / (S_t + G_t)$, with $S_t$ and $G_t$
+% the vote shares of Sheinbaum and Gálvez.
+\begin{equation*}
+Y_t = \frac{S_t}{S_t + G_t}.
+\end{equation*}
+
+In December 2023 ($\tau = 0.5$ years to election): With Sheinbaum
+polling near $\sim 58\%$ and Gálvez near $\sim 32\%$ (ignoring the
+third candidate), her two-party share was:
+\begin{equation*}
+Y_t \approx \frac{0.58}{0.58 + 0.32} \approx 0.644 \quad (64.4\%)
+\end{equation*}
+
+Final Result on June 2, 2024 ($\tau = 0$):
+\begin{equation*}
+Y_T = \frac{59.76\%}{59.76\% + 27.45\%} = 0.685 \quad (68.5\%)
+\end{equation*}
+
+Victory Threshold (Strike $K$): $K = 0.5$ (which maps to a shadow
+strike $x_K = 0$).
+
+\section{Applying Model 1: Taleb's Shadow Martingale (arXiv:1703.06351)}
+
+Taleb's approach treats $Y_t$ as a bounded martingale driven by a
+shadow process $X_t$ with uncertainty parameter $\sigma$. Crucially,
+in Taleb's framework, $\sigma$ must capture not only how much voters
+might change their minds, but also structural polling errors and tail
+shocks (e.g., turnout shifts, undeclared voters, campaign scandals).
+
+\subsection{Step-by-Step Calculation (December 2023, $\tau = 0.5$ years)}
+
+Transform $Y_t$ to the Shadow State $X_t$: For $Y_t = 0.644$:
+% [reconstructed] $S(x) = \Phi(\sqrt{2}\,x)$ is the demo's sigmoid;
+% $x_t = S^{-1}(Y_t) = \Phi^{-1}(Y_t)/\sqrt{2}$.
+\begin{equation*}
+x_t = S^{-1}(Y_t) = \frac{\Phi^{-1}(Y_t)}{\sqrt{2}} \approx 0.262.
+\end{equation*}
+
+Calibrate Volatility ($\sigma$): Suppose a forecaster ignores tail
+risk and only measures how much the Oraculus poll average moves from
+week to week. In Mexico 2024, the poll average barely budged
+($\sigma = 0.2$). However, a Talebian risk manager would argue:
+``Wait---in Mexican state elections (like Estado de México 2023) and
+past presidential cycles, systemic polling bias and late turnout
+shifts have historically been huge.'' Thus, Taleb forces a higher
+implied volatility. Calibrated against the historical record of
+final-poll errors in Mexican elections --- 2012, 2018, Estado de
+México 2023 and 2024 itself, where the aggregate final polls missed
+the two-candidate share by 0.04--0.17 in shadow units --- the tail
+volatility is $\sigma_T = 0.40$ (annualized in shadow space; the
+calibration is set out in §4).
+
+Compute the Binary Option Price $B(t, T)$: Using Taleb's closed-form
+formula:
+% [reconstructed] The demo's talebB: $B = \Phi(\sqrt{2}\,x_t /
+% \sqrt{1 - e^{-2\sigma^2\tau}})$.
+\begin{equation*}
+B(t, T) = \Phi\left(\frac{\sqrt{2}\,x_t}{\sqrt{1 - e^{-2\sigma^2\tau}}}\right).
+\end{equation*}
+
+Under Naive Low Volatility ($\sigma = 0.2$):
+\begin{equation*}
+\sqrt{1 - e^{-2(0.04)(0.5)}} = \sqrt{1 - e^{-0.04}} \approx 0.198 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.198}\right) \approx 96.9\%
+\end{equation*}
+
+Under Taleb's Tail-Adjusted Volatility ($\sigma_T = 0.40$):
+\begin{equation*}
+\sqrt{1 - e^{-2(0.16)(0.5)}} = \sqrt{1 - e^{-0.16}} \approx 0.385 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.385}\right) \approx 83.1\%
+\end{equation*}
+
+\subsection{What Taleb's Model Tells Us About Mexico 2024}
+
+Even with a massive 26-point raw polling lead ($64.4\%$ two-party
+share) six months before the election, Taleb's model refuses to give
+Sheinbaum a $98\%+$ probability in December 2023. It caps her
+probability at $83\%$ in December 2023 and $92\%$ in March 2024,
+protecting the forecaster against unmodeled black swans (e.g., a
+sudden coalition collapse, candidate substitution, or massive
+correlated polling failure).
+
+\section{Applying Model 2: Ernst, Kendall \& Rosenthal (Bayesian Martingale)}
+
+Ernst, Kendall \& Rosenthal (2019)\footnote{Attribution under
+verification: the working draft cites arXiv:1907.01576 for this
+construction, but that identifier is Aubrey Clayton,
+``Election predictions are arbitrage-free: response to Taleb''
+(2019); no paper by Ernst, Kendall and Rosenthal on election
+forecasting was found. ``EKR'' is retained here as the article's
+name for the Bayesian model; see the bibliography.}
+argue that constraining $Y_t$ to be a driftless martingale is
+artificial. In Mexican politics, $Y_t$ is not a pure random walk:
+presidential approval (AMLO's high approval rating in 2024) and
+social program transfers act as a structural anchor
+(``fundamentals'') that pulls voter intention back toward an
+equilibrium mean $\theta$.
+
+\subsection{How to Build the EKR Model for Mexico 2024}
+
+Instead of forcing $Y_t$ to be a martingale, EKR lets you specify a
+realistic political science data-generating process for latent vote
+share $X_t$, and decompose uncertainty into two distinct sources:
+
+Mean-Reverting Latent Campaign Dynamics (Ornstein-Uhlenbeck): Let
+the logit or shadow vote $x_t$ revert toward the fundamental
+equilibrium $\theta$ (determined by presidential approval and GDP
+growth):
+% [reconstructed] The demo's ekrB uses $x_t$ mean-reverting with rate
+% $\kappa$ toward $\theta_x = S^{-1}(\theta)$.
+\begin{equation*}
+dx_t = \kappa(\theta - x_t)\,dt + \sigma_C\,dW_t.
+\end{equation*}
+
+In Mexico 2024, $\kappa$ (the strength of partisan
+loyalty/polarization) was very high. Even after the three presidential
+debates in April and May 2024, shocks dissipated quickly and $x_t$
+stayed pinned near $\theta$.
+
+Systematic Correlated Polling Error ($\varepsilon$): This was the
+true story of Mexico 2024. The final outcome ($Y_T$) is the latent
+vote at time $T$ plus an unknown systematic survey bias $\varepsilon$
+that only reveals itself on Election Night when the INE Quick Count
+(Conteo Rápido) is announced:
+\begin{equation*}
+Y_T = X_T + \varepsilon.
+\end{equation*}
+
+\begin{itemize}
+\item House-to-house polls (Enkoll, Buendía \& Márquez, El
+Financiero, Demotecnia) showed Sheinbaum winning by 20--30 points.
+\item Telephone/online polls (Massive Caller, México Elige) claimed
+the race had tightened to a dead heat (or even a Gálvez lead) in May
+2024.
+\end{itemize}
+
+Computing the EKR Martingale Forecast: Under EKR, the forecast
+$B(t, T) = \mathbb{P}(X_T > 0 \mid \mathcal{F}_t)$ is still a 100\%
+rigorous, arbitrage-free martingale, because conditional expectations
+of terminal events are always martingales. Its formula at time $t$
+(given posterior mean $\mu_t$ and total remaining variance $v_t$) is:
+% [reconstructed] The demo's ekrB: $\mu_t = x_t e^{-\kappa\tau} +
+% \theta_x(1 - e^{-\kappa\tau})$, $v_t = \frac{\sigma_C^2}{2\kappa}
+% (1 - e^{-2\kappa\tau}) + \sigma_{\mathrm{bias}}^2$,
+% $B(t,T) = \Phi(\mu_t / \sqrt{v_t})$.
+\begin{equation*}
+B(t, T) = \Phi\left(\frac{\mu_t}{\sqrt{v_t}}\right), \qquad
+\mu_t = x_t e^{-\kappa\tau} + \theta_x(1 - e^{-\kappa\tau}), \qquad
+v_t = \frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau}) + \sigma_{\mathrm{bias}}^2,
+\end{equation*}
+where $\theta_x = S^{-1}(\theta)$ is the fundamental equilibrium in
+shadow units and $\tau = T - t$.
+
+\section{Direct Comparison on the 2024 Mexican Timeline}
+
+Comparing how both models behave at four critical milestones of the
+2024 Mexican campaign illustrates the practical difference:
+
+\begin{table}[ht]
+\centering
+\caption{Win probabilities $B(t, T)$ at four milestones, calibrated
+parameters ($\sigma_T = 0.40$, $\sigma = 0.20$, $\kappa = 2.0$,
+$\theta = 0.66$, $\sigma_C = 0.20$,
+$\sigma_{\mathrm{bias}} = 0.15$). The same quantities are computed
+interactively by the demo on the website
+(\texttt{demos/election\_martingales.html}).}
+\label{tab:milestones}
+\begin{tabular}{lcccc}
+\toprule
+Milestone & $Y$ ($\tau$) & Taleb ($\sigma_T = 0.40$) & Naive ($\sigma = 0.20$) & EKR (calibrated) \\
+\midrule
+Dec 2023 & 0.644 (0.50) & 83.1\% & 96.9\% & 94.4\% \\
+Mar 2024 & 0.650 (0.25) & 91.8\% & 99.7\% & 95.0\% \\
+May 2024 & 0.635 (0.05) & 99.7\% & 100\% & 94.5\% \\
+Close (2 Jun) & 0.635 (0) & 100\% & 100\% & 94.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The parameters in this table are calibrated, not asserted. The naive
+volatility $\sigma = 0.20$ is estimated from the Oraculus
+poll-of-polls itself: the monthly two-candidate share moved by
+0.03--0.06 in shadow units, an annualised volatility of 0.16--0.18,
+about 0.20 allowing for weekly noise smoothed by monthly averaging.
+The tail volatility is estimated from the historical record of
+final-poll errors in Mexican elections --- 2012, 2018, Estado de
+México 2023 and 2024 itself --- where the aggregate final polls
+missed the two-candidate share by 0.04--0.17 in shadow units (mean
+absolute error 0.11). A tail volatility of $\sigma_T = 0.40$ makes
+the worst observed miss a routine event and a twice-as-bad miss a
+$\sim$1.25$\sigma$ event; the asserted 0.75 implies a standard
+deviation of 0.46 at six months out --- four times the historical
+0.12 --- making even the worst observed miss a 0.36$\sigma$ event.
+The EKR parameters are likewise estimated: the bias
+$\sigma_{\mathrm{bias}} = 0.15$ from the spread between polling
+houses (in May 2024 the face-to-face bloc put the two-candidate share
+at 0.65--0.70 while the online/IVR bloc put it at 0.50--0.55), the
+conditional volatility $\sigma_C = 0.20$ from the same monthly
+movements, and the mean-reversion level $\theta = 0.66$ from AMLO's
+approval rating, which averaged 66--68\% through 2023--24.
+
+The table's hinge is the crossing between March and May: in December
+and March the audit is more cautious than the engine (83.1\% against
+94.4\%, then 91.8\% against 95.0\%), but by May the audit has
+overtaken it (99.7\% against 94.5\%). As the election approaches,
+the shadow martingale's uncertainty collapses with the calendar ---
+the denominator $\sqrt{1 - e^{-2\sigma^2\tau}}$ shrinks as
+$\tau \to 0$ --- while the Bayesian engine's uncertainty does not,
+because the bias term $\sigma_{\mathrm{bias}}$ never resolves before
+the ballots are counted. That is the whole difference between the two
+models in one movement: Taleb's caution is calendar weight, EKR's
+confidence is bias weight, and time transfers the weight from one to
+the other. The crossing is robust: for any tail volatility in the
+calibrated range 0.35--0.50 it still falls between March and May.
+
+Two further features deserve notice. First, the EKR column is nearly
+flat --- 94.4\%, 95.0\%, 94.5\% --- because the bias floor dominates
+the denominator at every horizon; the engine was confident from
+December onward, and what the campaign changed was the audit catching
+up. Second, at the close the two models disagree by design: Taleb
+converges to 100\% once $\tau = 0$, the result being known, while EKR
+stops at 94.8\%, because the systematic polling error $\varepsilon$
+is still unresolved until the ballots are counted. One election is
+one realisation, and the final result ($Y_T = 0.685$) does not
+distinguish the models --- it vindicates the audit's caution in
+December and the engine's confidence in May at once.
+
+\section{Practical Takeaways: Which Model Should You Use?}
+
+If you are building or auditing an election forecast for a real race
+like Mexico 2024, the two papers play complementary roles:
+
+Use EKR (2019) to build the engine: Political processes in Mexico
+have strong structural drift and mean reversion (party ID, social
+demographics, approval ratings). EKR proves you do not have to throw
+away Bayesian state-space models (like Oraculus or
+Economist/FiveThirtyEight architectures) to avoid arbitrage. However,
+notice the denominator in the EKR equation above: even at
+$\tau \approx 0$ (the day before the election), the variance does
+not drop to zero because $\sigma_{\mathrm{bias}}$ (systematic
+polling error across all pollsters) remains unresolved until actual
+ballots are counted.
+
+Use Taleb (2017) as a Risk \& Arbitrage Audit (Sanity Check): During
+May 2024, certain commentators and prediction markets reacted sharply
+to daily tracker polls from Massive Caller that showed the race
+tightening by 10+ points in a week. Taleb's framework immediately
+exposes the mathematical contradiction: if the underlying voter
+preference truly had a volatility $\sigma$ capable of moving 10
+points a week, then the probability of victory could never swing from
+90\% to 50\%---it would have been crushed near 50--60\% the entire
+time. Any forecaster whose published probability swings wildly on a
+single poll while claiming high confidence is violating the martingale
+condition.
+
+\section{Conclusion}
+% New: from the 26 Nov 2026 improvement suggestions (the demo's
+% "La lección de México"). One paragraph; the article's §4 already
+% carries the substance.
+
+One election is one realisation, and the final result does not
+distinguish the models: both readings are consistent with
+$Y_T = 0.685$. What the comparison does distinguish is the source of
+the uncertainty. Taleb's caution is calendar weight: while time
+remains, the shadow martingale refuses to be confident, and its
+confidence arrives only as the calendar runs out. EKR's confidence is
+bias weight: the engine was confident from December onward because
+the fundamentals were stable, and its confidence is capped at every
+horizon by the bias term that no poll can resolve. The useful reading
+is the complementary one: build the engine with EKR, audit it with
+Taleb --- and distrust any forecast whose published probability swings
+wildly on a single poll while claiming high confidence, because that
+swing is itself the martingale violation.
+
+\begin{thebibliography}{9}
+
+\bibitem{taleb2017} Nassim Nicholas Taleb, \textit{Election
+Predictions as Martingales: An Arbitrage Approach},
+arXiv:1703.06351 (2017).
+
+\bibitem{clayton2019} Aubrey Clayton, \textit{Election predictions
+are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
+% The draft cites this identifier as "Ernst, Kendall \& Rosenthal
+% (2019)"; that attribution could not be verified (see the header
+% comment and the footnote in §3).
+
+\bibitem{ine2024} Instituto Nacional Electoral, \textit{Cómputos
+Distritales 2024}, 2 June 2024.
+
+\bibitem{oraculus} Oraculus, \textit{Poll of Polls: Mexico 2024},
+online aggregator.
+
+\end{thebibliography}
+
+\end{document}

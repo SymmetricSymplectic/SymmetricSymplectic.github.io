@@ -1,0 +1,399 @@
+% TeX — artículo de la prioridad 2
+% «El pronóstico electoral como martingala: Taleb, Ernst--Kendall--Rosenthal
+%  y la elección mexicana de 2024»
+% Versión en español. Construida a partir del borrador en Google Doc
+% «Cómo aplicaría estos dos modelos para analizar el...» (6 nov 2026),
+% con la calibración del 30 nov 2026 (§4 completada con la tabla
+% calibrada de hitos; §2 actualizada a la volatilidad de cola calibrada).
+% Los objetos de ecuación del Doc no pudieron extraerse como texto; las
+% fórmulas marcadas [reconstruido] abajo se reconstruyeron a partir de
+% la demostración demos/election_martingales.html (funciones talebB /
+% ekrB) y de la prosa del borrador. Verificarlas contra las ecuaciones
+% del Doc antes de publicar.
+% BANDERA DE ATRIBUCIÓN (30 nov 2026): el borrador atribuye el modelo
+% bayesiano a «Ernst, Kendall & Rosenthal (2019)», citando
+% arXiv:1907.01576. Ese identificador es en realidad Aubrey Clayton,
+% «Election predictions are arbitrage-free: response to Taleb» (2019);
+% no se encontró ningún artículo de Ernst, Kendall y Rosenthal sobre
+% pronóstico electoral. «EKR» se conserva como el nombre del artículo
+% para el modelo bayesiano, y la bibliografía cita la fuente verificada;
+% véase la nota al pie en la primera mención en §3.
+% Solo paquetes estándar (más booktabs para la tabla de §4).
+
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{csquotes}
+\usepackage{booktabs}
+
+\title{El pronóstico electoral como martingala: Taleb, Ernst--Kendall--Rosenthal y la elección mexicana de 2024}
+\author{Félix Alfonso Camacho Moya}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Aplicar el debate matemático entre Nassim Taleb (2017) y la respuesta
+bayesiana a Taleb a la elección presidencial mexicana de 2024
+(2~de junio de 2024) ofrece una prueba empírica ideal. La contienda
+tuvo dos rasgos cuantitativos definitorios --- una ventaja amplia y
+notablemente estable en las encuestas, y un sesgo oculto y
+correlacionado en las encuestas --- y los dos marcos los leen de
+maneras opuestas. El veredicto del artículo es complementario: la
+lectura útil es construir con EKR y auditar con Taleb.
+\end{abstract}
+
+Aplicar el debate matemático entre Nassim Taleb (2017) y
+Ernst, Kendall \& Rosenthal (2019) a la elección presidencial mexicana
+de 2024 (celebrada el 2 de junio de 2024) ofrece una prueba empírica
+ideal.
+
+Esa contienda tuvo dos rasgos cuantitativos definitorios:
+
+Una ventaja amplia y notablemente estable en las encuestas:
+agregadores como Oraculus (Poll of Polls) registraron a Claudia
+Sheinbaum alrededor del 56\% al 60\% de la intención efectiva de voto
+durante casi nueve meses, con Xóchitl Gálvez entre el 30\% y el 34\%
+y Jorge Álvarez Máynez alrededor del 10\%.
+
+Un sesgo oculto y correlacionado en las encuestas: el voto final
+oficial (cómputos distritales del INE) dio 59.76\% a Sheinbaum,
+27.45\% a Gálvez y 10.32\% a Máynez. Aunque los agregadores acertaron
+la línea base, las encuestas individuales (en especial las de
+seguimiento telefónico y en línea (IVR) frente a las encuestas
+domiciliarias cara a cara) mostraron una división amarga antes del día
+de la elección.
+
+Para analizar esta contienda con ambos marcos, el sistema electoral y
+los datos de las encuestas deben traducirse a variables estocásticas.
+
+\section{Traducción del sistema de mayoría relativa de México a la variable subyacente}
+
+A diferencia del Colegio Electoral de Estados Unidos o de una segunda
+vuelta, la presidencia de México se gana por mayoría relativa simple
+en una sola vuelta. Como había tres candidatos, Sheinbaum no
+necesitaba estrictamente el $50\%$ del voto total para ganar;
+simplemente necesitaba más votos que Gálvez.
+
+Para ajustarse a un marco de opciones binarias con precio de ejercicio
+$K$, la variable subyacente $Y_t$ se define como la proporción de
+voto a dos candidatos de Sheinbaum frente a su principal contendiente:
+% [reconstruido] La ecuación del Doc aquí es un objeto de ecuación;
+% la definición es $Y_t = S_t / (S_t + G_t)$, donde $S_t$ y $G_t$
+% son las proporciones de voto de Sheinbaum y Gálvez.
+\begin{equation*}
+Y_t = \frac{S_t}{S_t + G_t}.
+\end{equation*}
+
+En diciembre de 2023 ($\tau = 0.5$ años hasta la elección): con
+Sheinbaum cerca del $\sim 58\%$ en las encuestas y Gálvez cerca del
+$\sim 32\%$ (ignorando al tercer candidato), su proporción a dos
+candidatos era:
+\begin{equation*}
+Y_t \approx \frac{0.58}{0.58 + 0.32} \approx 0.644 \quad (64.4\%)
+\end{equation*}
+
+Resultado final el 2 de junio de 2024 ($\tau = 0$):
+\begin{equation*}
+Y_T = \frac{59.76\%}{59.76\% + 27.45\%} = 0.685 \quad (68.5\%)
+\end{equation*}
+
+Umbral de victoria (precio de ejercicio $K$): $K = 0.5$ (que
+corresponde a un strike sombra $x_K = 0$).
+
+\section{Aplicación del modelo 1: la martingala sombra de Taleb (arXiv:1703.06351)}
+
+El enfoque de Taleb trata $Y_t$ como una martingala acotada impulsada
+por un proceso sombra $X_t$ con parámetro de incertidumbre $\sigma$.
+Crucialmente, en el marco de Taleb, $\sigma$ debe capturar no solo
+cuánto podrían cambiar de opinión los votantes, sino también los
+errores estructurales de las encuestas y los choques de cola (por
+ejemplo, cambios en la participación, votantes no declarados,
+escándalos de campaña).
+
+\subsection{Cálculo paso a paso (diciembre de 2023, $\tau = 0.5$ años)}
+
+Transformar $Y_t$ al estado sombra $X_t$: para $Y_t = 0.644$:
+% [reconstruido] $S(x) = \Phi(\sqrt{2}\,x)$ es la sigmoide de la
+% demostración; $x_t = S^{-1}(Y_t) = \Phi^{-1}(Y_t)/\sqrt{2}$.
+\begin{equation*}
+x_t = S^{-1}(Y_t) = \frac{\Phi^{-1}(Y_t)}{\sqrt{2}} \approx 0.262.
+\end{equation*}
+
+Calibrar la volatilidad ($\sigma$): supongamos que un pronosticador
+ignora el riesgo de cola y solo mide cuánto se mueve el promedio de
+encuestas de Oraculus de semana a semana. En México 2024, el promedio
+de encuestas apenas se movió ($\sigma = 0.2$). Sin embargo, un gestor
+de riesgos talebiano argumentaría: «Esperen---en elecciones estatales
+mexicanas (como la del Estado de México 2023) y en ciclos
+presidenciales pasados, el sesgo sistemático de las encuestas y los
+cambios tardíos en la participación han sido históricamente enormes».
+Así, Taleb impone una volatilidad implícita mayor. Calibrada contra
+el registro histórico de errores de las encuestas finales en
+elecciones mexicanas --- 2012, 2018, Estado de México 2023 y la propia
+2024, donde las encuestas finales agregadas erraron la proporción a
+dos candidatos por 0.04--0.17 en unidades sombra --- la volatilidad
+de cola es $\sigma_T = 0.40$ (anualizada en el espacio sombra; la
+calibración se expone en §4).
+
+Calcular el precio de la opción binaria $B(t, T)$: con la fórmula
+cerrada de Taleb:
+% [reconstruido] La función talebB de la demostración:
+% $B = \Phi(\sqrt{2}\,x_t / \sqrt{1 - e^{-2\sigma^2\tau}})$.
+\begin{equation*}
+B(t, T) = \Phi\left(\frac{\sqrt{2}\,x_t}{\sqrt{1 - e^{-2\sigma^2\tau}}}\right).
+\end{equation*}
+
+Con volatilidad ingenua baja ($\sigma = 0.2$):
+\begin{equation*}
+\sqrt{1 - e^{-2(0.04)(0.5)}} = \sqrt{1 - e^{-0.04}} \approx 0.198 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.198}\right) \approx 96.9\%
+\end{equation*}
+
+Con la volatilidad de Taleb ajustada por cola ($\sigma_T = 0.40$):
+\begin{equation*}
+\sqrt{1 - e^{-2(0.16)(0.5)}} = \sqrt{1 - e^{-0.16}} \approx 0.385 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.385}\right) \approx 83.1\%
+\end{equation*}
+
+\subsection{Qué nos dice el modelo de Taleb sobre México 2024}
+
+Incluso con una enorme ventaja bruta de 26 puntos en las encuestas
+(proporción a dos candidatos del $64.4\%$) seis meses antes de la
+elección, el modelo de Taleb se niega a dar a Sheinbaum una
+probabilidad de $98\%+$ en diciembre de 2023. Limita su probabilidad
+al $83\%$ en diciembre de 2023 y al $92\%$ en marzo de 2024,
+protegiendo al pronosticador contra cisnes negros no modelados (por
+ejemplo, un colapso repentino de una coalición, la sustitución de un
+candidato o una falla masiva y correlacionada de las encuestas).
+
+\section{Aplicación del modelo 2: Ernst, Kendall \& Rosenthal (martingala bayesiana)}
+
+Ernst, Kendall \& Rosenthal (2019)\footnote{Atribución en
+verificación: el borrador de trabajo cita arXiv:1907.01576 para esta
+construcción, pero ese identificador es Aubrey Clayton,
+«Election predictions are arbitrage-free: response to Taleb»
+(2019); no se encontró ningún artículo de Ernst, Kendall y Rosenthal
+sobre pronóstico electoral. «EKR» se conserva aquí como el nombre del
+artículo para el modelo bayesiano; véase la bibliografía.}
+sostienen que restringir $Y_t$ a ser una martingala sin deriva es
+artificial. En la política mexicana, $Y_t$ no es un paseo aleatorio
+puro: la aprobación presidencial (la alta aprobación de AMLO en 2024)
+y las transferencias de programas sociales actúan como un ancla
+estructural («fundamentos») que devuelve la intención de voto hacia
+una media de equilibrio $\theta$.
+
+\subsection{Cómo construir el modelo EKR para México 2024}
+
+En lugar de forzar a $Y_t$ a ser una martingala, EKR permite
+especificar un proceso generador de datos realista, de ciencia
+política, para la proporción de voto latente $X_t$, y descomponer la
+incertidumbre en dos fuentes distintas:
+
+Dinámica latente de campaña con reversión a la media
+(Ornstein-Uhlenbeck): el voto logit o sombra $x_t$ revierte hacia el
+equilibrio fundamental $\theta$ (determinado por la aprobación
+presidencial y el crecimiento del PIB):
+% [reconstruido] La función ekrB de la demostración usa $x_t$ con
+% reversión a la media a tasa $\kappa$ hacia $\theta_x = S^{-1}(\theta)$.
+\begin{equation*}
+dx_t = \kappa(\theta - x_t)\,dt + \sigma_C\,dW_t.
+\end{equation*}
+
+En México 2024, $\kappa$ (la fuerza de la lealtad partidista /
+polarización) era muy alta. Incluso después de los tres debates
+presidenciales de abril y mayo de 2024, los choques se disiparon
+rápidamente y $x_t$ se mantuvo fija cerca de $\theta$.
+
+Error sistemático correlacionado de las encuestas ($\varepsilon$):
+esta fue la verdadera historia de México 2024. El resultado final
+($Y_T$) es el voto latente en el momento $T$ más un sesgo sistemático
+desconocido de las encuestas $\varepsilon$ que solo se revela en la
+noche de la elección, cuando se anuncia el conteo rápido del INE:
+\begin{equation*}
+Y_T = X_T + \varepsilon.
+\end{equation*}
+
+\begin{itemize}
+\item Las encuestas casa por casa (Enkoll, Buendía \& Márquez, El
+Financiero, Demotecnia) mostraban a Sheinbaum ganando por 20--30 puntos.
+\item Las encuestas telefónicas y en línea (Massive Caller, México
+Elige) afirmaban que la contienda se había estrechado hasta un empate
+técnico (o incluso una ventaja de Gálvez) en mayo de 2024.
+\end{itemize}
+
+Cálculo del pronóstico martingala EKR: con EKR, el pronóstico
+$B(t, T) = \mathbb{P}(X_T > 0 \mid \mathcal{F}_t)$ sigue siendo una
+martingala 100\% rigurosa y libre de arbitraje, porque las esperanzas
+condicionales de eventos terminales siempre son martingalas. Su
+fórmula en el momento $t$ (dadas la media posterior $\mu_t$ y la
+varianza total restante $v_t$) es:
+% [reconstruido] La función ekrB de la demostración:
+% $\mu_t = x_t e^{-\kappa\tau} + \theta_x(1 - e^{-\kappa\tau})$,
+% $v_t = \frac{\sigma_C^2}{2\kappa} (1 - e^{-2\kappa\tau}) +
+% \sigma_{\mathrm{bias}}^2$, $B(t,T) = \Phi(\mu_t / \sqrt{v_t})$.
+\begin{equation*}
+B(t, T) = \Phi\left(\frac{\mu_t}{\sqrt{v_t}}\right), \qquad
+\mu_t = x_t e^{-\kappa\tau} + \theta_x(1 - e^{-\kappa\tau}), \qquad
+v_t = \frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau}) + \sigma_{\mathrm{bias}}^2,
+\end{equation*}
+donde $\theta_x = S^{-1}(\theta)$ es el equilibrio fundamental en
+unidades sombra y $\tau = T - t$.
+
+\section{Comparación directa en la cronología de la campaña mexicana de 2024}
+
+Comparar cómo se comportan ambos modelos en cuatro hitos críticos de
+la campaña mexicana de 2024 ilustra la diferencia práctica:
+
+\begin{table}[ht]
+\centering
+\caption{Probabilidades de victoria $B(t, T)$ en cuatro hitos,
+parámetros calibrados ($\sigma_T = 0.40$, $\sigma = 0.20$,
+$\kappa = 2.0$, $\theta = 0.66$, $\sigma_C = 0.20$,
+$\sigma_{\mathrm{bias}} = 0.15$). Las mismas cantidades se calculan
+interactivamente en la demostración del sitio web
+(\texttt{demos/election\_martingales.html}).}
+\label{tab:milestones}
+\begin{tabular}{lcccc}
+\toprule
+Hito & $Y$ ($\tau$) & Taleb ($\sigma_T = 0.40$) & Ingenua ($\sigma = 0.20$) & EKR (calibrado) \\
+\midrule
+dic 2023 & 0.644 (0.50) & 83.1\% & 96.9\% & 94.4\% \\
+mar 2024 & 0.650 (0.25) & 91.8\% & 99.7\% & 95.0\% \\
+may 2024 & 0.635 (0.05) & 99.7\% & 100\% & 94.5\% \\
+Cierre (2 jun) & 0.635 (0) & 100\% & 100\% & 94.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los parámetros de esta tabla están calibrados, no supuestos. La
+volatilidad ingenua $\sigma = 0.20$ se estima a partir de la propia
+encuesta de encuestas de Oraculus: la proporción mensual a dos
+candidatos se movió 0.03--0.06 en unidades sombra, una volatilidad
+anualizada de 0.16--0.18, alrededor de 0.20 si se permite el ruido
+semanal suavizado por el promedio mensual. La volatilidad de cola se
+estima a partir del registro histórico de errores de las encuestas
+finales en elecciones mexicanas --- 2012, 2018, Estado de México 2023
+y la propia 2024 --- donde las encuestas finales agregadas erraron la
+proporción a dos candidatos por 0.04--0.17 en unidades sombra (error
+absoluto medio 0.11). Una volatilidad de cola de $\sigma_T = 0.40$
+convierte el peor error observado en un evento rutinario, y un error
+dos veces peor en un evento de $\sim$1.25$\sigma$; el valor supuesto
+de 0.75 implica una desviación estándar de 0.46 a seis meses --- cuatro
+veces el 0.12 histórico --- convirtiendo incluso el peor error
+observado en un evento de 0.36$\sigma$. Los parámetros EKR se estiman
+de igual manera: el sesgo $\sigma_{\mathrm{bias}} = 0.15$ a partir de
+la dispersión entre casas encuestadoras (en mayo de 2024 el bloque
+cara a cara situaba la proporción a dos candidatos en 0.65--0.70
+mientras el bloque telefónico y en línea la situaba en 0.50--0.55),
+la volatilidad condicional $\sigma_C = 0.20$ a partir de los mismos
+movimientos mensuales, y el nivel de reversión a la media
+$\theta = 0.66$ a partir de la aprobación de AMLO, que promedió
+66--68\% durante 2023--24.
+
+El eje de la tabla es el cruce entre marzo y mayo: en diciembre y
+marzo la auditoría es más cautelosa que el motor (83.1\% contra
+94.4\%, luego 91.8\% contra 95.0\%), pero en mayo la auditoría ya lo
+ha superado (99.7\% contra 94.5\%). A medida que se acerca la
+elección, la incertidumbre de la martingala sombra colapsa con el
+calendario --- el denominador $\sqrt{1 - e^{-2\sigma^2\tau}}$ se
+reduce cuando $\tau \to 0$ --- mientras que la incertidumbre del motor
+bayesiano no lo hace, porque el término de sesgo
+$\sigma_{\mathrm{bias}}$ nunca se resuelve antes de que se cuenten
+los votos. Esa es toda la diferencia entre los dos modelos en un solo
+movimiento: la cautela de Taleb es peso del calendario, la confianza
+de EKR es peso del sesgo, y el tiempo transfiere el peso de uno al
+otro. El cruce es robusto: para cualquier volatilidad de cola en el
+rango calibrado 0.35--0.50, sigue cayendo entre marzo y mayo.
+
+Dos rasgos más merecen atención. Primero, la columna EKR es casi
+plana --- 94.4\%, 95.0\%, 94.5\% --- porque el piso del sesgo domina
+el denominador en todos los horizontes; el motor tenía confianza
+desde diciembre, y lo que cambió la campaña fue que la auditoría lo
+alcanzara. Segundo, al cierre los dos modelos discrepan por diseño:
+Taleb converge al 100\% una vez que $\tau = 0$, con el resultado
+conocido, mientras EKR se detiene en 94.8\%, porque el error
+sistemático de las encuestas $\varepsilon$ sigue sin resolverse hasta
+que se cuentan los votos. Una elección es una sola realización, y el
+resultado final ($Y_T = 0.685$) no distingue a los modelos ---
+reivindica a la vez la cautela de la auditoría en diciembre y la
+confianza del motor en mayo.
+
+\section{Lecciones prácticas: ¿qué modelo usar?}
+
+Si se está construyendo o auditando un pronóstico electoral para una
+contienda real como la de México 2024, los dos artículos desempeñan
+papeles complementarios:
+
+Usar EKR (2019) para construir el motor: los procesos políticos en
+México tienen una fuerte deriva estructural y reversión a la media
+(identificación partidista, demografía social, niveles de
+aprobación). EKR demuestra que no hay que desechar los modelos
+bayesianos de espacio de estados (como las arquitecturas de Oraculus
+o de Economist/FiveThirtyEight) para evitar el arbitraje. Sin
+embargo, nótese el denominador de la ecuación EKR anterior: incluso
+con $\tau \approx 0$ (el día antes de la elección), la varianza no
+cae a cero porque $\sigma_{\mathrm{bias}}$ (el error sistemático de
+las encuestas en todas las encuestadoras) sigue sin resolverse hasta
+que se cuentan los votos reales.
+
+Usar Taleb (2017) como auditoría de riesgo y arbitraje (prueba de
+cordura): durante mayo de 2024, ciertos comentaristas y mercados de
+predicción reaccionaron bruscamente a las encuestas diarias de
+seguimiento de Massive Caller que mostraban que la contienda se
+estrechaba más de 10 puntos en una semana. El marco de Taleb expone
+de inmediato la contradicción matemática: si la preferencia
+subyacente de los votantes realmente tuviera una volatilidad $\sigma$
+capaz de mover 10 puntos en una semana, entonces la probabilidad de
+victoria nunca podría saltar del 90\% al 50\%---habría estado
+aplastada cerca del 50--60\% todo el tiempo. Cualquier pronosticador
+cuya probabilidad publicada salte violentamente con una sola encuesta
+mientras afirma tener alta confianza está violando la condición de
+martingala.
+
+\section{Conclusión}
+% Nuevo: de las sugerencias de mejora del 26 nov 2026 (la «Lección de
+% México» de la demostración). Un párrafo; la §4 del artículo ya
+% contiene la sustancia.
+
+Una elección es una sola realización, y el resultado final no
+distingue a los modelos: ambas lecturas son consistentes con
+$Y_T = 0.685$. Lo que la comparación sí distingue es la fuente de la
+incertidumbre. La cautela de Taleb es peso del calendario: mientras
+queda tiempo, la martingala sombra se niega a tener confianza, y su
+confianza llega solo cuando se agota el calendario. La confianza de
+EKR es peso del sesgo: el motor tenía confianza desde diciembre
+porque los fundamentos eran estables, y su confianza está acotada en
+todos los horizontes por el término de sesgo que ninguna encuesta
+puede resolver. La lectura útil es la complementaria: construir el
+motor con EKR, auditarlo con Taleb --- y desconfiar de cualquier
+pronóstico cuya probabilidad publicada salte violentamente con una
+sola encuesta mientras afirma tener alta confianza, porque ese salto
+es en sí mismo la violación de la martingala.
+
+\begin{thebibliography}{9}
+
+\bibitem{taleb2017} Nassim Nicholas Taleb, \textit{Election
+Predictions as Martingales: An Arbitrage Approach},
+arXiv:1703.06351 (2017).
+
+\bibitem{clayton2019} Aubrey Clayton, \textit{Election predictions
+are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
+% El borrador cita este identificador como «Ernst, Kendall \&
+% Rosenthal (2019)»; esa atribución no pudo verificarse (véase el
+% comentario del encabezado y la nota al pie en §3).
+
+\bibitem{ine2024} Instituto Nacional Electoral, \textit{Cómputos
+Distritales 2024}, 2 de junio de 2024.
+
+\bibitem{oraculus} Oraculus, \textit{Poll of Polls: Mexico 2024},
+agregador en línea.
+
+\end{thebibliography}
+
+\end{document}
