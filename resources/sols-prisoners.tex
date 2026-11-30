@@ -1,0 +1,130 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sol's Prisoners},pdfauthor={Felix}}
+\newcommand{\co}{c_0}
+\newcommand{\Rb}{R_{\rm b}}
+\newcommand{\dd}{\mathrm d}
+\title{Sol's Prisoners\\[4pt]\large Clocks, escape cones, and the sky inside a slow-light bubble}
+\author{Felix\\[-2pt]\small\href{https://orcid.org/0009-0000-4805-898X}{ORCID 0009-0000-4805-898X}}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that the Solar System occupies a region in which light travels slowly compared with the surrounding universe. What could an observer learn about the boundary without crossing it? We study a static spherical profile with an exterior-to-interior speed contrast $Q$. If clocks and rods couple to the proposed metric, an exterior spectral line reaches the interior blueshifted by a factor $Q$. A massive body launched radially from the interior can coast to infinity only if its initial Lorentz factor is at least $Q$. If the profile governs photons alone, identical stationary clocks acquire no propagation-induced frequency shift, although travel times and refraction still change. Both prescriptions allow oblique optical trapping. Ordinary stellar spectroscopy conflicts with the proposed $Q\sim10^{12}$ under universal coupling. Under optical coupling, the profile alone supplies neither a cosmological redshift law nor a thermal microwave background.
+\end{abstract}
+
+\section{A question that can be asked from inside}
+Imagine that an ancient civilization could surround the Sun with a region in which journeys between stars seem prohibitively long. A signal sent radially outward might eventually leave. A spacecraft built inside might still lack the energy to follow it. This is the premise of \emph{Sol's Prisoners}. Its origin story motivates the choice of a center. The calculations require only a prescribed background and a rule for which instruments respond to it.
+
+Consider two identical atoms, one held near the Sun and the other far outside. Each emits the same identified transition according to its own clock. What frequency does the first laboratory assign to light from the second? An answer requires more than a graph of $c(r)$. The time in a light-travel-time experiment has to belong to a clock. This question recurs in polarizable-vacuum descriptions of gravity \cite{dicke} and in the distinction between universal and bimetric varying-speed theories \cite{magueijo}. Here the choice of clock can be followed through to a stellar observation.
+
+\section{The profile and its two clock prescriptions}
+Write $x^0=\co t$, take $r$ to be areal radius, and set $A=Q-1>0$. The proposal is
+\begin{align}
+ g_{\gamma}&=-N(r)^2(\dd x^0)^2+\dd r^2+r^2\dd\Omega^2,\label{metric}\\
+ N(r)&=1+A f(r),\quad f(r)=\frac{1}{1+\exp[-2(r-\Rb)/\Delta]},\quad c(r)=\co N(r).\label{profile}
+\end{align}
+Here $\co=299{,}792{,}458\ {\rm m\,s^{-1}}$ sets the units, $\Delta>0$ sets the transition width, and $N(\Rb)=(1+Q)/2$. The proposed radii are $1.5$ and $100$ light-years (ly), widths range from $100$ astronomical units (AU) to $1$ ly, and $A\sim10^{12}$. These inputs cannot be freely combined while retaining a slow interior. Indeed,
+\begin{equation}
+ N(0)-1=\frac{A}{1+e^{2\Rb/\Delta}},\qquad
+ N(0)-1\le\epsilon\ \Longleftrightarrow\
+ \Rb/\Delta\ge\tfrac12\log(A/\epsilon-1)
+ \label{core}
+\end{equation}
+for $0<\epsilon<A/2$. At $A=10^{12}$ a one-percent core requires $\Rb/\Delta\gtrsim16.12$. The pair $(\Rb,\Delta)=(1.5,1)$ ly instead gives $N(0)\simeq4.74\times10^{10}$. The radius at which the lapse first doubles is $\Rb-(\Delta/2)\log(A-1)$, almost fourteen widths inside the nominal boundary. This matters when locating an observation relative to the wall.
+
+Even a satisfactory raw radial profile has $N'(0)>0$, which prevents a smooth Cartesian origin. One may retain the exact wall while replacing $N$ by $1+\chi(r)(N-1)$, with a smooth cutoff $\chi$ equal to zero in a small central ball and one well before the transition. We use this regular core for central observers in the thin-wall examples. Smoothing a broad, overlapping wall would change the model appreciably.
+
+In the \emph{universal} prescription matter and photons use $g_\gamma$. A stationary clock reads $\dd\tau=N\dd t$, so its measurement of a local radial light speed is $\dd r/\dd\tau=\co$. In the \emph{optical} prescription we take the independent matter metric $g_m=-(\dd x^0)^2+\dd r^2+r^2\dd\Omega^2$. Matter clocks then read $\dd t$ and measure a photon speed $\co N$. The dimensionless ratio of the photon and matter limiting speeds is $N$. Ordinary solar gravity is omitted in both backgrounds to isolate the wall contribution.
+
+A covariant way to write the optical example uses a unit material four-velocity $u$ with $g_m(u,u)=-1$ and a background scalar $\phi$:
+\begin{equation}
+ (g_\gamma)_{ab}=(g_m)_{ab}+[1-N(\phi)^2]u_a u_b .
+\end{equation}
+In the rest frame of $u$ this reproduces (\ref{metric}). A Maxwell action built from $g_\gamma$ gives its null cone in geometric optics. Prescribing $u,\phi$ and $N(\phi(r))$ defines a propagation problem. To establish the existence or stability of a Sun-centered solution one must specify dynamics for its sources, explain how the center tracks the Sun, and solve the resulting equations.
+
+\section{What a clock and a telescope would measure}
+Let $k_a$ be a photon wave covector. Stationarity gives a conserved $-k_t$ along a ray. A static observer with clock rate $M(r)=\dd\tau/\dd t$ measures angular frequency $-k_t/M(r)$. For an emitter $e$ and observer $o$ using identical proper-frequency standards this gives
+\begin{equation}
+ 1+z=\frac{\nu_e}{\nu_o}=\frac{M_o}{M_e}.\label{z}
+\end{equation}
+In the universal case $M=N$. For a central receiver and a stationary emitter on the exterior plateau, $1+z=1/Q$. Moving the emitter farther out on that plateau has no further effect. Reversing the direction of transmission gives $1+z=Q$. Successive wavecrests also show what happens to signals of finite duration. The ratio of observed to emitted proper periods is $M_o/M_e$. An exterior clock appears to tick faster to an interior observer.
+
+For the optical case $M=1$ and $z=0$ under the identical-clock assumption. Spatial variation changes the wave number at fixed $k_t$. A shift of the emitter's own transition frequency could still affect spectroscopy, but would require a specified atomic Hamiltonian. In either case the coordinate radial travel time is
+\begin{equation}
+ T(r_1,r_2)=\frac{1}{\co}\int_{r_1}^{r_2}\frac{\dd r}{N(r)} .
+\end{equation}
+With $x=(r-\Rb)/\Delta$, an exact primitive of $1/N$ with respect to $r$ is
+$F(r)=r-\tfrac{\Delta}{2}(1-Q^{-1})\log(1+Qe^{2x})$, as follows by differentiation. Thus $T=[F(r_2)-F(r_1)]/\co$ for the original profile. An interior station can measure $2M_o T$ with its own clock and a stationary, prompt reflector. In the sharp-wall limit a source at $D>\Rb$ gives $\co T=\Rb+(D-\Rb)/Q$. A rapid exterior shortens the second leg, but the inner leg still takes $\Rb/\co$.
+
+\subsection*{Which rays escape?}
+For a ray in an equatorial plane Fermat's functional is $\int n(r)\dd\ell$, where $n=1/N$ and $\dd\ell$ is Euclidean arclength. Rotational symmetry conserves $b=nr\sin\psi$, with $\psi$ the angle to the outward radial direction. Radial motion is allowed where $|b|\le r/N(r)$. An outward ray emitted at $r_e>0$ can reach infinity without a turning point if $|b|<\inf_{r\ge r_e}r/N(r)$. Equality at a stationary point can correspond to a limiting circular ray. At a sharp interface continuity of tangential wave vector gives
+\[
+ \sin\psi_{\rm out}=Q\sin\psi_{\rm in},\qquad
+ \psi_{\rm crit}=\arcsin(1/Q).
+\]
+At $Q=10^{12}$ the interior escape cone has a half-angle of about $10^{-12}$ radians. This is the angle \emph{at the wall}. Every ray from the exact center has $b=0$ and crosses normally. Rays from the fast exterior enter the slow region without a total-internal-reflection threshold in the planar limit. Smooth walls require the turning-point criterion above. Thus a spherical wall can trap oblique rays while admitting a radial exchange of signals.
+
+\section{Inertia, clocks in matter, and the source of the wall}
+In the universal model let a massive body follow a radial timelike geodesic and let $v_{\rm loc}=\dd r/(N\dd t)$ be its speed measured by a static local observer. Conservation of Killing energy per unit rest energy gives
+\begin{equation}
+ \mathcal E=N^2\frac{\dd t}{\dd\tau}=N\gamma_{\rm loc},
+ \qquad \frac{v_{\rm loc}^2}{\co^2}=1-\frac{N^2}{\mathcal E^2}.\label{escape}
+\end{equation}
+The second identity follows by normalizing the four-velocity. A radially launched particle reaches arbitrarily large radii if $\mathcal E\ge Q$. At equality its asymptotic speed vanishes. For a launch from the core the threshold kinetic energy is $(Q-1)m\co^2$. Even a one-kilogram test mass would need about $9\times10^{28}$ J at the proposed contrast. A body falling in from exterior rest instead attains $\gamma_{\rm loc}\simeq Q$ at the center. Its invariant rest mass remains $m$. Tidal stresses and collisions require a body model and environmental data. A timelike geodesic stays inside the shared photon cone throughout the crossing.
+
+In the optical prescription a material particle with the flat $g_m$ used here has speed below $\co$, while the local photon phase speed is at least $\co$. The local Cherenkov condition, $v>v_{\rm phase}$ for a charged projectile in a coupled mode, is then inaccessible. Interface or acceleration radiation would require a separate calculation. A conjectural hyperspace drive, a Mass Effect relay that modifies the cone, or a Farcaster wormhole requires dynamics and a stress-energy budget. Neither the wall profile nor a replacement $m_{\rm eff}=E_0/c(r)^2$ at fixed $E_0$ provides these. Geometry predicts an energetic escape barrier in the universal case without requiring a destructive entry mechanism.
+
+\subsection*{Does impedance matching protect an atom?}
+In the rest frame of an isotropic, nondispersive optical medium take
+\[
+ \varepsilon=\varepsilon_0/N,\quad \mu=\mu_0/N,\quad
+ (\varepsilon\mu)^{-1/2}=\co N,\quad Z=\sqrt{\mu/\varepsilon}=Z_0 .
+\]
+Here $Z_0$ is finite (about $377\,\Omega$). Normal incidence on a planar interface then gives zero Fresnel reflection. Oblique transmission still obeys the angle condition above. If $e$ and $\hbar$ are fixed, $e^2/(4\pi\varepsilon\hbar c(r))$ is constant as proposed. In the universal model constant proper microphysics may be imposed by minimal coupling with fixed dimensionless couplings and mass ratios. In that case the effective constitutive coefficients can represent coordinate electrodynamics. Applying them again in a local atomic Hamiltonian would count the lapse twice.
+
+For a genuinely material constitutive law there is a counterexample to the claim about chemistry. In fixed matter units let a nonrelativistic hydrogenic atom have reduced mass $m_r$ independent of $r$ and potential $-e^2/(4\pi\varepsilon s)$ at separation $s$. Its Bohr radius and binding-energy scale obey
+\[
+ a_B=\frac{4\pi\varepsilon\hbar^2}{m_r e^2}\propto N^{-1},
+ \qquad E_B=\frac{m_r e^4}{2(4\pi\varepsilon)^2\hbar^2}\propto N^2 .
+\]
+This calculation applies only while the electron remains nonrelativistic relative to its matter cone. Already at small variations of $N$ it gives different clock behavior. Extrapolation to $10^{12}$ lies outside its validity. Nuclear reaction rates, electronic devices, and biology depend on additional dimensionless mass and interaction parameters. A two-metric theory with charged matter must specify these couplings before using atomic lines as clocks.
+
+\subsection*{What would support the geometry?}
+As a diagnostic impose ordinary Einstein equations on the universal metric, with constant $G$, coupling $8\pi G/\co^4$, and zero cosmological constant. In Cartesian spatial coordinates $R_{00}=N\nabla^2N$ and $R_{ij}=-\partial_i\partial_jN/N$. Hence $R=-2\nabla^2N/N$. In a static orthonormal frame the energy density $\rho_E$ and pressures are
+\begin{equation}
+ \rho_E=0,\quad p_r=\frac{\co^4}{8\pi G}\frac{2N'}{rN},\quad
+ p_t=\frac{\co^4}{8\pi G}\frac{N''+N'/r}{N}.\label{stress}
+\end{equation}
+The plateaus are flat in the constant-lapse limit. Within the wall there is stress even though the spatial slices are Euclidean. An ordinary static canonical scalar with a radial gradient has $p_t=-\rho_E$, by $T_{ab}=\partial_a\phi\partial_b\phi-g_{ab}[(\partial\phi)^2/2+V]$. Equation (\ref{stress}) generically violates this identity. Indeed $(rN')'=r(N''+N'/r)$ changes sign for a localized positive gradient that dies away on both sides. Somewhere on the outer flank $\rho_E+p_t<0$, violating the tangential null energy condition. Modified dynamics would need their own source calculation. Equation (\ref{stress}) does not apply to an optical metric that only governs photons.
+
+For every finite $Q$ the exterior admits the time coordinate $t_{\rm out}=Qt$ on an ideal plateau. A stationary exterior laboratory using this proper time has ordinary relativistic kinematics in the universal model. Sending $Q$ to infinity with interior time held fixed makes the metric family singular there. Taking $A\to\infty$ at fixed $r,\Rb,\Delta$ in (\ref{profile}) also raises the interior tail. An exactly flat core or a specified joint limit is needed even to define the intended construction. Neither a Newtonian gravitational field equation nor a small drive energy follows from inserting $c(r)^4$ in Einstein's coupling. The optical case has a large ratio of signal speeds but supplies no law for gravity waves.
+
+\section{Testing the bubble against the sky}
+A first experiment needs only one identified stellar line. For the $1.5$ ly thin-wall example Proxima Centauri lies outside. Its measured spectral velocities are of order tens of km/s \cite{proxima}. Under universal coupling an optical transition of proper wavelength $500$ nm from an exterior emitter at rest would arrive at an interior wavelength of $5\times10^{-19}$ m. Ordinary stellar motions cannot compensate such a factor. For the $100$ ly example the same check can be made with the spectroscopically studied eclipsing binaries in the Large Magellanic Cloud \cite{lmc}. Both tests presume recognizable proper atomic transitions and ordinary emitter velocities. More generally, if a comparison with an independently known motion bounds the residual static shift by $|z|<\delta<1$, a plateau pair must satisfy $Q<1/(1-\delta)$ for a unit interior lapse. This is a conditional bound. Extracting a confidence interval would require a catalogue analysis.
+
+\paragraph{The Hubble diagram.} For a central observer in the universal metric, a small solid angle at the origin cuts a proper transverse area $r_e^2\dd\Omega$ at emission. Thus $D_A=r_e$. With metric null propagation and photon conservation, distance duality gives $D_L=(1+z)^2D_A$. On an exterior plateau $D_L=r_e/Q^2$, while every stationary exterior source has the same $z$. There is no increasing redshift with distance from which an apparent acceleration could be inferred. The supernova test uses a measured luminosity-distance relation over redshift \cite{sn}. The Hubble tension compares a calibrated local expansion rate with a model-dependent inference from the microwave sky \cite{shoes,planck}. A proposal to change either inference needs an exterior distance-redshift law, a matching prescription, and a recalculation of those two observables. The static wall by itself supplies no $H_0$ estimator.
+
+\paragraph{Early galaxies.} JWST spectroscopy identifies galaxies at positive redshifts around $14$ \cite{jades}. The universal wall shifts incoming light in the opposite direction. Even if an expanding exterior supplied an independent multiplicative redshift, a net $1+z=15$ with $Q=10^{12}$ would require an exterior factor about $1.5\times10^{13}$. This bookkeeping assumes that the two shifts factorize. In the optical example a static wall preserves frequency relative to fixed matter clocks. Shortening a travel time alone does not predict a galaxy's spectrum or age.
+
+\paragraph{The microwave sky.} Propagation of collisionless radiation in the universal metric preserves $I_\nu/\nu^3$ along a ray. A blackbody input of temperature $T_e$ therefore remains a blackbody of temperature $T_o=T_e/(1+z)$. An empty incident mode stays empty. The static lossless optical law likewise supplies no emissivity or heat reservoir. A thermal wall would require a temperature, frequency-dependent opacity, and a radiative-transfer equation. It would then face two distinct tests: the absolute spectrum measured by FIRAS \cite{firas} and the temperature and polarization anisotropies measured by Planck \cite{planck}. Exact spherical emission around a central observer supplies only a monopole. An offset, fluctuations, or exterior radiation would have to generate the angular correlations.
+
+\section{Conclusion}
+The original question admits a precise sense in which an inhabitant could be a prisoner. In a universal metric with a large exterior lapse, a freely coasting radial traveler must pay the energy in (\ref{escape}), even though a radial photon always gets out. The same lapse ratio advertises the wall to anyone who can see an exterior star. Escape energy and stellar frequency shift are measurements of one parameter. Choosing the former to be enormous makes the latter enormous as well.
+
+An optical bubble preserves the refraction problem and removes that particular clock prediction. Its next empirical target would be a differential travel time or an angular deflection after specifying matter standards and emitter geometry. Its central theoretical problem is to construct a stable source and a charged-matter sector that preserve the intended laboratory physics. Those requirements give a way to decide which parts of the thought experiment survive a dynamical theory.
+
+\begin{thebibliography}{9}\small
+\bibitem{dicke} R. H. Dicke, Gravitation without a principle of equivalence, \emph{Rev. Mod. Phys.} \textbf{29}, 363 (1957). \href{https://doi.org/10.1103/RevModPhys.29.363}{doi:10.1103/RevModPhys.29.363}.
+\bibitem{magueijo} J. Magueijo, New varying speed of light theories, \emph{Rep. Prog. Phys.} \textbf{66}, 2025 (2003). \href{https://doi.org/10.1088/0034-4885/66/11/R04}{doi:10.1088/0034-4885/66/11/R04}.
+\bibitem{proxima} P. Kervella, F. Th\'evenin and C. Lovis, Proxima's orbit around $\alpha$ Centauri, \emph{Astron. Astrophys.} \textbf{598}, L7 (2017). \href{https://doi.org/10.1051/0004-6361/201629930}{doi:10.1051/0004-6361/201629930}.
+\bibitem{lmc} G. Pietrzy\'nski et al., A distance to the Large Magellanic Cloud that is precise to one per cent, \emph{Nature} \textbf{567}, 200 (2019). \href{https://arxiv.org/abs/1903.08096}{arXiv:1903.08096}.
+\bibitem{sn} A. G. Riess et al., Observational evidence from supernovae for an accelerating universe and a cosmological constant, \emph{Astron. J.} \textbf{116}, 1009 (1998). \href{https://arxiv.org/abs/astro-ph/9805201}{arXiv:astro-ph/9805201}.
+\bibitem{shoes} A. G. Riess et al., A comprehensive measurement of the local value of the Hubble constant, \emph{Astrophys. J. Lett.} \textbf{934}, L7 (2022). \href{https://doi.org/10.3847/2041-8213/ac5c5b}{doi:10.3847/2041-8213/ac5c5b}.
+\bibitem{planck} Planck Collaboration, Planck 2018 results. VI. Cosmological parameters, \emph{Astron. Astrophys.} \textbf{641}, A6 (2020). \href{https://doi.org/10.1051/0004-6361/201833910}{doi:10.1051/0004-6361/201833910}.
+\bibitem{jades} S. Carniani et al., Spectroscopic confirmation of two luminous galaxies at a redshift of 14, \emph{Nature} \textbf{633}, 318 (2024). \href{https://doi.org/10.1038/s41586-024-07860-9}{doi:10.1038/s41586-024-07860-9}.
+\bibitem{firas} D. J. Fixsen et al., The cosmic microwave background spectrum from the full COBE FIRAS data set, \emph{Astrophys. J.} \textbf{473}, 576 (1996). \href{https://doi.org/10.1086/178173}{doi:10.1086/178173}.
+\end{thebibliography}
+\end{document}
