@@ -7,7 +7,6 @@
     <meta name="description" content="Substack, despacho, investigación y apps de Felix.">
     <link rel="icon" href="resources/hannya.ico">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/demos.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -41,10 +40,100 @@
             </ul>
 
             <h2 id="demos">Demos</h2>
-            <p>Exploradores numéricos interactivos con explicaciones y derivaciones paso a paso. Todo el cálculo corre en el navegador, sin dependencias ni conexión.</p>
-            <p>Nuevo: <a href="demos/election_martingales.html">Elecciones como martingalas · Taleb</a>. Simula votos y probabilidades de victoria y sigue las cuentas detrás del argumento de coherencia temporal.</p>
-            <div class="demo-grid" id="demo-list">
-                <p class="muted">Cargando…</p>
+            <p>Exploradores numéricos, simulaciones y juegos interactivos para el navegador.</p>
+            <div class="demo-grid">
+                <article class="doc">
+                    <h3><a href="demos/dvfp_explorer.html">DVFP · De las observaciones al flujo de probabilidad</a></h3>
+                    <p>Reconstruye un sistema estocástico a partir de observaciones ordenadas y evoluciona la probabilidad sobre una malla de Voronoi aprendida (Fokker–Planck).</p>
+                    <div class="doc-tags">
+                        <span class="tag">Fokker–Planck</span>
+                        <span class="tag">Voronoi</span>
+                        <span class="tag">SDE</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/geometric_smile_explorer.html">Geometría de la sonrisa de volatilidad</a></h3>
+                    <p>Compara la expansión local del paper, la sonrisa SABR a tiempo corto y el precio por Monte Carlo, con diagnóstico de curvatura.</p>
+                    <div class="doc-tags">
+                        <span class="tag">volatilidad</span>
+                        <span class="tag">SABR</span>
+                        <span class="tag">Monte Carlo</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/malliavin_chaos.html">Expansiones de Caos y Cálculo de Malliavin</a></h3>
+                    <p>Descompone el funcional F = ∫₀ᵀ Wₜ² dWₜ en caos de Wiener y traza la derivada de Malliavin DᵣF.</p>
+                    <div class="doc-tags">
+                        <span class="tag">Malliavin</span>
+                        <span class="tag">caos de Wiener</span>
+                        <span class="tag">cálculo estocástico</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/market_dynamics_explorer.html">Dinámica de mercado · laboratorio SDHO</a></h3>
+                    <p>Explora el oscilador armónico amortiguado estocástico, su distribución estacionaria y la identidad de varianza detrás de la frontera de Pareto.</p>
+                    <div class="doc-tags">
+                        <span class="tag">procesos estocásticos</span>
+                        <span class="tag">riesgo</span>
+                        <span class="tag">Pareto</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/symplectic_volume_demo.html">Conservación del volumen simpléctico · Liouville</a></h3>
+                    <p>Compara leapfrog (simpléctico) contra Euler explícito en el péndulo: uno conserva el área del espacio de fase, el otro la hace derivar.</p>
+                    <div class="doc-tags">
+                        <span class="tag">sistemas dinámicos</span>
+                        <span class="tag">integración simpléctica</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/grappa-js/demo.html">GRAPPA · Compatibilidad recíproca</a></h3>
+                    <p>Reconstrucción en JavaScript del núcleo de matchmaking de Daniel Veit, con una extensión de preferencias recíprocas.</p>
+                    <div class="doc-tags">
+                        <span class="tag">matchmaking</span>
+                        <span class="tag">Veit</span>
+                        <span class="tag">algoritmos</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/fokker_planck_attractor.html">Fokker–Planck · El atractor general</a></h3>
+                    <p>Explora cómo la contracción local, el tamaño de las cuencas y la profundidad del potencial gobiernan tres etapas de la relajación hacia Gibbs. Basado en Arnold y Khesin, §3.C.</p>
+                    <div class="doc-tags">
+                        <span class="tag">Fokker–Planck</span>
+                        <span class="tag">Arnold–Khesin</span>
+                        <span class="tag">metaestabilidad</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/kan_explorer.html">KAN · Aprender funciones en las conexiones</a></h3>
+                    <p>Entrena una red de Kolmogorov–Arnold y una MLP con los mismos datos y parámetros. Explora sus funciones aprendidas, el ruido y el error de aproximación.</p>
+                    <div class="doc-tags">
+                        <span class="tag">KAN</span>
+                        <span class="tag">redes neuronales</span>
+                        <span class="tag">aproximación</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/election_martingales.html">Elecciones como martingalas · Taleb, EKR y México 2024</a></h3>
+                    <p>Compara la martingala acotada de Taleb con el modelo bayesiano EKR y aplica ambos a la elección presidencial de México de 2024.</p>
+                    <div class="doc-tags">
+                        <span class="tag">martingalas</span>
+                        <span class="tag">Taleb</span>
+                        <span class="tag">EKR</span>
+                        <span class="tag">México 2024</span>
+                        <span class="tag">probabilidad</span>
+                    </div>
+                </article>
+                <article class="doc">
+                    <h3><a href="demos/DOOM-ZombieEscape/public/index.html">The Zombie Escape · evasión en la retícula Z²</a></h3>
+                    <p>Mod de DOOM sobre UZDoom-WASM que simula la evasión de zombis de Bernoulli sobre Z² con el controlador APW de Angel–Prałat–Winkler, con laboratorio de telemetría y regresión log–log de τ frente a 1/λ.</p>
+                    <div class="doc-tags">
+                        <span class="tag">DOOM</span>
+                        <span class="tag">pursuit-evasion</span>
+                        <span class="tag">retícula</span>
+                        <span class="tag">Monte Carlo</span>
+                    </div>
+                </article>
             </div>
 
             <h2 id="tesis">Tesis de licenciatura</h2>
