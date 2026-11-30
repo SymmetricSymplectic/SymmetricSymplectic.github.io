@@ -1,5 +1,5 @@
 % TeX — artículo de la prioridad 2
-% «El pronóstico electoral como martingala: Taleb, Ernst--Kendall--Rosenthal
+% «El pronóstico electoral como martingala: Taleb, EKR
 %  y la elección mexicana de 2024»
 % Versión en español. Construida a partir del borrador en Google Doc
 % «Cómo aplicaría estos dos modelos para analizar el...» (6 nov 2026),
@@ -10,14 +10,11 @@
 % la demostración demos/election_martingales.html (funciones talebB /
 % ekrB) y de la prosa del borrador. Verificarlas contra las ecuaciones
 % del Doc antes de publicar.
-% BANDERA DE ATRIBUCIÓN (30 nov 2026): el borrador atribuye el modelo
-% bayesiano a «Ernst, Kendall & Rosenthal (2019)», citando
-% arXiv:1907.01576. Ese identificador es en realidad Aubrey Clayton,
-% «Election predictions are arbitrage-free: response to Taleb» (2019);
-% no se encontró ningún artículo de Ernst, Kendall y Rosenthal sobre
-% pronóstico electoral. «EKR» se conserva como el nombre del artículo
-% para el modelo bayesiano, y la bibliografía cita la fuente verificada;
-% véase la nota al pie en la primera mención en §3.
+% Atribución resuelta el 30 nov 2026 (opción A): «EKR» es la etiqueta
+% del artículo para el motor bayesiano construido en §3, no una cita; la
+% respuesta bayesiana publicada a Taleb es Clayton (2019),
+% arXiv:1907.01576. Sin entrada MEXIT: MEXIT (Ernst, Kendall, Roberts &
+% Rosenthal 2019) trata de acoplamiento MCMC, no de elecciones.
 % Solo paquetes estándar (más booktabs para la tabla de §4).
 
 \documentclass[11pt]{article}
@@ -31,7 +28,7 @@
 \usepackage{csquotes}
 \usepackage{booktabs}
 
-\title{El pronóstico electoral como martingala: Taleb, Ernst--Kendall--Rosenthal y la elección mexicana de 2024}
+\title{El pronóstico electoral como martingala: Taleb, EKR y la elección mexicana de 2024}
 \author{Félix Alfonso Camacho Moya}
 \date{\today}
 
@@ -51,7 +48,7 @@ lectura útil es construir con EKR y auditar con Taleb.
 \end{abstract}
 
 Aplicar el debate matemático entre Nassim Taleb (2017) y
-Ernst, Kendall \& Rosenthal (2019) a la elección presidencial mexicana
+el motor bayesiano (EKR) a la elección presidencial mexicana
 de 2024 (celebrada el 2 de junio de 2024) ofrece una prueba empírica
 ideal.
 
@@ -172,16 +169,13 @@ protegiendo al pronosticador contra cisnes negros no modelados (por
 ejemplo, un colapso repentino de una coalición, la sustitución de un
 candidato o una falla masiva y correlacionada de las encuestas).
 
-\section{Aplicación del modelo 2: Ernst, Kendall \& Rosenthal (martingala bayesiana)}
+\section{Aplicación del modelo 2: El motor bayesiano (EKR)}
 
-Ernst, Kendall \& Rosenthal (2019)\footnote{Atribución en
-verificación: el borrador de trabajo cita arXiv:1907.01576 para esta
-construcción, pero ese identificador es Aubrey Clayton,
-«Election predictions are arbitrage-free: response to Taleb»
-(2019); no se encontró ningún artículo de Ernst, Kendall y Rosenthal
-sobre pronóstico electoral. «EKR» se conserva aquí como el nombre del
-artículo para el modelo bayesiano; véase la bibliografía.}
-sostienen que restringir $Y_t$ a ser una martingala sin deriva es
+El motor bayesiano --- denominado EKR\footnote{EKR es la etiqueta que
+este artículo usa para el modelo bayesiano con reversión a la media
+construido en esta sección; no es una cita. La respuesta bayesiana
+publicada a Taleb es Clayton (2019).} en este artículo y en la demo ---
+sostiene que restringir $Y_t$ a ser una martingala sin deriva es
 artificial. En la política mexicana, $Y_t$ no es un paseo aleatorio
 puro: la aprobación presidencial (la alta aprobación de AMLO en 2024)
 y las transferencias de programas sociales actúan como un ancla
@@ -330,7 +324,7 @@ Si se está construyendo o auditando un pronóstico electoral para una
 contienda real como la de México 2024, los dos artículos desempeñan
 papeles complementarios:
 
-Usar EKR (2019) para construir el motor: los procesos políticos en
+Usar EKR para construir el motor: los procesos políticos en
 México tienen una fuerte deriva estructural y reversión a la media
 (identificación partidista, demografía social, niveles de
 aprobación). EKR demuestra que no hay que desechar los modelos
@@ -384,9 +378,9 @@ arXiv:1703.06351 (2017).
 
 \bibitem{clayton2019} Aubrey Clayton, \textit{Election predictions
 are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
-% El borrador cita este identificador como «Ernst, Kendall \&
-% Rosenthal (2019)»; esa atribución no pudo verificarse (véase el
-% comentario del encabezado y la nota al pie en §3).
+% El borrador citaba este identificador como «Ernst, Kendall \&
+% Rosenthal (2019)»; verificada el 30 nov 2026, la atribución no se
+% sostiene (véase la nota al pie en §3).
 
 \bibitem{ine2024} Instituto Nacional Electoral, \textit{Cómputos
 Distritales 2024}, 2 de junio de 2024.

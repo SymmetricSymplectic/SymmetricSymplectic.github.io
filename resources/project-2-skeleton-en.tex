@@ -1,5 +1,5 @@
 % TeX — Priority 2 article
-% "Election Forecasting as Martingales: Taleb, Ernst--Kendall--Rosenthal,
+% "Election Forecasting as Martingales: Taleb, EKR,
 %  and the Mexican Election of 2024"
 % English version. Built from the Google Doc draft
 % "Cómo aplicaría estos dos modelos para analizar el..." (6 Nov 2026),
@@ -10,13 +10,11 @@
 % demos/election_martingales.html (functions talebB / ekrB) and the
 % draft's prose. Check them against the Doc's equations before
 % publishing.
-% ATTRIBUTION FLAG (30 Nov 2026): the draft attributes the Bayesian
-% model to "Ernst, Kendall & Rosenthal (2019)", citing arXiv:1907.01576.
-% That identifier is in fact Aubrey Clayton, "Election predictions are
-% arbitrage-free: response to Taleb" (2019); no paper by Ernst, Kendall
-% and Rosenthal on election forecasting was found. "EKR" is kept as the
-% article's name for the Bayesian model, and the bibliography cites the
-% verified source; see the footnote at the first mention in §3.
+% Attribution settled 30 Nov 2026 (Option A): "EKR" is the article's
+% label for the Bayesian engine constructed in §3, not a citation; the
+% published Bayesian response to Taleb is Clayton (2019),
+% arXiv:1907.01576. No MEXIT entry: MEXIT (Ernst, Kendall, Roberts &
+% Rosenthal 2019) is about MCMC coupling, not elections.
 % Standard packages only (plus booktabs for the §4 table).
 
 \documentclass[11pt]{article}
@@ -30,7 +28,7 @@
 \usepackage{csquotes}
 \usepackage{booktabs}
 
-\title{Election Forecasting as Martingales: Taleb, Ernst--Kendall--Rosenthal, and the Mexican Election of 2024}
+\title{Election Forecasting as Martingales: Taleb, EKR, and the Mexican Election of 2024}
 \author{Félix Alfonso Camacho Moya}
 \date{\today}
 
@@ -50,7 +48,7 @@ Taleb.
 \end{abstract}
 
 Applying the mathematical debate between Nassim Taleb (2017) and
-Ernst, Kendall \& Rosenthal (2019) to the 2024 Mexican Presidential
+the Bayesian engine (EKR) to the 2024 Mexican Presidential
 Election (held on June 2, 2024) offers an ideal empirical stress test.
 
 That race had two defining quantitative features:
@@ -161,16 +159,13 @@ protecting the forecaster against unmodeled black swans (e.g., a
 sudden coalition collapse, candidate substitution, or massive
 correlated polling failure).
 
-\section{Applying Model 2: Ernst, Kendall \& Rosenthal (Bayesian Martingale)}
+\section{Applying Model 2: The Bayesian Engine (EKR)}
 
-Ernst, Kendall \& Rosenthal (2019)\footnote{Attribution under
-verification: the working draft cites arXiv:1907.01576 for this
-construction, but that identifier is Aubrey Clayton,
-``Election predictions are arbitrage-free: response to Taleb''
-(2019); no paper by Ernst, Kendall and Rosenthal on election
-forecasting was found. ``EKR'' is retained here as the article's
-name for the Bayesian model; see the bibliography.}
-argue that constraining $Y_t$ to be a driftless martingale is
+The Bayesian engine --- labelled EKR\footnote{EKR is the article's
+label for the mean-reverting Bayesian model constructed in this
+section; it is not a citation. The published Bayesian response to
+Taleb is Clayton (2019).} in this article and in the demo --- holds
+that constraining $Y_t$ to be a driftless martingale is
 artificial. In Mexican politics, $Y_t$ is not a pure random walk:
 presidential approval (AMLO's high approval rating in 2024) and
 social program transfers act as a structural anchor
@@ -311,7 +306,7 @@ December and the engine's confidence in May at once.
 If you are building or auditing an election forecast for a real race
 like Mexico 2024, the two papers play complementary roles:
 
-Use EKR (2019) to build the engine: Political processes in Mexico
+Use EKR to build the engine: Political processes in Mexico
 have strong structural drift and mean reversion (party ID, social
 demographics, approval ratings). EKR proves you do not have to throw
 away Bayesian state-space models (like Oraculus or
@@ -361,9 +356,9 @@ arXiv:1703.06351 (2017).
 
 \bibitem{clayton2019} Aubrey Clayton, \textit{Election predictions
 are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
-% The draft cites this identifier as "Ernst, Kendall \& Rosenthal
-% (2019)"; that attribution could not be verified (see the header
-% comment and the footnote in §3).
+% The draft cited this identifier as "Ernst, Kendall \& Rosenthal
+% (2019)"; checked 30 Nov 2026, the attribution does not hold (see the
+% footnote in §3).
 
 \bibitem{ine2024} Instituto Nacional Electoral, \textit{Cómputos
 Distritales 2024}, 2 June 2024.
