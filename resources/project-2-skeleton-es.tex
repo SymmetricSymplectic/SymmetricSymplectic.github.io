@@ -7,6 +7,10 @@
 % calibrada de hitos; §2 actualizada a la volatilidad de cola calibrada).
 % §6 (prueba fuera de muestra de 2018) añadida el 1 dic 2026; la
 % Conclusión es ahora la §7.
+% Reescritura de accesibilidad 1 dic 2026: marco inicial (dos ideas
+% que necesita el lector general), una frase geométrica antes de cada
+% fórmula y una reformulación en lenguaje llano después de cada
+% derivación; todas las fórmulas, tablas y cifras sin cambios.
 % Los objetos de ecuación del Doc no pudieron extraerse como texto; las
 % fórmulas marcadas [reconstruido] abajo se reconstruyeron a partir de
 % la demostración demos/election_martingales.html (funciones talebB /
@@ -53,10 +57,23 @@ elecciones aísla un error correlacionado estructural en las encuestas
 sin dirección fija.
 \end{abstract}
 
-Aplicar el debate matemático entre Nassim Taleb (2017) y
-el motor bayesiano (EKR) a la elección presidencial mexicana
-de 2024 (celebrada el 2 de junio de 2024) ofrece una prueba empírica
-ideal.
+Seis meses antes de la elección presidencial mexicana de 2024, Claudia
+Sheinbaum aventajaba por unos 26 puntos en las encuestas, y ganó por
+32. El resultado no sorprendió a nadie. La pregunta interesante no es
+quién ganó, sino cuánta confianza debía tener cualquiera, y cuándo.
+Dos marcos matemáticos miran las mismas encuestas y dan respuestas
+opuestas --- uno cauteloso al principio y confiado al final, el otro
+confiado todo el tiempo --- y ambos aciertan en algo. Este artículo
+los compara en México 2024, y luego comprueba la comparación en 2018.
+
+Para seguirlo se necesitan dos ideas de la probabilidad, y no más.
+Primera, una probabilidad es un área: imagina una curva de campana, y
+la probabilidad de un suceso es la parte del área de la curva que
+queda a un lado de una línea. Segunda, un pronóstico justo es un
+juego justo: si la probabilidad que anuncias se mueve con las
+noticias, pero su valor esperado mañana es siempre el valor de hoy, el
+pronóstico es una martingala --- no puede contradecirse. Todo en este
+artículo es una de esas dos ideas, aplicada a una elección.
 
 Esa contienda tuvo dos rasgos cuantitativos definitorios:
 
@@ -74,10 +91,19 @@ seguimiento telefónico y en línea (IVR) frente a las encuestas
 domiciliarias cara a cara) mostraron una división amarga antes del día
 de la elección.
 
-Para analizar esta contienda con ambos marcos, el sistema electoral y
-los datos de las encuestas deben traducirse a variables estocásticas.
+El plan: §1 traduce la contienda a un solo número; §2 construye la
+auditoría de Taleb; §3 construye el motor bayesiano; §4 pone los dos
+lado a lado en la cronología de 2024; §5 dice cuál usar y cuándo; §6
+aplica el mismo motor a la elección de 2018 como prueba fuera de
+muestra; §7 saca la conclusión.
 
 \section{Traducción del sistema de mayoría relativa de México a la variable subyacente}
+
+Imagina la contienda como un punto en una línea de 0 a 1, y la línea
+por encima de la cual debe mantenerse la líder es 0.5: la mitad del
+voto a dos candidatos. Todo en este artículo es una afirmación sobre
+dónde está ese punto, a qué distancia está de la línea y cuánto puede
+todavía moverse.
 
 A diferencia del Colegio Electoral de Estados Unidos o de una segunda
 vuelta, la presidencia de México se gana por mayoría relativa simple
@@ -111,7 +137,23 @@ Y_T = \frac{59.76\%}{59.76\% + 27.45\%} = 0.685 \quad (68.5\%)
 Umbral de victoria (precio de ejercicio $K$): $K = 0.5$ (que
 corresponde a un strike sombra $x_K = 0$).
 
+En otras palabras: el strike es la propia línea del 50--50, y en
+unidades sombra está en cero --- el origen del dibujo. Cada
+probabilidad de este artículo es el área de una curva de campana a un
+lado de ese origen.
+
 \section{Aplicación del modelo 1: la martingala sombra de Taleb (arXiv:1703.06351)}
+
+La pregunta de Taleb es: ¿a qué distancia está la líder de perder,
+medida en unidades de cuánto pueden equivocarse las encuestas? La
+proporción a dos candidatos $Y_t$ es un punto en una línea de 0 a 1,
+y 0.5 es la línea por encima de la cual debe mantenerse. La variable
+sombra $x_t$ es ese mismo punto medido de nuevo como una distancia a
+la línea: $x_t = 0$ significa un empate técnico, y $x_t = 0.262$ en
+diciembre de 2023 significa que estaba alrededor de un cuarto de
+unidad de campana por encima de la línea. La función $S$ que convierte
+entre ambas es simplemente el área de la curva de campana: $S(x)$ es
+la parte de la curva que queda a la izquierda de $x$.
 
 El enfoque de Taleb trata $Y_t$ como una martingala acotada impulsada
 por un proceso sombra $X_t$ con parámetro de incertidumbre $\sigma$.
@@ -154,6 +196,17 @@ cerrada de Taleb:
 B(t, T) = \Phi\left(\frac{\sqrt{2}\,x_t}{\sqrt{1 - e^{-2\sigma^2\tau}}}\right).
 \end{equation*}
 
+El dibujo: toma la curva de campana centrada donde dicen las
+encuestas que está, ábrela tanto como las cosas puedan todavía moverse
+antes del día de la elección, y mide el área que queda a la derecha
+de la línea ganadora. La dispersión es el denominador
+$\sqrt{1 - e^{-2\sigma^2\tau}}$: amplia mientras quede tiempo, y se
+reduce a nada cuando $\tau \to 0$. Cuanto mayor la dispersión, más
+área se filtra al otro lado de la línea, y menor la probabilidad. Esa
+es toda la fórmula. La única decisión real es cuán ancha debe ser la
+dispersión --- y ahí es donde se separan el pronosticador ingenuo y
+Taleb.
+
 Con volatilidad ingenua baja ($\sigma = 0.2$):
 \begin{equation*}
 \sqrt{1 - e^{-2(0.04)(0.5)}} = \sqrt{1 - e^{-0.04}} \approx 0.198 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.198}\right) \approx 96.9\%
@@ -163,6 +216,13 @@ Con la volatilidad de Taleb ajustada por cola ($\sigma_T = 0.40$):
 \begin{equation*}
 \sqrt{1 - e^{-2(0.16)(0.5)}} = \sqrt{1 - e^{-0.16}} \approx 0.385 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.385}\right) \approx 83.1\%
 \end{equation*}
+
+En otras palabras: las encuestas apenas se movieron de semana en
+semana, así que un pronosticador que solo mira las encuestas dice
+97\%. La historia dice que las encuestas se han equivocado mucho más
+que sus oscilaciones semanales, así que Taleb abre más la curva y
+dice 83\%. Los 14 puntos entre los dos números son el precio del
+riesgo de cola que las encuestas semanales no pueden ver.
 
 \subsection{Qué nos dice el modelo de Taleb sobre México 2024}
 
@@ -196,14 +256,23 @@ política, para la proporción de voto latente $X_t$, y descomponer la
 incertidumbre en dos fuentes distintas:
 
 Dinámica latente de campaña con reversión a la media
-(Ornstein-Uhlenbeck): el voto logit o sombra $x_t$ revierte hacia el
-equilibrio fundamental $\theta$ (determinado por la aprobación
-presidencial y el crecimiento del PIB):
+(Ornstein-Uhlenbeck): imagina la proporción de voto como una bola en
+un resorte. El resorte está anclado en el equilibrio fundamental
+$\theta$ (determinado por la aprobación presidencial y el crecimiento
+del PIB), y tira del voto sombra $x_t$ de vuelta hacia $\theta$ cada
+vez que un choque lo aparta:
 % [reconstruido] La función ekrB de la demostración usa $x_t$ con
 % reversión a la media a tasa $\kappa$ hacia $\theta_x = S^{-1}(\theta)$.
 \begin{equation*}
 dx_t = \kappa(\theta - x_t)\,dt + \sigma_C\,dW_t.
 \end{equation*}
+
+En otras palabras: en cada instante el voto es atraído hacia los
+fundamentos con fuerza $\kappa$ --- la rigidez del resorte ---
+mientras choques aleatorios de tamaño $\sigma_C$ lo sacuden. Un
+resorte rígido ($\kappa$ grande) significa que los choques mueren
+rápido y el voto se mantiene fijo cerca de $\theta$; eso fue lo que
+pareció México 2024.
 
 En México 2024, $\kappa$ (la fuerza de la lealtad partidista /
 polarización) era muy alta. Incluso después de los tres debates
@@ -211,10 +280,13 @@ presidenciales de abril y mayo de 2024, los choques se disiparon
 rápidamente y $x_t$ se mantuvo fija cerca de $\theta$.
 
 Error sistemático correlacionado de las encuestas ($\varepsilon$):
-esta fue la verdadera historia de México 2024. El resultado final
-($Y_T$) es el voto latente en el momento $T$ más un sesgo sistemático
-desconocido de las encuestas $\varepsilon$ que solo se revela en la
-noche de la elección, cuando se anuncia el conteo rápido del INE:
+imagina una niebla que cubre todas las encuestas a la vez. Cada casa
+mide a través de la misma niebla, así que promediar casas no la
+disipa; solo se levanta en la noche de la elección, cuando se anuncia
+el conteo rápido del INE. Esta fue la verdadera historia de México
+2024. El resultado final ($Y_T$) es el voto latente en el momento $T$
+más este sesgo sistemático desconocido de las encuestas
+$\varepsilon$:
 \begin{equation*}
 Y_T = X_T + \varepsilon.
 \end{equation*}
@@ -245,9 +317,19 @@ v_t = \frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau}) + \sigma_{\mathrm{bias}}^
 donde $\theta_x = S^{-1}(\theta)$ es el equilibrio fundamental en
 unidades sombra y $\tau = T - t$.
 
+En otras palabras: el pronóstico es el área de una curva de campana
+centrada en $\mu_t$ con anchura $\sqrt{v_t}$, a la derecha de cero.
+La anchura tiene dos partes que nunca se confunden: la sacudida
+propia de la campaña,
+$\frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau})$, que se reduce
+cuando $\tau \to 0$, y la niebla, $\sigma_{\mathrm{bias}}^2$, que no.
+Por eso la confianza del motor está acotada en todos los horizontes,
+incluso el día antes de la elección.
+
 \section{Comparación directa en la cronología de la campaña mexicana de 2024}
 
-Comparar cómo se comportan ambos modelos en cuatro hitos críticos de
+Ahora los dos dibujos lado a lado. Comparar cómo se comportan ambos
+modelos en cuatro hitos críticos de
 la campaña mexicana de 2024 ilustra la diferencia práctica:
 
 \begin{table}[ht]
@@ -456,6 +538,14 @@ motor con EKR, auditarlo con Taleb --- y desconfiar de cualquier
 pronóstico cuya probabilidad publicada salte violentamente con una
 sola encuesta mientras afirma tener alta confianza, porque ese salto
 es en sí mismo la violación de la martingala.
+
+Volvamos a las dos ideas del principio: la probabilidad es un área,
+y el pronóstico es un juego justo. La auditoría de Taleb y el motor
+de EKR son ambos juegos justos; solo difieren en sobre qué consideran
+extendida el área --- el tiempo, o la niebla. La campaña de 2024 y la
+comprobación de 2018 coinciden en la forma de la respuesta: construir
+con el motor, auditar con Taleb, y desconfiar de cualquier número que
+afirme más certeza de la que la niebla permite.
 
 \begin{thebibliography}{9}
 

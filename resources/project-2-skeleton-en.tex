@@ -7,6 +7,10 @@
 % milestone table; §2 updated to the calibrated tail volatility).
 % §6 (2018 out-of-sample test) added 1 Dec 2026; the Conclusion is now
 % §7.
+% Accessibility rewrite 1 Dec 2026: opening frame (two ideas a general
+% reader needs), a geometric sentence before each formula, and a
+% plain-language restatement after each derivation; all formulas,
+% tables and numbers unchanged.
 % The Doc's equation objects could not be extracted as text; the
 % formulas marked [reconstructed] below are rebuilt from the demo
 % demos/election_martingales.html (functions talebB / ekrB) and the
@@ -52,9 +56,23 @@ comparison across elections isolates a structural correlated polling
 error with no fixed direction.
 \end{abstract}
 
-Applying the mathematical debate between Nassim Taleb (2017) and
-the Bayesian engine (EKR) to the 2024 Mexican Presidential
-Election (held on June 2, 2024) offers an ideal empirical stress test.
+Six months before Mexico's 2024 presidential election, Claudia
+Sheinbaum led by roughly 26 points in the polls, and she won by 32.
+The result surprised nobody. The interesting question is not who won
+but how sure anyone should have been, and when. Two mathematical
+frameworks look at the same polls and give opposite answers --- one
+cautious early and confident late, the other confident throughout ---
+and both are right about something. This article compares them on
+Mexico 2024, and then checks the comparison on 2018.
+
+You need two ideas from probability to follow it, and no more. First,
+a probability is an area: picture a bell curve, and the chance of an
+event is the share of the curve's area on one side of a line. Second,
+a fair forecast is a fair game: if your stated probability moves as
+news arrives, but its expected value tomorrow is always today's
+value, your forecast is a martingale --- it cannot be caught
+contradicting itself. Everything in this article is one of those two
+ideas, applied to an election.
 
 That race had two defining quantitative features:
 
@@ -69,10 +87,18 @@ Gálvez, and 10.32\% for Máynez. While aggregators got the baseline
 right, individual polls (especially online/IVR trackers vs.\ household
 face-to-face surveys) showed a bitter split prior to election day.
 
-To analyze this race using both frameworks, the electoral system and
-polling data must be translated into stochastic variables.
+The plan: \S1 translates the race into a single number; \S2 builds
+Taleb's audit; \S3 builds the Bayesian engine; \S4 puts the two side
+by side on the 2024 timeline; \S5 says which to use and when; \S6 runs
+the same engine on the 2018 election as an out-of-sample test; \S7
+draws the conclusion.
 
 \section{Translating Mexico's Plurality System into the Underlying Variable}
+
+Picture the race as a point on a line from 0 to 1, and the line the
+leader must stay above is 0.5: half the two-candidate vote.
+Everything in this article is a statement about where that point
+stands, how far it is from the line, and how much it can still move.
 
 Unlike the US Electoral College or a two-round runoff, Mexico's
 presidency is won by simple plurality (mayoría relativa) in a single
@@ -105,9 +131,23 @@ Y_T = \frac{59.76\%}{59.76\% + 27.45\%} = 0.685 \quad (68.5\%)
 Victory Threshold (Strike $K$): $K = 0.5$ (which maps to a shadow
 strike $x_K = 0$).
 
+In words: the strike is the 50--50 line itself, and in shadow units
+it sits at zero --- the origin of the picture. Every probability in
+this article is the area of a bell curve on one side of that origin.
+
 \section{Applying Model 1: Taleb's Shadow Martingale (arXiv:1703.06351)}
 
-Taleb's approach treats $Y_t$ as a bounded martingale driven by a
+Taleb's question is: how far is the leader from losing, measured in
+units of how wrong the polls can be? The two-candidate share $Y_t$
+is a point on a line from 0 to 1, and 0.5 is the line she must stay
+above. The shadow variable $x_t$ is that same point re-measured as a
+distance from the line: $x_t = 0$ means a dead heat, and
+$x_t = 0.262$ in December 2023 means she stood about a quarter of a
+bell-curve unit clear of it. The function $S$ that converts between
+the two is just the bell curve's area: $S(x)$ is the share of the
+curve to the left of $x$.
+
+Taleb's approach treats $Y_t$ as a bounded martingale driven by the
 shadow process $X_t$ with uncertainty parameter $\sigma$. Crucially,
 in Taleb's framework, $\sigma$ must capture not only how much voters
 might change their minds, but also structural polling errors and tail
@@ -144,6 +184,16 @@ formula:
 B(t, T) = \Phi\left(\frac{\sqrt{2}\,x_t}{\sqrt{1 - e^{-2\sigma^2\tau}}}\right).
 \end{equation*}
 
+The picture: take the bell curve centred where the polls say she
+stands, spread it out by how much things can still move before
+election day, and measure the area still to the right of the winning
+line. The spread is the denominator $\sqrt{1 - e^{-2\sigma^2\tau}}$:
+wide while time remains, shrinking to nothing as $\tau \to 0$. The
+wider the spread, the more area leaks across the line, and the lower
+the probability. That is the whole formula. The only real choice is
+how wide the spread should be --- and that is where the naive
+forecaster and Taleb part ways.
+
 Under Naive Low Volatility ($\sigma = 0.2$):
 \begin{equation*}
 \sqrt{1 - e^{-2(0.04)(0.5)}} = \sqrt{1 - e^{-0.04}} \approx 0.198 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.198}\right) \approx 96.9\%
@@ -153,6 +203,12 @@ Under Taleb's Tail-Adjusted Volatility ($\sigma_T = 0.40$):
 \begin{equation*}
 \sqrt{1 - e^{-2(0.16)(0.5)}} = \sqrt{1 - e^{-0.16}} \approx 0.385 \implies B(t, T) = \frac{1}{2} + \frac{1}{2}\text{erf}\left(\frac{0.262}{0.385}\right) \approx 83.1\%
 \end{equation*}
+
+In words: the polls barely moved week to week, so a forecaster who
+only watches the polls says 97\%. History says the polls have been
+wrong by much more than their weekly wiggles, so Taleb spreads the
+curve wider and says 83\%. The 14 points between the two numbers are
+the price of the tail risk the weekly polls cannot see.
 
 \subsection{What Taleb's Model Tells Us About Mexico 2024}
 
@@ -183,26 +239,35 @@ Instead of forcing $Y_t$ to be a martingale, EKR lets you specify a
 realistic political science data-generating process for latent vote
 share $X_t$, and decompose uncertainty into two distinct sources:
 
-Mean-Reverting Latent Campaign Dynamics (Ornstein-Uhlenbeck): Let
-the logit or shadow vote $x_t$ revert toward the fundamental
-equilibrium $\theta$ (determined by presidential approval and GDP
-growth):
+Mean-Reverting Latent Campaign Dynamics (Ornstein-Uhlenbeck): Picture
+the vote share as a ball on a spring. The spring is anchored at the
+fundamental equilibrium $\theta$ (determined by presidential approval
+and GDP growth), and it pulls the shadow vote $x_t$ back toward
+$\theta$ whenever a shock pushes it away:
 % [reconstructed] The demo's ekrB uses $x_t$ mean-reverting with rate
 % $\kappa$ toward $\theta_x = S^{-1}(\theta)$.
 \begin{equation*}
 dx_t = \kappa(\theta - x_t)\,dt + \sigma_C\,dW_t.
 \end{equation*}
 
+In words: at every instant the vote is pulled toward the fundamentals
+with strength $\kappa$ --- the stiffness of the spring --- while
+random shocks of size $\sigma_C$ jiggle it. A stiff spring ($\kappa$
+large) means shocks die fast and the vote stays pinned near $\theta$;
+that is what Mexico 2024 looked like.
+
 In Mexico 2024, $\kappa$ (the strength of partisan
 loyalty/polarization) was very high. Even after the three presidential
 debates in April and May 2024, shocks dissipated quickly and $x_t$
 stayed pinned near $\theta$.
 
-Systematic Correlated Polling Error ($\varepsilon$): This was the
-true story of Mexico 2024. The final outcome ($Y_T$) is the latent
-vote at time $T$ plus an unknown systematic survey bias $\varepsilon$
-that only reveals itself on Election Night when the INE Quick Count
-(Conteo Rápido) is announced:
+Systematic Correlated Polling Error ($\varepsilon$): Picture a fog
+that sits over all the polls at once. Every house measures through
+the same fog, so averaging houses does not clear it; it lifts only
+on Election Night, when the INE Quick Count (Conteo Rápido) is
+announced. This was the true story of Mexico 2024. The final outcome
+($Y_T$) is the latent vote at time $T$ plus this unknown systematic
+survey bias $\varepsilon$:
 \begin{equation*}
 Y_T = X_T + \varepsilon.
 \end{equation*}
@@ -232,10 +297,19 @@ v_t = \frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau}) + \sigma_{\mathrm{bias}}^
 where $\theta_x = S^{-1}(\theta)$ is the fundamental equilibrium in
 shadow units and $\tau = T - t$.
 
+In words: the forecast is the area of a bell curve centred at
+$\mu_t$ with width $\sqrt{v_t}$, to the right of zero. The width has
+two parts that never mix up: the campaign's own jiggle,
+$\frac{\sigma_C^2}{2\kappa}(1 - e^{-2\kappa\tau})$, which shrinks as
+$\tau \to 0$, and the fog, $\sigma_{\mathrm{bias}}^2$, which does not.
+That is why the engine's confidence is capped at every horizon, even
+the day before the election.
+
 \section{Direct Comparison on the 2024 Mexican Timeline}
 
-Comparing how both models behave at four critical milestones of the
-2024 Mexican campaign illustrates the practical difference:
+Now the two pictures side by side. Comparing how both models behave
+at four critical milestones of the 2024 Mexican campaign illustrates
+the practical difference:
 
 \begin{table}[ht]
 \centering
@@ -429,6 +503,14 @@ is the complementary one: build the engine with EKR, audit it with
 Taleb --- and distrust any forecast whose published probability swings
 wildly on a single poll while claiming high confidence, because that
 swing is itself the martingale violation.
+
+Return to the two ideas from the start: the probability is an area,
+and the forecast is a fair game. Taleb's audit and EKR's engine are
+both fair games; they differ only in what they take the area to be
+spread over --- time, or the fog. The 2024 campaign and the 2018
+check agree on the shape of the answer: build with the engine, audit
+with Taleb, and distrust any number that claims more certainty than
+the fog allows.
 
 \begin{thebibliography}{9}
 
