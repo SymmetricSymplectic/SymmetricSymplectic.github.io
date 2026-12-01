@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Comparación entre la martingala acotada de Taleb y el modelo bayesiano de Ernst–Kendall–Rosenthal, aplicada a la elección presidencial de México de 2024.">
+<meta name="description" content="Comparación entre la martingala acotada de Taleb y el motor bayesiano (EKR), aplicada a la elección presidencial de México de 2024.">
 <title>Elecciones como martingalas · Taleb, EKR y México 2024</title>
 <style>
 *{box-sizing:border-box}
@@ -147,7 +147,7 @@ sub,sup{line-height:0;font-size:.72em}
 <header class="hero">
   <div class="eyebrow">Laboratorio de probabilidad · Elecciones</div>
   <h1>Ganar no es lo mismo que ir arriba en las encuestas.</h1>
-  <p class="lead">Una elección se decide en una fecha, pero la probabilidad de ganarla se revisa todos los días. Taleb y Ernst–Kendall–Rosenthal proponen dos maneras de que esas revisiones sean coherentes. Aquí las comparamos y las aplicamos a México 2024.</p>
+  <p class="lead">Una elección se decide en una fecha, pero la probabilidad de ganarla se revisa todos los días. Taleb y el motor bayesiano (EKR) proponen dos maneras de que esas revisiones sean coherentes. Aquí las comparamos y las aplicamos a México 2024.</p>
   <div class="hero-meta"><span>Lectura: 10–12 min</span><span>5 gráficas interactivas</span><span>Resultados oficiales del INE</span></div>
   <nav class="toc" aria-label="Contenido del demo"><a href="#idea">La idea</a><a href="#laboratorio">Laboratorio</a><a href="#taleb">Taleb</a><a href="#ekr">EKR</a><a href="#comparacion">Comparación</a><a href="#mexico">México 2024</a><a href="#precision">Precisiones</a></nav>
   <div class="summary">
@@ -378,9 +378,9 @@ sub,sup{line-height:0;font-size:.72em}
 </section>
 
 <section id="ekr">
-  <div class="eyebrow">03 · Ernst–Kendall–Rosenthal (2019)</div>
+  <div class="eyebrow">03 · El motor bayesiano (EKR)</div>
   <h2>La probabilidad ya era una martingala</h2>
-  <p class="lead">En 2019, Philip Ernst, Wilfrid Kendall y Jeffrey Rosenthal respondieron que el supuesto de Taleb es más fuerte de lo necesario. No hace falta que el voto <em>Y</em> sea una martingala: <em>B<sub>t</sub></em> = 𝔼[<em>I</em> | ℱ<sub>t</sub>] ya lo es, para cualquier proceso de votos razonable, por la propiedad de la torre.</p>
+  <p class="lead">La respuesta bayesiana a Taleb es la de Aubrey Clayton (2019): el supuesto de Taleb es más fuerte de lo necesario. No hace falta que el voto <em>Y</em> sea una martingala: <em>B<sub>t</sub></em> = 𝔼[<em>I</em> | ℱ<sub>t</sub>] ya lo es, para cualquier proceso de votos razonable, por la propiedad de la torre. El motor que se construye aquí con esa idea se etiqueta EKR.</p>
   <div class="math">
     <div>𝔼[<em>B<sub>u</sub></em> | ℱ<sub>t</sub>] = 𝔼[𝔼[<em>I</em> | ℱ<sub>u</sub>] | ℱ<sub>t</sub>]</div>
     <div>= 𝔼[<em>I</em> | ℱ<sub>t</sub>] = <em>B<sub>t</sub></em>.</div>
@@ -446,15 +446,15 @@ sub,sup{line-height:0;font-size:.72em}
   <div class="scroll">
     <table class="compare">
       <caption class="sr-only">Comparación entre el modelo de Taleb y el modelo EKR</caption>
-      <thead><tr><th scope="col">Aspecto</th><th scope="col">Taleb (2017)</th><th scope="col">EKR (2019)</th></tr></thead>
+      <thead><tr><th scope="col">Aspecto</th><th scope="col">Taleb (2017)</th><th scope="col">EKR</th></tr></thead>
       <tbody>
-        <tr><td>Qué modela</td><td data-label="Taleb (2017)">El voto <em>Y</em> como martingala acotada y su precio binario <em>B</em>.</td><td data-label="EKR (2019)">El voto latente <em>X</em>, las encuestas y la probabilidad condicional <em>B</em>.</td></tr>
-        <tr><td>Supuesto clave</td><td data-label="Taleb (2017)"><em>Y</em> no tiene deriva.</td><td data-label="EKR (2019)"><em>Y</em> puede tener deriva; <em>B</em> es martingala por la torre.</td></tr>
-        <tr><td>Proceso</td><td data-label="Taleb (2017)"><em>dX</em> = σ²<em>X dt</em> + σ<em>dW</em>; <em>Y</em> = <em>S</em>(<em>X</em>).</td><td data-label="EKR (2019)"><em>dX</em> = κ(θ<sub><em>x</em></sub> − <em>X</em>)<em>dt</em> + σ<sub>c</sub><em>dW</em>; encuesta = <em>X</em> + η + ε.</td></tr>
-        <tr><td>Incertidumbre</td><td data-label="Taleb (2017)">Una sola escala σ.</td><td data-label="EKR (2019)">Volatilidad de campaña σ<sub>c</sub> + sesgo sistemático σ<sub>bias</sub>.</td></tr>
-        <tr><td>Ventaja</td><td data-label="Taleb (2017)">Simple, cerrada, con cota natural. Ideal para auditar coherencia.</td><td data-label="EKR (2019)">Realista: fundamentos, reversión, error correlacionado y filtro de Kalman.</td></tr>
-        <tr><td>Riesgo</td><td data-label="Taleb (2017)">Sobre-restrictivo; σ difícil de calibrar; ignora deriva y sesgo.</td><td data-label="EKR (2019)">Más parámetros; θ y σ<sub>bias</sub> no observables; riesgo de sobreajuste.</td></tr>
-        <tr><td>Uso recomendado</td><td data-label="Taleb (2017)">Prueba de coherencia y auditoría de saltos.</td><td data-label="EKR (2019)">Motor de pronóstico y combinación de encuestas.</td></tr>
+        <tr><td>Qué modela</td><td data-label="Taleb (2017)">El voto <em>Y</em> como martingala acotada y su precio binario <em>B</em>.</td><td data-label="EKR">El voto latente <em>X</em>, las encuestas y la probabilidad condicional <em>B</em>.</td></tr>
+        <tr><td>Supuesto clave</td><td data-label="Taleb (2017)"><em>Y</em> no tiene deriva.</td><td data-label="EKR"><em>Y</em> puede tener deriva; <em>B</em> es martingala por la torre.</td></tr>
+        <tr><td>Proceso</td><td data-label="Taleb (2017)"><em>dX</em> = σ²<em>X dt</em> + σ<em>dW</em>; <em>Y</em> = <em>S</em>(<em>X</em>).</td><td data-label="EKR"><em>dX</em> = κ(θ<sub><em>x</em></sub> − <em>X</em>)<em>dt</em> + σ<sub>c</sub><em>dW</em>; encuesta = <em>X</em> + η + ε.</td></tr>
+        <tr><td>Incertidumbre</td><td data-label="Taleb (2017)">Una sola escala σ.</td><td data-label="EKR">Volatilidad de campaña σ<sub>c</sub> + sesgo sistemático σ<sub>bias</sub>.</td></tr>
+        <tr><td>Ventaja</td><td data-label="Taleb (2017)">Simple, cerrada, con cota natural. Ideal para auditar coherencia.</td><td data-label="EKR">Realista: fundamentos, reversión, error correlacionado y filtro de Kalman.</td></tr>
+        <tr><td>Riesgo</td><td data-label="Taleb (2017)">Sobre-restrictivo; σ difícil de calibrar; ignora deriva y sesgo.</td><td data-label="EKR">Más parámetros; θ y σ<sub>bias</sub> no observables; riesgo de sobreajuste.</td></tr>
+        <tr><td>Uso recomendado</td><td data-label="Taleb (2017)">Prueba de coherencia y auditoría de saltos.</td><td data-label="EKR">Motor de pronóstico y combinación de encuestas.</td></tr>
         <tr><td>Lo que comparten</td><td colspan="2"><em>B<sub>t</sub></em> = 𝔼[<em>I</em> | ℱ<sub>t</sub>] es martingala; el desacuerdo es sobre <em>Y</em>, no sobre <em>B</em>.</td></tr>
       </tbody>
     </table>
@@ -566,9 +566,9 @@ sub,sup{line-height:0;font-size:.72em}
   <h3>Fuentes</h3>
   <ul class="source-list">
     <li>Nassim Nicholas Taleb, <em>Election Predictions as Martingales: An Arbitrage Approach</em>, arXiv:1703.06351. <a href="https://arxiv.org/abs/1703.06351">arxiv.org/abs/1703.06351</a></li>
-    <li>Philip A. Ernst, Wilfrid S. Kendall y Jeffrey S. Rosenthal, <em>Election predictions are arbitrage-free: response to Taleb</em>, arXiv:1907.01576. <a href="https://arxiv.org/abs/1907.01576">arxiv.org/abs/1907.01576</a></li>
+    <li>Aubrey Clayton, <em>Election predictions are arbitrage-free: response to Taleb</em>, arXiv:1907.01576. <a href="https://arxiv.org/abs/1907.01576">arxiv.org/abs/1907.01576</a></li>
     <li>Instituto Nacional Electoral, resultados de los cómputos distritales de la elección presidencial de 2024 (<a href="https://centralelectoral.ine.mx/2024/06/09/informa-ine-que-se-computaron-60-millones-115-mil-184-votos-en-la-eleccion-presidencial/">cómputos</a>) y participación ciudadana de 61% (<a href="https://centralelectoral.ine.mx/2024/06/09/votacion-total-cuantificada-de-los-computos-distritales-indico-que-la-participacion-ciudadana-en-elecciones-2024-fue-del-61-por-ciento/">comunicado</a>).</li>
-    <li>Convención de la conversación de Gemini incluida en <code>resources/ElectionMartingalesConvo.pdf</code>: exposición del artículo, respuesta de EKR y aplicación a México 2024.</li>
+    <li>Convención de la conversación de Gemini incluida en <code>resources/ElectionMartingalesConvo.pdf</code>: exposición del artículo, la respuesta de Clayton y el motor EKR, y aplicación a México 2024.</li>
   </ul>
   <p class="small">Demo educativo. No es asesoría electoral ni financiera. Las simulaciones usan una semilla fija para que las comparaciones sean reproducibles; «Otra muestra» cambia la semilla de las trayectorias.</p>
 </section>
