@@ -5,6 +5,8 @@
 % «Cómo aplicaría estos dos modelos para analizar el...» (6 nov 2026),
 % con la calibración del 30 nov 2026 (§4 completada con la tabla
 % calibrada de hitos; §2 actualizada a la volatilidad de cola calibrada).
+% §6 (prueba fuera de muestra de 2018) añadida el 1 dic 2026; la
+% Conclusión es ahora la §7.
 % Los objetos de ecuación del Doc no pudieron extraerse como texto; las
 % fórmulas marcadas [reconstruido] abajo se reconstruyeron a partir de
 % la demostración demos/election_martingales.html (funciones talebB /
@@ -44,7 +46,11 @@ tuvo dos rasgos cuantitativos definitorios --- una ventaja amplia y
 notablemente estable en las encuestas, y un sesgo oculto y
 correlacionado en las encuestas --- y los dos marcos los leen de
 maneras opuestas. El veredicto del artículo es complementario: la
-lectura útil es construir con EKR y auditar con Taleb.
+lectura útil es construir con EKR y auditar con Taleb. Una sección
+final aplica el mismo motor calibrado a la elección de 2018 como
+prueba fuera de muestra: el cruce se reproduce, y la comparación entre
+elecciones aísla un error correlacionado estructural en las encuestas
+sin dirección fija.
 \end{abstract}
 
 Aplicar el debate matemático entre Nassim Taleb (2017) y
@@ -350,15 +356,96 @@ cuya probabilidad publicada salte violentamente con una sola encuesta
 mientras afirma tener alta confianza está violando la condición de
 martingala.
 
+\section{Prueba fuera de muestra: la elección de 2018}
+
+La calibración de §4 se ajustó con 2024. La comprobación natural es
+otra elección, y México ofrece una cercana: la elección presidencial
+del 1 de julio de 2018, en la que Andrés Manuel López Obrador
+aventajaba a Ricardo Anaya por un margen amplio y estable --- la misma
+forma que en 2024, pero con una diferencia que importa. En 2018 la
+proporción bipersonal del líder subió a lo largo de la campaña en
+lugar de mantenerse plana: la encuesta de encuestas de Oraculus le
+daba a AMLO $Y = 0.600$ en diciembre de 2017 y $0.579$ en marzo de
+2018, luego $0.647$ en mayo y $0.649$ en las últimas encuestas, frente
+a un $Y_T = 0.705$ final (AMLO 53.19\%, Anaya
+22.28\%).\footnote{Promedios mensuales de Oraculus para noviembre de
+2017--marzo de 2018 según lo publicado en marzo de 2018; las cifras de
+abril y mayo son medias de las encuestas listadas para esos meses, no
+promedios propios de Oraculus; la cifra de cierre es la encuesta de
+encuestas de Oraculus del 27 de junio de 2018. Resultado final:
+Instituto Nacional Electoral, cómputos distritales 2018.} Aplicamos el
+mismo motor a esos hitos, con los parámetros calibrados de 2024 sin
+cambios salvo $\theta$: no hay en 2018 un ancla de aprobación como la
+de 2024, así que $\theta = 0.60$, la media de $Y$ durante la campaña.
+
+\begin{table}[h]
+\centering
+\caption{Los hitos de 2018 bajo el motor calibrado con 2024
+($\sigma_T = 0.40$, $\sigma = 0.20$, $\kappa = 2.0$, $\theta = 0.60$,
+$\sigma_C = 0.20$, $\sigma_{\mathrm{bias}} = 0.15$).}
+\begin{tabular}{lcccc}
+\toprule
+Hito & $Y$ ($\tau$) & Taleb & Ingenua & EKR \\
+\midrule
+dic 2017 & 0.600 (0.54) & 73.8\% & 89.2\% & 84.4\% \\
+mar 2018 & 0.579 (0.30) & 74.6\% & 90.3\% & 82.2\% \\
+may 2018 & 0.647 (0.10) & 98.4\% & 100\% & 94.1\% \\
+Cierre (1 jul) & 0.649 (0) & 100\% & 100\% & 96.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tres cosas sobreviven al cambio de elección. Primero, el cruce:
+Taleb menos EKR da $-10.6$, $-7.6$, $+4.2$, $+3.5$ puntos porcentuales
+en los cuatro hitos, y el cruce marzo--mayo se mantiene para
+$\sigma_T$ en todo $0.30$--$0.50$ --- el mismo gozne que en 2024, con
+la misma forma. Segundo, la volatilidad ingenua: los movimientos
+mensuales de la serie sombra de 2018 anualizan a $0.16$, igual que en
+2024, así que $\sigma = 0.20$ queda confirmado en una segunda
+elección. Tercero, el piso de sesgo: EKR se detiene en $96.5\%$ al
+cierre, por debajo del $100\%$ de Taleb, por la misma razón que en
+2024 --- las últimas encuestas fallaron por $e = +0.109$ en unidades
+sombra, con la proporción de AMLO subestimada otra vez.
+
+Dos cosas no sobreviven sin cambios. La columna de EKR no es plana en
+2018: sube de $82\%$ a $96\%$ porque las encuestas vieron el repunte,
+así que la columna plana de §4 era una propiedad de las encuestas
+planas de 2024, no del motor. Y las cifras tempranas de EKR dependen
+de $\theta$: con $\theta = 0.66$, el valor de 2024, diciembre leería
+$92.4\%$ en lugar de $84.4\%$ y marzo $88.9\%$ en lugar de $82.2\%$,
+mientras que mayo y el cierre se mueven menos de dos puntos. El
+pronóstico de principios de campaña depende de lo que se tome por
+fundamentos, y en 2018 --- AMLO como retador, sin ancla de
+aprobación --- los fundamentos eran genuinamente disputados.
+
+Eso nos lleva a la pregunta estructural. En las cuatro elecciones
+mexicanas que hemos examinado, la falla del agregado final es
+$e = -0.101$ (2012), $+0.109$ (2018), $-0.043$ (Estado de México 2023),
+$+0.126$ (2024): una media de $+0.02$ y una falla absoluta media de
+$0.096$ unidades sombra, muy por encima de lo que dejaría el error
+muestral independiente tras promediar muchas encuestas. Hay un error
+correlacionado estructural en las encuestas mexicanas, de magnitud
+$\sigma_{\mathrm{bias}} \approx 0.10$--$0.15$, que ningún promediado
+elimina. Pero su signo cambia de elección en elección, así que no hay
+un sesgo permanente en ninguna dirección: dos fallas favorables a
+MORENA seguidas (2018, 2024) no son una estructura. El mecanismo
+también difiere --- la falla de 2018 cabalgó un repunte tardío real
+que las encuestas vieron a medias, mientras que la de 2024 fue una
+falla pura de nivel con la escisión casa por casa y en línea de §3. Lo
+que la prueba de 2018 establece es que la calibración no está
+ajustada a 2024: el cruce, la volatilidad ingenua y el piso de sesgo
+sobreviven al cambio de elección. Lo que no establece es ninguna
+afirmación sobre la dirección de la próxima falla.
+
 \section{Conclusión}
 % Nuevo: de las sugerencias de mejora del 26 nov 2026 (la «Lección de
 % México» de la demostración). Un párrafo; la §4 del artículo ya
 % contiene la sustancia.
 
-Una elección es una sola realización, y el resultado final no
+Dos elecciones son dos realizaciones, y ningún resultado final
 distingue a los modelos: ambas lecturas son consistentes con
-$Y_T = 0.685$. Lo que la comparación sí distingue es la fuente de la
-incertidumbre. La cautela de Taleb es peso del calendario: mientras
+$Y_T = 0.685$ en 2024 y con $Y_T = 0.705$ en 2018. Lo que la
+comparación sí distingue es la fuente de la incertidumbre. La cautela de Taleb es peso del calendario: mientras
 queda tiempo, la martingala sombra se niega a tener confianza, y su
 confianza llega solo cuando se agota el calendario. La confianza de
 EKR es peso del sesgo: el motor tenía confianza desde diciembre
@@ -386,6 +473,12 @@ are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
 Distritales 2024}, 2 de junio de 2024.
 
 \bibitem{oraculus} Oraculus, \textit{Poll of Polls: Mexico 2024},
+agregador en línea.
+
+\bibitem{ine2018} Instituto Nacional Electoral, \textit{Cómputos
+Distritales 2018}, 1 de julio de 2018.
+
+\bibitem{oraculus2018} Oraculus, \textit{Poll of Polls: Mexico 2018},
 agregador en línea.
 
 \end{thebibliography}

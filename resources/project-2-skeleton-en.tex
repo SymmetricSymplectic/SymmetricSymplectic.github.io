@@ -5,6 +5,8 @@
 % "Cómo aplicaría estos dos modelos para analizar el..." (6 Nov 2026),
 % with the calibration of 30 Nov 2026 (§4 filled with the calibrated
 % milestone table; §2 updated to the calibrated tail volatility).
+% §6 (2018 out-of-sample test) added 1 Dec 2026; the Conclusion is now
+% §7.
 % The Doc's equation objects could not be extracted as text; the
 % formulas marked [reconstructed] below are rebuilt from the demo
 % demos/election_martingales.html (functions talebB / ekrB) and the
@@ -44,7 +46,10 @@ defining quantitative features --- a wide, remarkably stable polling
 lead, and a hidden correlated polling bias --- and the two frameworks
 read them in opposite ways. The verdict of the article is
 complementary: build the engine with the Bayesian model, audit it with
-Taleb.
+Taleb. A final section runs the same calibrated engine on the 2018
+election as an out-of-sample test: the crossing reproduces, and the
+comparison across elections isolates a structural correlated polling
+error with no fixed direction.
 \end{abstract}
 
 Applying the mathematical debate between Nassim Taleb (2017) and
@@ -329,15 +334,92 @@ time. Any forecaster whose published probability swings wildly on a
 single poll while claiming high confidence is violating the martingale
 condition.
 
+\section{Out-of-Sample Test: The 2018 Election}
+
+The calibration of §4 was fitted on 2024. The natural check is
+another election, and Mexico offers a close one: the presidential
+election of 1 July 2018, in which Andrés Manuel López Obrador led
+Ricardo Anaya by a wide and stable margin --- the same shape as 2024,
+but with one difference that matters. In 2018 the leader's
+two-candidate share rose through the campaign instead of sitting flat:
+Oraculus's poll of polls had AMLO at $Y = 0.600$ in December 2017 and
+$0.579$ in March 2018, then $0.647$ in May and $0.649$ in the final
+polls, against a final $Y_T = 0.705$ (AMLO 53.19\%, Anaya
+22.28\%).\footnote{Monthly Oraculus averages for November 2017--March
+2018 as reported in March 2018; the April and May figures are means of
+the polls listed for those months, not Oraculus's own averages; the
+closing figure is Oraculus's poll of polls of 27 June 2018. Final
+result: Instituto Nacional Electoral, cómputos distritales 2018.} We
+run the same engine on those milestones, with the 2024 calibrated
+parameters unchanged except for $\theta$: there is no 2018 approval
+anchor like 2024's, so $\theta = 0.60$, the campaign mean of $Y$.
+
+\begin{table}[h]
+\centering
+\caption{The 2018 milestones under the 2024-calibrated engine
+($\sigma_T = 0.40$, $\sigma = 0.20$, $\kappa = 2.0$, $\theta = 0.60$,
+$\sigma_C = 0.20$, $\sigma_{\mathrm{bias}} = 0.15$).}
+\begin{tabular}{lcccc}
+\toprule
+Milestone & $Y$ ($\tau$) & Taleb & Naive & EKR \\
+\midrule
+Dec 2017 & 0.600 (0.54) & 73.8\% & 89.2\% & 84.4\% \\
+Mar 2018 & 0.579 (0.30) & 74.6\% & 90.3\% & 82.2\% \\
+May 2018 & 0.647 (0.10) & 98.4\% & 100\% & 94.1\% \\
+Close (1 Jul) & 0.649 (0) & 100\% & 100\% & 96.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things survive the change of election. First, the crossing:
+Taleb minus EKR runs $-10.6$, $-7.6$, $+4.2$, $+3.5$ percentage points
+across the four milestones, and the March--May crossing holds for
+$\sigma_T$ anywhere in $0.30$--$0.50$ --- the same hinge as in 2024,
+with the same shape. Second, the naive volatility: the monthly moves
+of the 2018 shadow series annualise to $0.16$, the same as 2024, so
+$\sigma = 0.20$ is confirmed on a second election. Third, the bias
+floor: EKR stops at $96.5\%$ at the close, short of Taleb's $100\%$,
+for the same reason as in 2024 --- the final polls missed by
+$e = +0.109$ in shadow units, AMLO's share underestimated again.
+
+Two things do not survive unchanged. The EKR column is not flat in
+2018: it climbs from $82\%$ to $96\%$ because the polls saw the surge,
+so the flat column of §4 was a property of 2024's flat polls, not of
+the engine. And the early EKR figures depend on $\theta$: at
+$\theta = 0.66$, the 2024 value, December would read $92.4\%$ rather
+than $84.4\%$ and March $88.9\%$ rather than $82.2\%$, while May and
+the close move by less than two points. The early-campaign forecast
+depends on what you take the fundamentals to be, and in 2018 --- AMLO
+the challenger, no approval anchor --- the fundamentals were genuinely
+contested.
+
+That brings us to the structural question. Across the four Mexican
+elections we have examined, the final aggregate miss is
+$e = -0.101$ (2012), $+0.109$ (2018), $-0.043$ (Estado de México 2023),
+$+0.126$ (2024): a mean of $+0.02$ and a mean absolute miss of $0.096$
+shadow units, far above what independent sampling error would leave
+after averaging many polls. There is a structural correlated polling
+error in Mexico, of magnitude $\sigma_{\mathrm{bias}} \approx
+0.10$--$0.15$, which no amount of averaging removes. But its sign
+flips from election to election, so there is no permanent bias in
+either direction: two MORENA-favourable misses in a row (2018, 2024)
+are not a structure. The mechanism differs too --- 2018's miss rode a
+real late surge the polls half-saw, while 2024's was a pure level miss
+with the house-to-house and online split of §3. What the 2018 test
+establishes is that the calibration is not fitted to 2024: the
+crossing, the naive volatility, and the bias floor all survive the
+change of election. What it does not establish is any claim about the
+direction of the next miss.
+
 \section{Conclusion}
 % New: from the 26 Nov 2026 improvement suggestions (the demo's
 % "La lección de México"). One paragraph; the article's §4 already
 % carries the substance.
 
-One election is one realisation, and the final result does not
-distinguish the models: both readings are consistent with
-$Y_T = 0.685$. What the comparison does distinguish is the source of
-the uncertainty. Taleb's caution is calendar weight: while time
+Two elections are two realisations, and neither final result
+distinguishes the models: both readings are consistent with
+$Y_T = 0.685$ in 2024 and with $Y_T = 0.705$ in 2018. What the
+comparison does distinguish is the source of the uncertainty. Taleb's caution is calendar weight: while time
 remains, the shadow martingale refuses to be confident, and its
 confidence arrives only as the calendar runs out. EKR's confidence is
 bias weight: the engine was confident from December onward because
@@ -364,6 +446,12 @@ are arbitrage-free: response to Taleb}, arXiv:1907.01576 (2019).
 Distritales 2024}, 2 June 2024.
 
 \bibitem{oraculus} Oraculus, \textit{Poll of Polls: Mexico 2024},
+online aggregator.
+
+\bibitem{ine2018} Instituto Nacional Electoral, \textit{Cómputos
+Distritales 2018}, 1 July 2018.
+
+\bibitem{oraculus2018} Oraculus, \textit{Poll of Polls: Mexico 2018},
 online aggregator.
 
 \end{thebibliography}
