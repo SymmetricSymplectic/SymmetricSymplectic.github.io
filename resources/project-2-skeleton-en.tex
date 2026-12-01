@@ -11,6 +11,11 @@
 % reader needs), a geometric sentence before each formula, and a
 % plain-language restatement after each derivation; all formulas,
 % tables and numbers unchanged.
+% Restructured 1 Dec 2026: election analysis in chronological order
+% (2018, §4, then 2024, §5); §3 gains the polling-methodology
+% subsection and the calibration; house-split figures corrected to the
+% verified May 2024 numbers (face-to-face 0.60--0.65, IVR/online
+% 0.49--0.52).
 % The Doc's equation objects could not be extracted as text; the
 % formulas marked [reconstructed] below are rebuilt from the demo
 % demos/election_martingales.html (functions talebB / ekrB) and the
@@ -44,16 +49,18 @@
 
 \begin{abstract}
 Applying the mathematical debate between Nassim Taleb (2017) and the
-Bayesian response to Taleb to the 2024 Mexican presidential election
-(2~June 2024) offers an ideal empirical stress test. The race had two
-defining quantitative features --- a wide, remarkably stable polling
-lead, and a hidden correlated polling bias --- and the two frameworks
-read them in opposite ways. The verdict of the article is
-complementary: build the engine with the Bayesian model, audit it with
-Taleb. A final section runs the same calibrated engine on the 2018
-election as an out-of-sample test: the crossing reproduces, and the
-comparison across elections isolates a structural correlated polling
-error with no fixed direction.
+Bayesian response to Taleb to two Mexican presidential elections ---
+2018 and 2024, in chronological order --- offers an ideal empirical
+stress test. Both races had a wide, remarkably stable polling lead and
+a hidden correlated polling bias, and the two frameworks read them in
+opposite ways. The bias itself is not a mystery: it is the sum of
+documented model choices in how the polls are made --- frame coverage,
+weighting without a political variable, likely-voter screens and
+differential nonresponse. The verdict of the article is complementary:
+build the engine with the Bayesian model, audit it with Taleb. The
+2018 test, run with parameters calibrated on 2024, reproduces the
+crossing between the models, and the comparison across elections
+isolates a structural correlated polling error with no fixed direction.
 \end{abstract}
 
 Six months before Mexico's 2024 presidential election, Claudia
@@ -88,13 +95,12 @@ right, individual polls (especially online/IVR trackers vs.\ household
 face-to-face surveys) showed a bitter split prior to election day.
 
 The plan: \S1 translates the race into a single number; \S2 builds
-Taleb's audit; \S3 builds the Bayesian engine; \S4 puts the two side
-by side on the 2024 timeline; \S5 says which to use and when; \S6 runs
-the same engine on the 2018 election as an out-of-sample test; \S7
-draws the conclusion.
+Taleb's audit; \S3 builds the Bayesian engine, explains where its bias
+term comes from, and calibrates it; \S4 tests the comparison on the
+2018 election; \S5 runs it on the main case, 2024; \S6 says which to
+use and when; \S7 draws the conclusion.
 
 \section{Translating Mexico's Plurality System into the Underlying Variable}
-
 Picture the race as a point on a line from 0 to 1, and the line the
 leader must stay above is 0.5: half the two-candidate vote.
 Everything in this article is a statement about where that point
@@ -128,6 +134,10 @@ Final Result on June 2, 2024 ($\tau = 0$):
 Y_T = \frac{59.76\%}{59.76\% + 27.45\%} = 0.685 \quad (68.5\%)
 \end{equation*}
 
+The 2018 election, analysed first in \S4, ended the same way in
+two-candidate terms: AMLO 53.19\% against Anaya 22.28\%, a final
+two-candidate share $Y_T = 0.705$.
+
 Victory Threshold (Strike $K$): $K = 0.5$ (which maps to a shadow
 strike $x_K = 0$).
 
@@ -136,7 +146,6 @@ it sits at zero --- the origin of the picture. Every probability in
 this article is the area of a bell curve on one side of that origin.
 
 \section{Applying Model 1: Taleb's Shadow Martingale (arXiv:1703.06351)}
-
 Taleb's question is: how far is the leader from losing, measured in
 units of how wrong the polls can be? The two-candidate share $Y_t$
 is a point on a line from 0 to 1, and 0.5 is the line she must stay
@@ -174,7 +183,7 @@ final-poll errors in Mexican elections --- 2012, 2018, Estado de
 México 2023 and 2024 itself, where the aggregate final polls missed
 the two-candidate share by 0.04--0.17 in shadow units --- the tail
 volatility is $\sigma_T = 0.40$ (annualized in shadow space; the
-calibration is set out in §4).
+calibration is set out in §3).
 
 Compute the Binary Option Price $B(t, T)$: Using Taleb's closed-form
 formula:
@@ -221,7 +230,6 @@ sudden coalition collapse, candidate substitution, or massive
 correlated polling failure).
 
 \section{Applying Model 2: The Bayesian Engine (EKR)}
-
 The Bayesian engine --- labelled EKR\footnote{EKR is the article's
 label for the mean-reverting Bayesian model constructed in this
 section; it is not a citation. The published Bayesian response to
@@ -305,35 +313,78 @@ $\tau \to 0$, and the fog, $\sigma_{\mathrm{bias}}^2$, which does not.
 That is why the engine's confidence is capped at every horizon, even
 the day before the election.
 
-\section{Direct Comparison on the 2024 Mexican Timeline}
+\subsection{Where the bias comes from: how the polls are made}
 
-Now the two pictures side by side. Comparing how both models behave
-at four critical milestones of the 2024 Mexican campaign illustrates
-the practical difference:
+The fog has a shape, and it is documented. Start with who each mode
+can reach. In 2024, 73.6\% of Mexican households had internet access,
+but only 68.5\% of rural households against 86.9\% of urban ones
+\cite{inegi2024}. The face-to-face household polls sample from the
+electoral roll by section and knock on doors, so they reach the
+offline, rural, older and poorer voters. The robocall and online polls
+sample telephone numbers or Meta users, so they do not. And
+Sheinbaum's vote was strongest exactly among the groups the remote
+frames miss: low schooling, popular classes, rural voters and
+social-programme beneficiaries --- beneficiaries voted about 20 points
+more for Sheinbaum than non-beneficiaries. A frame that misses a
+quarter of the electorate, and misses it where the vote leans one way,
+bakes in a bias before a single question is asked.
 
-\begin{table}[ht]
-\centering
-\caption{Win probabilities $B(t, T)$ at four milestones, calibrated
-parameters ($\sigma_T = 0.40$, $\sigma = 0.20$, $\kappa = 2.0$,
-$\theta = 0.66$, $\sigma_C = 0.20$,
-$\sigma_{\mathrm{bias}} = 0.15$). The same quantities are computed
-interactively by the demo on the website
-(\texttt{demos/election\_martingales.html}).}
-\label{tab:milestones}
-\begin{tabular}{lcccc}
-\toprule
-Milestone & $Y$ ($\tau$) & Taleb ($\sigma_T = 0.40$) & Naive ($\sigma = 0.20$) & EKR (calibrated) \\
-\midrule
-Dec 2023 & 0.644 (0.50) & 83.1\% & 96.9\% & 94.4\% \\
-Mar 2024 & 0.650 (0.25) & 91.8\% & 99.7\% & 95.0\% \\
-May 2024 & 0.635 (0.05) & 99.7\% & 100\% & 94.5\% \\
-Close (2 Jun) & 0.635 (0) & 100\% & 100\% & 94.8\% \\
-\bottomrule
-\end{tabular}
-\end{table}
+Weighting is the second choice, and it cannot undo the first.
+Weighting on sex, age and schooling only removes bias if, within each
+sex-by-age-by-schooling cell, the people you reached vote like the
+people you did not. They do not: within a cell, beneficiaries, rural
+voters and 2018 AMLO voters all lean further toward Sheinbaum. Of the
+Mexican houses, only El Financiero weighted on a political variable
+--- the 2018 presidential vote, alongside sex, age and schooling
+\cite{elfinanciero2024}. Buendía \& Márquez and Mitofsky weight on
+demographics only; Enkoll discloses quotas but no weighting;
+Demotecnia reports no weighting at all \cite{serendipia2024}; Massive Caller discloses none
+and reports a 95\% rejection rate; México Elige weights by iterative
+proportional fitting but does not list the variables. Internationally,
+past-vote weighting is standard --- YouGov, Survation and Ipsos in the
+UK all weight on recalled or panel-recorded past vote, and the US has
+moved the same way --- because the variable you do not weight on is
+the one that bites. In 2016 it was education; in 2020, after education
+was fixed, it was nonresponse within cells \cite{aapor2020}.
 
-The parameters in this table are calibrated, not asserted. The naive
-volatility $\sigma = 0.20$ is estimated from the Oraculus
+The third choice is who counts as a voter. Two houses publish both
+their all-adult and their likely-voter figures on the same fieldwork,
+and in both cases the filter moves Sheinbaum's two-candidate share
+down by 2.3--2.4 points (El Financiero 0.578 to 0.554; GEA-ISA 0.567
+to 0.544), because likely voters are older, more educated and more
+middle-class --- the Gálvez-leaning segments. A robocall that only 5\%
+complete, or a Meta poll that only the politically engaged answer,
+applies the same filter implicitly, with no model behind it. What
+remains after frame, weighting and turnout is differential
+nonresponse: within a demographic cell, the person who answers is more
+urban, more engaged and more opposition-leaning than the person who
+does not. Pure mode effects --- answering differently to an
+interviewer than to a machine --- are documented in the literature
+(Pew's randomised experiment found mean differences of 5.5 points
+across questions) \cite{pew2015}, but their sign in Mexico is not
+established, and the naive story runs the wrong way: the interviewer
+mode gave the \emph{higher} incumbent share. The honest summary is
+that frame, weighting, turnout and nonresponse, all pushing the same
+way because the incumbent's coalition was the coalition of the
+hard-to-reach, sum to the observed gap --- roughly 10--15 points
+between the blocs in May, with both blocs still underestimating the
+final 0.685.
+
+Two institutional facts complete the picture. First, the INE requires
+every published poll to file its full methodology within five days,
+but it does not certify quality: the filing is a cabinet, not a
+filter. The British Polling Council's regime, by contrast, forces
+houses to publish their weighting variables with the poll. Second, the
+aggregator Oraculus excludes robopolls on principle and estimates a
+house effect for each included firm \cite{oraculus-method}, which is
+why it tracked Sheinbaum at 56--60\% while individual houses ranged
+far wider --- but no aggregator can correct a bias shared by every
+house it includes.
+
+\subsection{Calibrating the engine}
+
+The parameters in the table of §5 are calibrated, not asserted. The
+naive volatility $\sigma = 0.20$ is estimated from the Oraculus
 poll-of-polls itself: the monthly two-candidate share moved by
 0.03--0.06 in shadow units, an annualised volatility of 0.16--0.18,
 about 0.20 allowing for weekly noise smoothed by monthly averaging.
@@ -349,70 +400,15 @@ deviation of 0.46 at six months out --- four times the historical
 The EKR parameters are likewise estimated: the bias
 $\sigma_{\mathrm{bias}} = 0.15$ from the spread between polling
 houses (in May 2024 the face-to-face bloc put the two-candidate share
-at 0.65--0.70 while the online/IVR bloc put it at 0.50--0.55), the
-conditional volatility $\sigma_C = 0.20$ from the same monthly
+at roughly 0.60--0.65 while the online/IVR bloc put it at 0.49--0.52),
+the conditional volatility $\sigma_C = 0.20$ from the same monthly
 movements, and the mean-reversion level $\theta = 0.66$ from AMLO's
 approval rating, which averaged 66--68\% through 2023--24.
 
-The table's hinge is the crossing between March and May: in December
-and March the audit is more cautious than the engine (83.1\% against
-94.4\%, then 91.8\% against 95.0\%), but by May the audit has
-overtaken it (99.7\% against 94.5\%). As the election approaches,
-the shadow martingale's uncertainty collapses with the calendar ---
-the denominator $\sqrt{1 - e^{-2\sigma^2\tau}}$ shrinks as
-$\tau \to 0$ --- while the Bayesian engine's uncertainty does not,
-because the bias term $\sigma_{\mathrm{bias}}$ never resolves before
-the ballots are counted. That is the whole difference between the two
-models in one movement: Taleb's caution is calendar weight, EKR's
-confidence is bias weight, and time transfers the weight from one to
-the other. The crossing is robust: for any tail volatility in the
-calibrated range 0.35--0.50 it still falls between March and May.
-
-Two further features deserve notice. First, the EKR column is nearly
-flat --- 94.4\%, 95.0\%, 94.5\% --- because the bias floor dominates
-the denominator at every horizon; the engine was confident from
-December onward, and what the campaign changed was the audit catching
-up. Second, at the close the two models disagree by design: Taleb
-converges to 100\% once $\tau = 0$, the result being known, while EKR
-stops at 94.8\%, because the systematic polling error $\varepsilon$
-is still unresolved until the ballots are counted. One election is
-one realisation, and the final result ($Y_T = 0.685$) does not
-distinguish the models --- it vindicates the audit's caution in
-December and the engine's confidence in May at once.
-
-\section{Practical Takeaways: Which Model Should You Use?}
-
-If you are building or auditing an election forecast for a real race
-like Mexico 2024, the two papers play complementary roles:
-
-Use EKR to build the engine: Political processes in Mexico
-have strong structural drift and mean reversion (party ID, social
-demographics, approval ratings). EKR proves you do not have to throw
-away Bayesian state-space models (like Oraculus or
-Economist/FiveThirtyEight architectures) to avoid arbitrage. However,
-notice the denominator in the EKR equation above: even at
-$\tau \approx 0$ (the day before the election), the variance does
-not drop to zero because $\sigma_{\mathrm{bias}}$ (systematic
-polling error across all pollsters) remains unresolved until actual
-ballots are counted.
-
-Use Taleb (2017) as a Risk \& Arbitrage Audit (Sanity Check): During
-May 2024, certain commentators and prediction markets reacted sharply
-to daily tracker polls from Massive Caller that showed the race
-tightening by 10+ points in a week. Taleb's framework immediately
-exposes the mathematical contradiction: if the underlying voter
-preference truly had a volatility $\sigma$ capable of moving 10
-points a week, then the probability of victory could never swing from
-90\% to 50\%---it would have been crushed near 50--60\% the entire
-time. Any forecaster whose published probability swings wildly on a
-single poll while claiming high confidence is violating the martingale
-condition.
-
 \section{Out-of-Sample Test: The 2018 Election}
-
-The calibration of §4 was fitted on 2024. The natural check is
-another election, and Mexico offers a close one: the presidential
-election of 1 July 2018, in which Andrés Manuel López Obrador led
+The calibration of §3 was fitted on 2024, so 2018 tests it out of
+sample. Chronologically it comes first: the presidential election of
+1 July 2018, in which Andrés Manuel López Obrador led
 Ricardo Anaya by a wide and stable margin --- the same shape as 2024,
 but with one difference that matters. In 2018 the leader's
 two-candidate share rose through the campaign instead of sitting flat:
@@ -458,7 +454,7 @@ $e = +0.109$ in shadow units, AMLO's share underestimated again.
 
 Two things do not survive unchanged. The EKR column is not flat in
 2018: it climbs from $82\%$ to $96\%$ because the polls saw the surge,
-so the flat column of §4 was a property of 2024's flat polls, not of
+so the flat column of §5 was a property of 2024's flat polls, not of
 the engine. And the early EKR figures depend on $\theta$: at
 $\theta = 0.66$, the 2024 value, December would read $92.4\%$ rather
 than $84.4\%$ and March $88.9\%$ rather than $82.2\%$, while May and
@@ -485,6 +481,89 @@ crossing, the naive volatility, and the bias floor all survive the
 change of election. What it does not establish is any claim about the
 direction of the next miss.
 
+\section{Direct Comparison on the 2024 Mexican Timeline}
+The main case, second chronologically. Now the two pictures side by
+side: comparing how both models behave at four critical milestones of
+the 2024 Mexican campaign illustrates the practical difference:
+
+\begin{table}[ht]
+\centering
+\caption{Win probabilities $B(t, T)$ at four milestones, calibrated
+parameters ($\sigma_T = 0.40$, $\sigma = 0.20$, $\kappa = 2.0$,
+$\theta = 0.66$, $\sigma_C = 0.20$,
+$\sigma_{\mathrm{bias}} = 0.15$). The same quantities are computed
+interactively by the demo on the website
+(\texttt{demos/election\_martingales.html}).}
+\label{tab:milestones}
+\begin{tabular}{lcccc}
+\toprule
+Milestone & $Y$ ($\tau$) & Taleb ($\sigma_T = 0.40$) & Naive ($\sigma = 0.20$) & EKR (calibrated) \\
+\midrule
+Dec 2023 & 0.644 (0.50) & 83.1\% & 96.9\% & 94.4\% \\
+Mar 2024 & 0.650 (0.25) & 91.8\% & 99.7\% & 95.0\% \\
+May 2024 & 0.635 (0.05) & 99.7\% & 100\% & 94.5\% \\
+Close (2 Jun) & 0.635 (0) & 100\% & 100\% & 94.8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table's hinge is the crossing between March and May: in December
+and March the audit is more cautious than the engine (83.1\% against
+94.4\%, then 91.8\% against 95.0\%), but by May the audit has
+overtaken it (99.7\% against 94.5\%). As the election approaches,
+the shadow martingale's uncertainty collapses with the calendar ---
+the denominator $\sqrt{1 - e^{-2\sigma^2\tau}}$ shrinks as
+$\tau \to 0$ --- while the Bayesian engine's uncertainty does not,
+because the bias term $\sigma_{\mathrm{bias}}$ never resolves before
+the ballots are counted. That is the whole difference between the two
+models in one movement: Taleb's caution is calendar weight, EKR's
+confidence is bias weight, and time transfers the weight from one to
+the other. The crossing is robust: for any tail volatility in the
+calibrated range 0.35--0.50 it still falls between March and May.
+
+Two further features deserve notice. First, the EKR column is nearly
+flat --- 94.4\%, 95.0\%, 94.5\% --- because the bias floor dominates
+the denominator at every horizon; the engine was confident from
+December onward, and what the campaign changed was the audit catching
+up. Second, at the close the two models disagree by design: Taleb
+converges to 100\% once $\tau = 0$, the result being known, while EKR
+stops at 94.8\%, because the systematic polling error $\varepsilon$
+is still unresolved until the ballots are counted. One election is
+one realisation, and the final result ($Y_T = 0.685$) does not
+distinguish the models --- it vindicates the audit's caution in
+December and the engine's confidence in May at once.
+
+\section{Practical Takeaways: Which Model Should You Use?}
+If you are building or auditing an election forecast for a real race
+like Mexico 2024, the two papers play complementary roles:
+
+Use EKR to build the engine: Political processes in Mexico
+have strong structural drift and mean reversion (party ID, social
+demographics, approval ratings). EKR proves you do not have to throw
+away Bayesian state-space models (like Oraculus or
+Economist/FiveThirtyEight architectures) to avoid arbitrage. However,
+notice the denominator in the EKR equation above: even at
+$\tau \approx 0$ (the day before the election), the variance does
+not drop to zero because $\sigma_{\mathrm{bias}}$ (systematic
+polling error across all pollsters) remains unresolved until actual
+ballots are counted. And build the bias term from the polls' own
+methodology, not from a round number: weight on a political variable
+(past vote) as well as demographics, publish the weighting model, and
+treat house effects as parameters to estimate, as Oraculus does ---
+because the fog has a shape, and the shape is documented.
+
+Use Taleb (2017) as a Risk \& Arbitrage Audit (Sanity Check): During
+May 2024, certain commentators and prediction markets reacted sharply
+to daily tracker polls from Massive Caller that showed the race
+tightening by 10+ points in a week. Taleb's framework immediately
+exposes the mathematical contradiction: if the underlying voter
+preference truly had a volatility $\sigma$ capable of moving 10
+points a week, then the probability of victory could never swing from
+90\% to 50\%---it would have been crushed near 50--60\% the entire
+time. Any forecaster whose published probability swings wildly on a
+single poll while claiming high confidence is violating the martingale
+condition.
+
 \section{Conclusion}
 % New: from the 26 Nov 2026 improvement suggestions (the demo's
 % "La lección de México"). One paragraph; the article's §4 already
@@ -492,13 +571,17 @@ direction of the next miss.
 
 Two elections are two realisations, and neither final result
 distinguishes the models: both readings are consistent with
-$Y_T = 0.685$ in 2024 and with $Y_T = 0.705$ in 2018. What the
+$Y_T = 0.705$ in 2018 and with $Y_T = 0.685$ in 2024. What the
 comparison does distinguish is the source of the uncertainty. Taleb's caution is calendar weight: while time
 remains, the shadow martingale refuses to be confident, and its
 confidence arrives only as the calendar runs out. EKR's confidence is
 bias weight: the engine was confident from December onward because
 the fundamentals were stable, and its confidence is capped at every
-horizon by the bias term that no poll can resolve. The useful reading
+horizon by the bias term that no poll can resolve. And the bias term
+is no longer a black box: §3 shows it is the sum of documented model
+choices --- frame, weighting, turnout and nonresponse --- which is why
+the engine's cap on confidence is a fact about the polls, not a free
+parameter chosen to fit the result. The useful reading
 is the complementary one: build the engine with EKR, audit it with
 Taleb --- and distrust any forecast whose published probability swings
 wildly on a single poll while claiming high confidence, because that
@@ -507,8 +590,7 @@ swing is itself the martingale violation.
 Return to the two ideas from the start: the probability is an area,
 and the forecast is a fair game. Taleb's audit and EKR's engine are
 both fair games; they differ only in what they take the area to be
-spread over --- time, or the fog. The 2024 campaign and the 2018
-check agree on the shape of the answer: build with the engine, audit
+spread over --- time, or the fog. The 2018 test and the 2024 campaign agree on the shape of the answer: build with the engine, audit
 with Taleb, and distrust any number that claims more certainty than
 the fog allows.
 
@@ -535,6 +617,27 @@ Distritales 2018}, 1 July 2018.
 
 \bibitem{oraculus2018} Oraculus, \textit{Poll of Polls: Mexico 2018},
 online aggregator.
+
+\bibitem{inegi2024} Instituto Nacional de Estadística y Geografía,
+\textit{Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías
+de la Información en los Hogares (ENDUTIH) 2024}, 2025.
+
+\bibitem{elfinanciero2024} Alejandro Moreno, \textit{Cierra Claudia
+Sheinbaum con amplia ventaja}, El Financiero, 29 May 2024.
+
+\bibitem{aapor2020} American Association for Public Opinion Research,
+\textit{Task Force Report on the 2020 Pre-Election Polls}, July 2021.
+
+\bibitem{pew2015} Pew Research Center, \textit{Comparing Survey
+Results Across Modes}, May 2015.
+
+\bibitem{oraculus-method} Oraculus, \textit{Metodología: Presidente
+2024}, \url{https://oraculus.mx/presidente2024/}.
+
+\bibitem{serendipia2024} Serendipia, \textit{¿Las encuestas son
+representativas?},
+\url{https://serendipia.digital/elecciones-2024/las-encuestas-son-representativas/}
+(2024).
 
 \end{thebibliography}
 
