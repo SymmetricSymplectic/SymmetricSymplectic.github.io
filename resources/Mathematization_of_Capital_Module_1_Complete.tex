@@ -29,7 +29,7 @@ Commodity Axiomatics, Stochastic Circulation, and the Valorization Operator}
 \maketitle
 
 \begin{abstract}
-This treatise establishes a unified mathematical formalization of Karl Marx's \textit{Capital}, Volume I, Chapters 1 through 11, organized into three interconnected modules. In \textbf{Module 1 (Chapter 1)}, we construct the dual space of the commodity via graded monoids and probability measure spaces, define the Real Abstraction Operator mapping concrete labor distributions to Socially Necessary Labor Time (SNLT), formalize the non-symmetric Relative-Equivalent Operator, model Commodity Fetishism as a quotient projection over a hidden fiber bundle of social labor relations, and prove the endogenous emergence of the General Equivalent via symmetry-breaking potential game dynamics on the hollow row-stochastic manifold. In \textbf{Module 2 (Chapters 2--3)}, we formalize the exchange process and simple circulation ($C - M - C'$), modeling the \textit{salto mortale} (realization filter), deriving Marx's Law of the Quantity of Circulating Money, and proving a Saddle-Node Crisis Bifurcation Theorem induced by hoarding and liquidity panic. In \textbf{Module 3 (Chapters 4--11)}, we formalize the General Formula for Capital ($M - C - M'$), prove the Conservation of Value in Pure Circulation under arbitrary skew-symmetric bilateral markups, resolve the conservation contradiction via stock-flow operator splitting between Labor-Power and Living Labor, and formulate the differential geometry of the working day and Marx's Three Laws of the Mass of Surplus-Value.
+This treatise establishes a unified mathematical formalization of Karl Marx's \textit{Capital}, Volume I, Chapters 1 through 33, organized into five parts. In \textbf{Module 1 (Chapter 1)}, we construct the dual space of the commodity via graded monoids and probability measure spaces, define the Real Abstraction Operator mapping concrete labor distributions to Socially Necessary Labor Time (SNLT), formalize the non-symmetric Relative-Equivalent Operator, model Commodity Fetishism as a quotient projection over a hidden fiber bundle of social labor relations, and prove the endogenous emergence of the General Equivalent via symmetry-breaking potential game dynamics on the hollow row-stochastic manifold. In \textbf{Module 2 (Chapters 2--3)}, we formalize the exchange process and simple circulation ($C - M - C'$), modeling the \textit{salto mortale} (realization filter), deriving Marx's Law of the Quantity of Circulating Money, and proving a Saddle-Node Crisis Bifurcation Theorem induced by hoarding and liquidity panic. In \textbf{Module 3 (Chapters 4--11)}, we formalize the General Formula for Capital ($M - C - M'$), prove the Conservation of Value in Pure Circulation under arbitrary skew-symmetric bilateral markups, resolve the conservation contradiction via stock-flow operator splitting between Labor-Power and Living Labor, and formulate the differential geometry of the working day and Marx's Three Laws of the Mass of Surplus-Value. The treatise continues through Chapters 12--33 (Parts IV--V): relative surplus-value and the micro-macro paradox, co-operation and manufacture, machinery and moral depreciation, the unified valorization manifold and the wage-form projection, simple and expanded reproduction, the general law of capitalist accumulation, and so-called primitive accumulation, closing with the dialectical closure of Volume I.
 \end{abstract}
 
 \tableofcontents
@@ -162,6 +162,15 @@ For any state $W \in \mathcal{W}$, define the \textbf{Equivalent Prominence} of 
 \end{equation}
 \end{definition}
 
+The canonical forms of value correspond to distinct geometric loci in $\mathcal{W}$:
+\begin{itemize}
+    \item \textbf{Form II (Total / Expanded Form):} The maximally symmetric interior centroid $W^{\text{II}}$, where $w^{\text{II}}_{ij} = \frac{1}{n-1}$ for all $i \neq j$, yielding $d_j(W^{\text{II}}) = \frac{1}{n-1}$ for all $j \in \mathcal{T}$.
+    \item \textbf{Form III (General Form of Value):} A corner configuration $W^{\text{III}(u^*)}$ indexed by a unique \textbf{General Equivalent} $u^* \in \mathcal{T}$, where every ordinary commodity $i \neq u^*$ directs $100\%$ of its value expression into $u^*$:
+    \begin{equation}
+        w^{\text{III}(u^*)}_{i u^*} = 1 \quad (\forall i \neq u^*) \implies d_{u^*}\!\left(W^{\text{III}(u^*)}\right) = 1, \quad d_k\!\left(W^{\text{III}(u^*)}\right) = \frac{w_{u^* k}}{n-1} \le \frac{1}{n-1} \quad (\forall k \neq u^*)
+    \end{equation}
+\end{itemize}
+
 \subsection{Micro-Foundations and the Global Social Commensurability Potential}
 
 When commodity $i$ expresses its value in commodity $j$ ($i \to j$), that expression achieves social commensurability to the extent that other commodities $k \notin \{i, j\}$ also recognize $j$ as their equivalent ($k \to j$). When both $i \to j$ and $k \to j$ hold, commodity $j$ mediates a convergent two-step wedge $i \to j \leftarrow k$ in the same physical subspace $\mathcal{U}_j$:
@@ -239,6 +248,14 @@ At the General Form attractor $W^{\text{III}(u^*)}$:
 % ============================================================================
 \part{Module 2: Stochastic Exchange, the \textit{Salto Mortale}, and the Metamorphosis $C - M - C'$ (Volume I, Chapters 2 \& 3)}
 
+\section{Introduction to Module 2: From Ideal Price to Realized Value}
+
+In Chapter 1, the unit value $\lambda_i$ of a commodity and its money-price $p_i = \lambda_i / \lambda_m$ are derived as \textbf{ideal expectations} over the production measure $\mu_i$. However, as Marx transitions to Chapter 2 (\textit{``The Process of Exchange''}) and Chapter 3 (\textit{``Money, or the Circulation of Commodities''}), a crucial structural contradiction emerges:
+\begin{quote}
+\textit{``Money as a measure of value is the necessary form of appearance of the measure of value which is immanent in commodities, namely labour-time\dots The price of things is an ideal or notional form; they are not yet realized in gold.''} (Vol. I, Ch. 3, Sec. 1--2)
+\end{quote}
+A commodity owner brings a physical bundle $q_i \mathbf{e}_i$ to the market bearing \textbf{potential (ideal) value} $V^{\text{pot}}_i = q_i \lambda_i$. For private labor to be validated as actual social labor, the commodity must pass through a \textbf{stochastic realization filter}---what Marx terms the \textbf{\textit{salto mortale} (mortal leap)} of the commodity ($C_i \to M$). Moreover, once exchange is split into two temporally and spatially separated acts---sale ($C_i \to M$) and purchase ($M \to C_j$)---the identity of Say's Law is broken, and \textbf{the formal possibility of crisis} arises endogenously within simple circulation.
+
 \section{The Mutual Exclusion Principle and Bipartite Exchange Polarity (Chapter 2)}
 
 In Chapter 1, unit value $\lambda_i$ and money-price $p_i = \lambda_i / \lambda_m$ are derived as ideal expectations over the production measure $\mu_i$. In Chapters 2 and 3, a commodity bundle $q_i \mathbf{e}_i$ enters the market bearing \textbf{potential (ideal) value} $V^{\text{pot}}_i = q_i \lambda_i$, which must be validated as actual social labor through the stochastic realization process $C_i \to M$ (\textit{salto mortale}).
@@ -311,6 +328,8 @@ In the Money-Form topology $G_{\text{IV}}$ (In-Star with sink $m$), Sale ($\hat{
 
 Because $C_i \to M$ and $M \to C_j$ are separated in time by an intermediate holding state $M$, an agent who has sold ($C_i \to M$) is under no compulsion to immediately buy ($M \to C_j$). Money can immobilize itself as a \textbf{Hoard} (\textit{Schatzbildung}).
 
+\subsection{The Four-State Circulation Process and Marx's Quantity of Money Law}
+
 \begin{definition}[Four-State Circulation Markov Process]
 Social value in circulation transitions across four states $\Sigma = \{\mathbf{C}, \mathbf{M}_{\text{circ}}, \mathbf{M}_{\text{hoard}}, \mathbf{K}\}$ with macro-distribution $\mathbf{x}(t) = (x_C(t), x_M(t), x_H(t), x_K(t))^\top$:
 \begin{enumerate}[label=(\arabic*)]
@@ -329,6 +348,8 @@ Let $P_{\text{sum}}(t) = \sum_{i \in \mathcal{T}_0} p_i Q_i(t) = \frac{1}{\lambd
 Unlike neoclassical monetarism ($MV = PY$), prices $p_i = \lambda_i / \lambda_m$ are determined prior to circulation by the production measure $\mu_i$, and fluctuations in required $M^{\text{active}}(t)$ are buffered by the hoard reservoir $M^{\text{hoard}}(t) = M^{\text{total}} - M^{\text{active}}(t)$.
 \end{proposition}
 
+\subsection{The Saddle-Node Realization Crisis Theorem}
+
 \begin{theorem}[Breakability of $C - M - C'$ and the Realization Crisis Phase Transition]
 Let total money be normalized to $M^{\text{total}} = x_M(t) + x_H(t) = M_0$. Under the hoarding dynamics $\dot{x}_M = \rho_{\text{dishoard}}(M_0 - x_M) - \sigma_{\text{hoard}} x_M$, the steady-state active money stock is $x_M^*(h) = \frac{M_0}{1 + h}$, where $h \coloneqq \sigma_{\text{hoard}} / \rho_{\text{dishoard}}$ is the \textbf{Hoarding Propensity Ratio}, and the \textbf{Global Realization Efficiency} is:
 \begin{equation}
@@ -345,7 +366,15 @@ Suppose hoarding is endogenously coupled to realization failure via credit-defau
 \end{theorem}
 
 \begin{proof}
-Substituting $x_M^* = \frac{M_0}{1 + h(u)}$ into $u = 1 - \mathcal{E}_{\text{real}} = \frac{\delta_{\text{crisis}}}{\beta x_M^* + \delta_{\text{crisis}}}$ yields $u = \frac{\delta_{\text{crisis}}(1 + h_0 + \tilde{\xi} u^2)}{\beta M_0 + \delta_{\text{crisis}}(1 + h_0 + \tilde{\xi} u^2)}$. Rearranging algebraically isolates $L(u) = \frac{\beta M_0}{\delta_{\text{crisis}}} \frac{u}{1-u}$ on the left and $R(u) = 1 + h_0 + \tilde{\xi} u^2$ on the right. Since $L(0) = 0 < R(0) = 1 + h_0$ and $\lim_{u \to 1^-} L(u) = +\infty > R(1)$, at least one root exists in $(0,1)$. Because $L(u)$ is strictly increasing with $L''(u) = \frac{2\beta M_0}{\delta_{\text{crisis}}(1-u)^3}$ and $R(u)$ is quadratic, varying $\tilde{\xi}$ across the tangency condition produces a classic fold (saddle-node) bifurcation with two stable attractors ($u_1^* \ll 1$ and $u_3^* \to 1$) separated by an unstable tipping threshold $u_2^*$.
+Substituting $x_M^* = \frac{M_0}{1 + h(u)}$ into the definition of the unrealized crisis share $u = 1 - \mathcal{E}_{\text{real}}(h(u))$ gives:
+\begin{equation}
+    u = \frac{\delta_{\text{crisis}}\left(1 + h_0 + \tilde{\xi} u^2\right)}{\beta M_0 + \delta_{\text{crisis}}\left(1 + h_0 + \tilde{\xi} u^2\right)} \iff \left(\frac{\beta M_0}{\delta_{\text{crisis}}}\right) \frac{u}{1 - u} = 1 + h_0 + \tilde{\xi} u^2
+\end{equation}
+establishing $L(u) = R(u)$. On the interval $u \in [0, 1)$, $L(0) = 0 < R(0) = 1 + h_0$ and $\lim_{u \to 1^-} L(u) = +\infty > R(1) = 1 + h_0 + \tilde{\xi}$. For small $\tilde{\xi} > 0$, $L(u)$ and $R(u)$ intersect at a unique low-crisis equilibrium $u_1^* \ll 1$ where $L'(u_1^*) > R'(u_1^*)$ (asymptotically stable). However, for sufficiently large capacity ratio $B / \delta_{\text{crisis}} = \beta M_0 / \delta_{\text{crisis}}$, varying $\tilde{\xi}$ causes the parabola $R(u)$ to become tangent to $L(u)$ at an interior point $u_c \in (0, 2/3)$ satisfying:
+\begin{equation}
+    \frac{\beta M_0}{\delta_{\text{crisis}}} \frac{u_c}{1 - u_c} = 1 + h_0 + \tilde{\xi}_c u_c^2 \quad \text{and} \quad \frac{\beta M_0}{\delta_{\text{crisis}}} \frac{1}{(1 - u_c)^2} = 2 \tilde{\xi}_c u_c
+\end{equation}
+For $\tilde{\xi} > \tilde{\xi}_c$, the system possesses three equilibria $0 < u_1^* < u_2^* < u_3^* < 1$, where $u_2^*$ is an unstable tipping point ($L'(u_2^*) < R'(u_2^*)$) and $u_3^*$ is a locally asymptotically stable \textbf{Realization Crisis Attractor} ($L'(u_3^*) > R'(u_3^*)$). If an exogenous demand or credit shock pushes $u(t)$ above $u_2^*$, self-reinforcing hoarding drains active circulation $x_M \to x_H$, driving the economy to $u_3^*$. Thus, the temporal separation of sale ($C \to M$) and purchase ($M \to C$) combined with the hoarding function of money is mathematically sufficient to generate endogenous realization crises prior to capitalist production.
 \end{proof}
 
 \newpage
@@ -778,4 +807,16 @@ The macro-historical trajectory of Volume I forms a closed sequence of two opera
     \item \textbf{Second Negation ($\hat{\mathcal{N}}_{\text{soc}}$ --- Expropriation of the Expropriators):} At the monopoly centralization limit $M(t) \to O(1)$, the singular concentration of ownership becomes incompatible with the fully socialized production operator, inducing the low-codimension transition $\hat{\mathcal{N}}_{\text{soc}}: \mathcal{S}_1 \to \mathcal{S}_2$ that restores individual possession on the basis of common ownership of $\mathcal{U}^{\text{means}}$.
 \end{enumerate}
 \end{theorem}
+\section{Architecture of the Research Programme}
+
+Our ongoing formalization of \textit{Capital} proceeds across interconnected modules:
+\begin{itemize}
+    \item \textbf{Module 1: Axiomatics of the Commodity \& Value-Form Dynamics (Vol. I, Ch. 1).} Complete.
+    \item \textbf{Module 2: Stochastic Exchange \& The Metamorphosis $C - M - C'$ (Vol. I, Ch. 2--3).} Complete.
+    \item \textbf{Module 3: The Valorization Operator \& Exploitation $M - C \dots P \dots C' - M'$ (Vol. I, Ch. 4--11).} Written in this treatise: dynamical systems modeling the contradiction of the General Formula for Capital, the distinction between Labor-Power (a stock commodity with value $\lambda_{lp}$) and Living Labor (a flow operator injecting $\Delta V > \lambda_{lp}$), and the extraction of absolute and relative surplus-value.
+    \item \textbf{Module 4: Reproduction Schemes, Mean Field Accumulation \& Transformation Invariance (Vol. II \& Vol. III).} To be written: stochastic optimal control, Fokker-Planck capital distributions, and conservation manifolds linking values to prices of production.
+\end{itemize}
+
+Chapters 12--33 of Volume I are likewise written in this treatise (Parts IV--V); their placement in the module numbering remains to be settled.
+
 \end{document}
