@@ -449,6 +449,42 @@ Under strict equivalence of exchange in all commodity and labor markets ($\delta
 Whenever social productivity satisfies $\boldsymbol{\lambda}^\top \mathbf{b} < T$, strictly positive surplus-value $s > 0$ is generated without violating equivalent exchange at any boundary of circulation.
 \end{theorem}
 
+\subsection{The Valorization Operator $\hat{\mathcal{V}}$ and Its Stochastic Specification}
+
+\begin{definition}[The Valorization Operator $\hat{\mathcal{V}}$]
+The \textbf{Valorization Operator} $\hat{\mathcal{V}}$ is the map from the labor process, taken as a stock-flow pair, to surplus-value:
+\begin{equation}
+    \hat{\mathcal{V}}: (\lambda_{lp}, \hat{\mathcal{L}}_T) \longmapsto s = \Delta V(T) - \lambda_{lp} = \int_0^T \iota(t) \, dt - \boldsymbol{\lambda}^\top \mathbf{b},
+\end{equation}
+where $\lambda_{lp}$ is the stock value of labor-power, $\hat{\mathcal{L}}_T$ is the living-labor flow operator of Chapter 6, and $\Delta V(T)$ is the value the flow injects. Surplus-value is thus the excess of the flow's value-creation over the stock's value: the operator's output is a defect, not a residual, and it is structural rather than assumed. The operator acts on the pair, not on labor-time alone and not on labor-power alone; either restriction would lose the stock-flow split on which the resolution of the conservation contradiction rests.
+\end{definition}
+
+\begin{definition}[Stochastic Specification: Jump-Diffusion on the Market Probability Space]
+The state variables on which $\hat{\mathcal{V}}$ acts evolve on the filtered market probability space $(\Xi, \mathcal{F}, (\mathcal{F}_t)_{t \ge 0}, \mathbb{P})$ of Module 2 as jump-diffusion processes of the form
+\begin{equation}
+    dX_t = \underbrace{\mu(X_t) \, dt}_{\text{econometric trend}} + \underbrace{\sigma(X_t) \, dW_t}_{\text{environmental variation}} + \underbrace{J_t \, dN_t}_{\text{acts of God}},
+\end{equation}
+where the drift $\mu$ is an \textbf{econometric trend} --- estimated from data, not asserted --- the diffusion term $\sigma \, dW_t$ carries \textbf{natural environmental variation} (harvests, weather, input fluctuations, demand variation), and the jump term $J_t \, dN_t$ carries \textbf{acts of God} (natural disasters, pandemics, wars, and other force-majeure shocks). The operator $\hat{\mathcal{V}}$ itself is deterministic as a map; the stochasticity enters through its inputs, so realized surplus-value is a jump-diffusion process. The three laws of Chapter 11 hold on the drift --- in expectation, along the trend --- with the diffusion and jump terms as the risk layer around them.
+\end{definition}
+
+\begin{remark}[Nature of Each Variable]
+The stochastic specification follows from each variable's nature, not from convenience:
+\begin{itemize}
+    \item \textbf{The stock value of labor-power $\lambda_{lp}$} is the slowest variable: its drift is the productivity trend cheapening the subsistence bundle $\mathbf{b}$; its diffusion is small (wage-good price variation); its jumps are subsistence shocks and institutional ones, since the historical and moral element in $\mathbf{b}$ changes by legislation, by struggle, by a new norm, not by a random walk.
+    \item \textbf{Constant capital $c$} carries two depreciations: physical wear as a slow deterministic drift, and moral depreciation as a jump-diffusion --- a productivity jump renders the existing stock obsolete, which is the channel through which productivity jumps strike the capital stock.
+    \item \textbf{The working day $T$} is bounded and contested, not random in the econometric sense: it changes in institutional jumps, and is a step function of the discipline parameter $\delta_T$ (see the following subsection).
+    \item \textbf{Intensity $\iota$} is the diffusion in the flow: it fluctuates with the pace of machinery and management around its trend, with jumps when a new monitoring technology arrives.
+    \item \textbf{Productivity} is the trend variable par excellence: drift-dominated, diffusion around the trend, and jumps at the arrival of a general-purpose technology --- or, in the other direction, at a disaster destroying capital stock.
+    \item \textbf{Surplus-value $s$ and the rate $e$} carry no noise of their own: they are the pushforward of the input distributions through $\hat{\mathcal{V}}$. Putting noise directly on $s$ would double-count and hide the mechanism.
+    \item \textbf{The realization state $u$} is the one endogenous stochastic variable: bistable, with its own dynamics, two regimes --- normal circulation and the collapse attractor --- and it is the variable the jumps act on. An act of God strikes realization hardest: it destroys commodities before sale, blocks the market, jumps the turnover time.
+\end{itemize}
+\end{remark}
+
+\begin{proposition}[The Realized Valorization Operator $\hat{\mathcal{R}} \circ \hat{\mathcal{V}}$]
+Let $\hat{\mathcal{R}}$ denote the aggregate of the Module 2 realization operators $\mathcal{R}_i$, acting on the produced ideal value $C'$ of the circuit $M - C \dots P \dots C' - M'$. The \textbf{realized valorization operator} is the composition $\hat{\mathcal{R}} \circ \hat{\mathcal{V}}$: the value $\hat{\mathcal{V}}$ produces in production is only potential until it passes the realization filter. The composite inherits the saddle-node failure mode of the saddle-node theorem of Module 2: a jump --- an act of God, a harvest failure, a war blocking circulation --- can push the unrealized crisis share $u$ past the tipping point $u_2^*$, after which the endogenous hoarding dynamics take over and drive the system to the collapse attractor $u_3^*$. The jump is the trigger; the bifurcation is the mechanism. Exogenous noise and endogenous instability are distinct: the noise is outside, the tipping point is inside.
+\end{proposition}
+
+
 \section{Bifurcation of the Production Process: Constant vs. Variable Capital (Chapters 7--9)}
 
 Consider the production of $Q_j$ units of commodity $j$ over 1 working day using physical means of production $\mathbf{a}_j = (a_{1j}, \dots, a_{nj})^\top \in \mathbb{R}^n_{\ge 0}$ and $L_j > 0$ living workers each working $T$ hours/day.
@@ -500,6 +536,29 @@ Whenever $T > T_{\text{phys}}$ while the daily wage remains fixed at $\lambda_{l
 \end{equation}
 where $\kappa_K > 0$ and $\kappa_W > 0$ denote the bargaining/coercive force parameters of Capital and Labor/State factory legislation, respectively.
 
+\subsection{Labour Discipline as a Vector Parameter: The Reserve-Army Channel (Chapters 10 and 25)}
+
+\begin{definition}[The Discipline Vector $\boldsymbol{\delta} = (\delta_T, \delta_\iota)$]
+Labour discipline enters the valorization operator as a vector parameter
+\begin{equation}
+    \boldsymbol{\delta} = (\delta_T, \delta_\iota) \in \mathbb{R}^2_{\ge 0}, \qquad \boldsymbol{\delta} = \boldsymbol{\delta}(R, m),
+\end{equation}
+where $R$ is the size of the \textbf{industrial reserve army} and $m$ is \textbf{monitoring technology}. The reserve army is an exogenous parameter in Module 3: its own dynamics --- accumulation feeding back into unemployment --- belong to Module 5 (Chapter 25, the general law of accumulation). Its feedback into Module 3 runs one-directionally through $\boldsymbol{\delta}$: a larger reserve army weakens the workers' bargaining power and tightens discipline; a smaller one loosens it. Monitoring technology $m$ enters alongside $R$: the automated panopticon --- continuous, individual, total watching without a human foreman --- is a jump in $\delta_\iota$.
+\end{definition}
+
+\begin{definition}[The Working Day and Intensity as Functions of Discipline]
+The working day is a monotone non-decreasing step function of its discipline component,
+\begin{equation}
+    T = T(\delta_T),
+\end{equation}
+jumping between regimes --- eight hours versus ten, before the law versus after it --- as $\delta_T$ crosses thresholds. The effective intensity is likewise a function of its component, $\iota = \iota(\delta_\iota)$, fluctuating by diffusion around its trend and jumping when a new monitoring technology arrives. The two components may move apart: a monitoring-technology jump moves $\delta_\iota$ without touching $\delta_T$, and a working-day law moves $\delta_T$ without touching $\delta_\iota$; each component carries its own sensitivity to $R$ and to $m$. The vector form is chosen for this generality.
+\end{definition}
+
+\begin{remark}[Reconciliation with the Class-Struggle Differential Game]
+The differential game of the preceding subsection governs the slow pressure on $\boldsymbol{\delta}$: the parameters $\kappa_K$ and $\kappa_W$ are the discipline forces of Capital and of Labor and the State, respectively. The realized working day $T(\delta_T)$ is the step function of that pressure: the game is the pressure, the jumps are the realized changes. The continuous equation and the discrete jumps are therefore not rivals --- the former drives the parameter, the latter is the variable's response.
+\end{remark}
+
+
 \subsection{Marx's Three Laws of the Mass of Surplus-Value (Chapter 11)}
 
 \begin{theorem}[The Three Laws of Chapter 11 and the Absolute Substitution Barrier]
@@ -524,6 +583,18 @@ Let an enterprise employ $L$ workers with variable capital per worker $\lambda_{
 \begin{proof}
 Parts (1) and (2) follow immediately from definition and total differentiation of $S(L, T) = L(T - \lambda_{lp})$. For Part (3), since $T \le T_{\max}$, we have $S(L, T) = L(T - \lambda_{lp}) \le L(T_{\max} - \lambda_{lp})$. If $L < L_{\text{crit}} = \frac{S_0}{T_{\max} - \lambda_{lp}}$, then $S(L, T) \le L(T_{\max} - \lambda_{lp}) < S_0$, establishing the absolute upper bound that underpins the Tendency of the Rate of Profit to Fall in Volume III.
 \end{proof}
+\subsection{The Three Laws as Comparative Statics: Discrete and Continuous}
+
+\begin{remark}[Restatement of the Three Laws]
+The three laws of Chapter 11 are three different kinds of comparison, not three derivatives of one operator:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{The absolute law is a discrete comparative static across $\delta_T$-regimes:} compare the mass of surplus-value $S$ at the working day $T(\delta_T)$ with $S$ at $T(\delta_T')$, eight hours against ten, before the law against after it. Since the working day moves only in institutional jumps, there is no smooth variation to differentiate along, and the law is a comparison between regimes.
+    \item \textbf{The relative law is smooth:} productivity drifts, cheapening $\lambda_{lp}$ continuously, and the law is the ordinary derivative along the trend.
+    \item \textbf{The mass law is a scaling comparison:} $S$ scales with the number $L$ of labor-power units employed, at fixed $\boldsymbol{\delta}$ and $\lambda_{lp}$.
+\end{enumerate}
+In the stochastic specification, all three laws hold on the drift --- in expectation, along the econometric trend --- with the diffusion and jump terms as the risk layer around them. The asymmetry is the honest statement: one law discrete, one smooth, one a scaling.
+\end{remark}
+
 \newpage
 
 % ============================================================================
