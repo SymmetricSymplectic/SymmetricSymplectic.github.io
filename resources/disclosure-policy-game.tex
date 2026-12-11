@@ -1,0 +1,237 @@
+% A disclosure policy as a signaling game.
+% Working note, 11 December 2026. Compile with pdflatex.
+\documentclass[11pt]{article}
+
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\dd}{\mathrm{d}}
+
+\title{A Disclosure Policy as a Signaling Game:\\
+AI Use in Graduate Mathematics}
+\author{F\'elix Alfonso Camacho Moya}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The question of whether, and how, to disclose the use of artificial
+intelligence in mathematical work is usually posed as a question of
+ethics. It is also, and perhaps more usefully, a question of strategy
+under incomplete information: the candidate does not observe the
+evaluator's regime, and the evaluator does not observe the candidate's
+process. This note formalises the disclosure decision as a signaling
+game, computes the regions in which each disclosure strategy is
+optimal, grounds the prior in the institutional position of the
+Universidad Nacional Aut\'onoma de M\'exico, and extends the model to
+the case in which anti-AI prejudice in evaluation decreases with time.
+The conclusion is a venue-contingent policy: full disclosure in the
+institution's own format wherever a format exists, vague disclosure
+only in one-shot settings without one, full candor within the repeated
+game of the advisor relationship, and silence never.
+\end{abstract}
+
+\section{The game}
+
+A candidate $C$ faces an evaluator $E$ --- an admissions committee, a
+thesis jury, a journal referee --- whose regime
+$\tau \in \{S, N, O\}$ is unobserved: \emph{strict}, in the manner of
+the AHM doctoral-advising recommendations, holding an abstinence norm
+for generative AI; \emph{neutral}, in the manner of COPE and of UNAM's
+own guidance, requiring disclosure and assigning responsibility to the
+author; or \emph{output-only}, indifferent to process. The candidate
+holds a prior $p = (p_S, p_N, p_O)$ over regimes.
+
+The candidate chooses an intensity of AI use $a \in [0,1]$, a disclosure
+$d \in \{F, V, \varnothing\}$ --- full, vague boilerplate, or silence
+--- and whether to keep a verifiable record $r$ of the work, such as a
+timestamped version-control history. The evaluator observes the quality
+of the output, $q = f(\theta, a) + \varepsilon$, where $\theta$ is the
+candidate's ability, together with $(d, r)$, forms a posterior over
+$(\theta, a)$, and accepts or rejects.
+
+Disclosure is protective under $N$, where it constitutes compliance;
+costly under $S$, where it reveals the violation of the abstinence norm;
+and irrelevant under $O$. Silence is a gamble: undetected, the candidate
+is pooled with abstainers; detected with probability $\pi(a)$, the
+candidate pays an integrity sanction $L$ under both $S$ and $N$. Writing
+$B$ for the value of acceptance, $\sigma_S$ for the strict regime's
+penalty on disclosed heavy use, $\sigma_V < \sigma_S$ for the penalty
+on vague disclosure, and $\kappa$ for the partial-compliance penalty
+under $N$, the expected payoffs at fixed $q$ are
+\begin{align}
+U(F) &= B\bigl(1 - p_S \sigma_S\bigr),\\
+U(V) &= B\bigl(1 - p_S \sigma_V - p_N \kappa\bigr),\\
+U(\varnothing) &= B\bigl(1 - \pi(a)\,(p_S + p_N)\bigr) - \pi(a) L.
+\end{align}
+
+\section{Optimal regions}
+
+Normalise $B = 1$ and take $\sigma_S = 0.30$, $\sigma_V = 0.05$,
+$\kappa = 0.02$, $L = 3$: a strict evaluator who learns of heavy use
+cuts the acceptance probability by thirty points; the integrity
+sanction is career-scale. Two results are robust across the plausible
+parameter range.
+
+First, \emph{silence is essentially never optimal}. It beats vague
+disclosure only if $\pi(a) < 0.4\%$--$0.8\%$ for $p_S \in [0, 0.5]$.
+The asymmetry of the sanction does the work: even a small detection
+probability, multiplied by a career-scale loss, exceeds the modest
+penalty that vague disclosure pays in every regime.
+
+Second, \emph{vague disclosure beats full disclosure in one-shot,
+unknown-regime settings} unless strict evaluators are very rare
+($p_S \lesssim 0.04$ at $p_N = 0.5$). There, full disclosure's only gain
+is avoiding the small partial-compliance penalty $\kappa$, while its
+cost --- the full strict penalty $\sigma_S$ --- is paid with probability
+$p_S$. Boilerplate is the pooling equilibrium, and pooling is precisely
+what makes it uninformative, which is why everyone can hide in it.
+
+Both results flip where the regime is known to be $N$ and a declaration
+format is specified. There, vague disclosure \emph{is} non-compliance,
+$\kappa$ is large, and full disclosure in the prescribed format
+dominates.
+
+\section{Grounding the prior: UNAM is neutral, institutionally}
+
+The prior is not free-floating. UNAM's \emph{Recomendaciones para el uso
+educativo de la IA generativa} (second edition, May 2025) adopt the
+neutral regime: AI is accepted as support --- literature search,
+preliminary analysis, improvement of drafting --- subject to an explicit,
+detailed declaration of purpose, scope and validation, with analysis and
+conclusions remaining the author's responsibility and the use to be
+agreed with tutor or committee. The university's posgrado protocol adds
+a \emph{Declaraci\'on de Uso \'Etico de IA} specifying tools and models,
+prompts and procedures, and the stages of the research in which the tool
+intervened. Usage, meanwhile, is already pooled: UNAM's internal 2025
+survey reports 86\% of posgrado students and 76\% of faculty using AI
+tools. These are recommendations rather than a titulation regulation ---
+a programme or committee may set stricter rules --- but the institutional
+centre of gravity is disclose-and-own, not abstinence.
+
+The strategic consequence is the sharpest point in this note.
+\emph{Disclosure in the institution's own format is a compliance signal,
+not a confession.} A strict committee member cannot easily penalise
+what university guidance prescribes, so the effective strict penalty
+collapses:
+\[
+\sigma_S^{F,\,\mathrm{official}} \;\ll\; \sigma_S^{F,\,\mathrm{volunteered}}.
+\]
+What is costly is not disclosure but disclosure framed as confession,
+outside any format that would make it compliance.
+
+\section{Detection is the output--understanding gap}
+
+The detection probability $\pi$ is not principally a matter of automated
+detectors, which are unreliable. Detection in academic practice is live:
+the thesis defence, the degree examination, seminar questioning. What
+these reveal is the gap between the submitted output and what the
+candidate can reproduce and defend unaided. Hence $\pi$ rises with that
+gap, not with $a$ itself. A candidate who uses AI to sharpen and widen
+their mathematical knowledge holds $\pi$ near zero at high $a$; a
+candidate who submits what they do not understand carries a large $\pi$
+at any $a$.
+
+The verifiable record $r$ works on the other terms of the payoff: it
+evidences process and priority, shrinking both the strict penalty and
+the exposure to sanction. It is worth noting the irony that the AHM
+recommendations themselves prescribe timestamped records of progress ---
+the strict regime's own prescription is protective technology for the
+heavy user. Keeping $r$ is weakly dominant in every regime.
+
+\section{The optimal policy}
+
+Assembling the pieces, for a candidate whose use is heavy and whose
+understanding keeps pace with the output:
+
+\begin{enumerate}
+\item \textbf{Intensity $a$ high, unchanged.} The productivity gain
+dominates, and understanding holds $\pi$ low.
+\item \textbf{Record $r$ always.} A timestamped history of the work,
+kept as a matter of routine.
+\item \textbf{Disclosure by venue.}
+  \begin{itemize}
+  \item Thesis and formal university documents: full, in the
+  institution's format. The compliance shield applies, and vague
+  disclosure there is non-compliance.
+  \item Journals: full, in the journal's COPE-style format --- mandated,
+  at near-zero cost.
+  \item Application materials before an unknown committee: answer what
+  is asked, in format if a declaration is requested; volunteer nothing
+  beyond the format. Vague disclosure only where no format is specified.
+  \item The advisor relationship, a repeated game in which types are
+  learned over time: full candor, and a written agreement early, which
+  converts regime uncertainty into contract.
+  \item Examinations and courses with stated prohibitions: obey the
+  rules. This is a different game, in which $\pi$ and $L$ are both
+  high and no disclosure strategy applies.
+  \item Silence: never. The detection threshold below which it could
+  pay is under one per cent.
+  \end{itemize}
+\item \textbf{Framing.} Disclosure as compliance plus validation ---
+``used for $X$, validated by $Y$, responsibility mine'' --- never as
+confession. The validation clause is what separates this use from the
+sanctioned kind in both the UNAM and the COPE texts.
+\end{enumerate}
+
+\section{Decreasing prejudice}
+
+Suppose now that anti-AI prejudice in evaluation decreases with time.
+Fold regime probability and penalty into a single index
+$\Phi(t) = p_S(t)\,\sigma_S(t)$ with $\Phi'(t) < 0$: the expected
+prejudice cost of full disclosure at time $t$. Vague disclosure reveals
+a fraction $\alpha = \sigma_V / \sigma_S$ of that exposure, so
+\[
+U(F, t) = 1 - \Phi(t), \qquad
+U(V, t) = 1 - \alpha \Phi(t) - p_N \kappa.
+\]
+Full disclosure overtakes vague when
+$\Phi(t) < \Phi^* = p_N \kappa / (1 - \alpha)$: for monotone $\Phi$
+there is a single crossing time $t^*$, before which vague is optimal in
+one-shot unknown-regime settings and after which full disclosure
+dominates everywhere. With $\Phi_0 = 0.06$, $\alpha = 1/6$ and
+$p_N \kappa = 0.01$, one has $\Phi^* = 0.012$, and for exponential decay
+$\Phi(t) = \Phi_0 e^{-\lambda t}$ the crossing is
+$t^* = \ln 5 / \lambda$. A prejudice half-life of one year puts $t^*$
+near 2029; two years, near 2031; three years, near 2034. On plausible
+decay rates the flip lands inside a doctorate begun in 2027: entry under
+the vague-optimal regime for unknown committees, completion under
+full-disclosure-optimal, the dissertation in full format by rule
+throughout.
+
+Three corollaries follow. First, \emph{silence never opens a window}:
+even if the sanction $L(t)$ decays with acceptance, $U(\varnothing)$
+still carries $\pi (p_S + p_N)$, and $\pi$ if anything rises as
+verification migrates to live performance. Silence stays dominated
+along the whole path. Second, \emph{early disclosure is a costly
+signal whose premium decays}: while $\Phi$ is high, voluntary full
+disclosure separates, being credible evidence of honesty precisely
+because it costs; as $\Phi \to 0$ it becomes cheap talk. Before $t^*$
+this argues for disclosing fully in low-stakes, high-visibility venues,
+banking the reputation while it is still expensive to fake, and staying
+vague in high-stakes one-shot venues. Third, \emph{optimal intensity
+$a^*(t)$ rises on two terms}: falling $\Phi$ lowers the marginal cost of
+disclosed use, and the pool's quality benchmark rises as every other
+candidate's $a$ rises, so standing still means falling behind --- a Red
+Queen term on top of the penalty term.
+
+The structure is robust to a backlash hump: if $\Phi$ first rises ---
+the strict documents themselves read as peak institutional reaction ---
+before declining, $t^*$ pushes out, but the policy is unchanged. Vague
+until the crossing, full after, silence never.
+
+\section{Conclusion}
+
+The disclosure mandate, on this analysis, is a tax that binds only
+while strict evaluators retain market power, and the dynamics of
+adoption are dissolving that power: usage is already pooled, the
+institutional regime is disclose-and-own, and prejudice in evaluation
+is a decaying quantity. The optimal policy never pays the strict
+penalty in confession form and never risks the integrity sanction; it
+discloses in the institution's own format, keeps the record, keeps the
+understanding ahead of the output, and lets the crossing come to it.
+
+\end{document}
