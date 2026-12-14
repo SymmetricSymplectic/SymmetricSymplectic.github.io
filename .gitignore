@@ -7,3 +7,5 @@ tmp/
 *.log
 *.out
 *.synctex.gz
+*.synctex(busy)
+resources/project-1-skeleton-es.synctex(busy)
