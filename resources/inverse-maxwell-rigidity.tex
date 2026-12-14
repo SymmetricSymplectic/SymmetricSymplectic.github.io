@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\SU}{\mathrm{SU}}
+\title{An inverse Maxwell problem on closed three-manifolds\\
+\large A missing resonance and the Poincar\'e homology sphere}
+\author{}
+\date{Research note --- 14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which geometric data can one recover from a null Maxwell mode?
+A constant-amplitude mode leaves one undetermined function in the
+structure equations of its adapted frame. Measuring the curl of the
+energy flow removes this ambiguity. Under a matching condition we
+recover a round quotient, and one additional spectral test singles
+out the Poincar\'e sphere. We give the calculation and identify
+questions for a research programme. Priority for the combined
+criterion has yet to be established.
+\end{abstract}
+
+\section{What is given?}
+Let $(M,g)$ be connected, closed, oriented and three-dimensional.
+Work on the ultrastatic product with metric $-c^2dt^2+g$.
+On coexact one-forms let $C=*d$. We count a positive angular
+frequency $\omega$ whenever either sign of $\omega/c$ occurs in
+the curl spectrum. Multiplicities refer to $|C|$ on complexified
+coexact one-forms. Static harmonic fields are excluded.
+
+Writing $\mathcal F=E^\flat+icB^\flat$, the vacuum equations are
+$i\partial_t\mathcal F=cC\mathcal F$ and $\delta\mathcal F=0$.
+Suppose $\mathcal F=e^{-ic\lambda t}F$, with $\lambda$ real and
+nonzero, and
+\[
+ CF=\lambda F,\qquad g(F,F)=0,\qquad
+ g(F,\overline F)=2A^2,\quad A>0\ \text{constant}.
+\]
+Here $g$ on forms is extended complex bilinearly. Put
+$F=A(\alpha+i\beta)$ and $\gamma=*(\alpha\wedge\beta)$.
+The three real forms are an oriented orthonormal coframe.
+Write $X,Y,Z$ for its dual. The normalized Poynting direction is
+$Z$ at all times. The measured frequency is $\omega_0=c|\lambda|$.
+In particular the hypotheses include spatial field information
+that a frequency list alone does not provide.
+
+\section{The remaining degree of freedom}
+\begin{proposition}
+There is a smooth function $f$ with
+\[
+ d\alpha=\lambda\beta\wedge\gamma,\qquad
+ d\beta=\lambda\gamma\wedge\alpha,\qquad
+ d\gamma=f\alpha\wedge\beta,\qquad Zf=0.
+\]
+The unit field $Z$ is Killing and its trajectories are geodesics.
+\end{proposition}
+\begin{proof}
+The first two equations are the real and imaginary parts of the
+eigenfield equation. Applying $d^2=0$ gives
+$\beta\wedge d\gamma=\alpha\wedge d\gamma=0$, hence the third
+equation. Differentiating it gives $Zf=0$. Cartan's formula yields
+$\mathcal L_Z\alpha=-\lambda\beta$,
+$\mathcal L_Z\beta=\lambda\alpha$ and $\mathcal L_Z\gamma=0$.
+Thus $\mathcal L_Zg=0$. A constant-length Killing field satisfies
+$\nabla_ZZ=-\frac12\operatorname{grad}|Z|^2=0$.
+\end{proof}
+
+\paragraph{A flat counterexample.}
+On $(\mathbb R/2\pi\mathbb Z)^3$ with its standard metric set
+\[
+ \alpha=\cos z\,dx+\sin z\,dy,\quad
+ \beta=-\sin z\,dx+\cos z\,dy,\quad \gamma=dz.
+\]
+Then $\lambda=-1$ and $f=0$. Every vertical energy trajectory closes
+in time $2\pi/c$, precisely the field period. Even such synchronization
+leaves open the possibility of a flat metric. This example makes
+no assertion about closure of all geodesics.
+
+\section{Recovering the metric}
+\begin{theorem}\label{rig}
+If $C\gamma=\lambda\gamma$, then, up to orientation,
+\[
+ (M,g)\simeq\Gamma\backslash S^3_R,\qquad
+ R=2/|\lambda|=2c/\omega_0,\qquad \Gamma<\SU(2)\ \text{finite},
+\]
+where the action is by left translations. Conversely every such
+round quotient carries a mode satisfying the hypotheses for an
+appropriate sign of $\lambda$.
+\end{theorem}
+\begin{proof}
+Now $f=\lambda$, so $[X,Y]=-\lambda Z$ and cyclically.
+These are the scaled $\mathfrak{su}(2)$ brackets. On the simply
+connected cover the Maurer--Cartan integration theorem gives a
+local isometry to $\SU(2)$ carrying the coframe to a left-invariant
+one. The target metric is bi-invariant since the structure constants
+are totally skew. Its sectional curvature is
+$\|[X,Y]\|^2/4=\lambda^2/4$ for any orthonormal invariant pair.
+Completeness makes the local isometry a covering, hence an isometry
+since $\SU(2)$ is simply connected. Deck transformations preserve
+the lifted coframe. Composing any such map with a left translation
+to fix the identity yields an isometry with identity differential,
+hence the identity. The deck group therefore acts by left translations
+and is finite by compactness and proper discontinuity.
+Conversely the invariant coframe descends and its first two members
+give $F=A(\alpha+i\beta)$.
+\end{proof}
+
+\paragraph{A quantitative identity.}
+For the general coframe, the brackets are $[X,Y]=-fZ$,
+$[Y,Z]=-\lambda X$ and $[Z,X]=-\lambda Y$. The Koszul formula
+gives $(\mathcal L_Xg)(Y,Z)=f-\lambda$ as the only potentially
+nonzero component up to symmetry. Thus
+$|\operatorname{Sym}\nabla X|^2=(f-\lambda)^2/2$.
+Since $\Delta_H\alpha=\lambda^2\alpha$, the constant-length
+Weitzenb\"ock identity and $|d\alpha|^2=\lambda^2$ give
+\[
+ \boxed{\lambda^2-2\Ric(X,X)=(f-\lambda)^2.}
+\]
+The same identity holds for $Y$. Hence even the averaged bound
+$\int_M\Ric(X,X)\,dV\geq\lambda^2\operatorname{Vol}(M)/2$
+forces the matching condition. The integrated deficit measures
+the squared $L^2$ error exactly. A metric stability estimate would
+require an additional argument.
+
+\section{Recovering the quotient}
+\begin{theorem}\label{missing}
+Under Theorem~\ref{rig}'s matching condition, $M$ is the round
+Poincar\'e homology sphere at radius $R$ if and only if $4\omega_0$
+is absent from the positive Maxwell spectrum.
+\end{theorem}
+\begin{proof}
+Write $V_j=\operatorname{Sym}^j\mathbb C^2$ and
+$a_j=\dim V_j^\Gamma$. For $k\geq2$ the combined multiplicity at
+$kc/R$ is
+\begin{equation}\label{count}
+ m_k=(k+1)a_{k-2}+(k-1)a_k.
+\end{equation}
+For clarity, on the unit sphere Peter--Weyl decomposition in a
+left-invariant coframe gives the one-form summands
+$V_j\otimes(V_j\otimes V_2)$ under the left and right actions.
+Clebsch--Gordan gives right factors $V_{j+2},V_j,V_{j-2}$
+when admissible. The middle summand for $j\geq1$ consists of
+gradients. For $j=0$ only $V_2$ occurs on the right.
+The round-sphere coexact mode decomposition
+\cite{bar,kumar} pairs $V_{k-2}\otimes V_k$ and
+$V_k\otimes V_{k-2}$ at absolute curl eigenvalue $k$.
+Taking left invariants and rescaling gives \eqref{count}.
+As a check the trivial group gives $2(k^2-1)$.
+
+At $4\omega_0$ one has $k=8$, hence $m_8=9a_6+7a_8$.
+For even degrees $2l$, the representation factors through
+$\mathrm{SO}(3)$ as the degree-$l$ spherical harmonics.
+Let $G$ be the rotation image of $\Gamma$. Averaging characters gives
+\[
+ a_{2l}=\frac1{|G|}\sum_{h\in G}
+ \frac{\sin((l+1/2)\theta_h)}{\sin(\theta_h/2)},
+\]
+where the identity contributes $2l+1$. The finite rotation groups
+are cyclic, dihedral, tetrahedral, octahedral and icosahedral.
+For cyclic and rotational dihedral groups the degree-four zonal
+harmonic about the principal axis is invariant, since it is even
+under reversal of the axis. This also covers the trivial group.
+
+For the remaining groups the rotation counts, including one
+identity in each row, give the following direct check.
+\[
+\begin{array}{c|rrrrr|rrr}
+G & \pi & 2\pi/3 & \pi/2 & 2\pi/5 & 4\pi/5 & a_6&a_8&m_8\\ \hline
+ T&3&8&0&0&0&1&1&16\\
+ O&9&8&6&0&0&0&1&7\\
+ I&15&20&0&12&12&0&0&0
+\end{array}
+\]
+Only $I$ passes the absence test. A lift of a half-turn squares
+to $-1$, so $\Gamma$ contains the kernel of the double cover
+and is the full inverse image $I^*$, up to conjugacy.
+\end{proof}
+
+\paragraph{Scope and minimality.}
+For $O$ and $I$ the same average gives $a_2=a_4=a_6=0$.
+Both quotients admit the basic mode and lack the second and third
+harmonics. The fourth is the earliest single integer-harmonic
+absence test distinguishing $I^*$ within this class. An absent
+resonance means zero multiplicity in the full spectrum, including
+both helicities. A single excitation can miss a mode through lack
+of coupling. The criterion does not identify topology from one
+measured time series.
+
+\section{Research programme and decision points}
+\begin{enumerate}
+\item \textbf{Establish priority and reproducibility.}
+Compare the criterion with the spherical space-form generating
+functions in \cite{bar}, the Cartan geometry of \cite{geiges}
+and the Maxwell decomposition in \cite{kumar}. Compute signed
+multiplicities independently from characters and generating
+functions, including cyclic and binary dihedral families.
+If the combined criterion is already known, use it as a benchmark.
+\item \textbf{Test the need for matching.}
+Start with constant $f\ne\lambda$ on squashed three-spheres.
+Track the fourth resonance as the metric varies while fixing
+$\omega_0$. Look for nonround examples satisfying the absence
+test. Then address variable $f$ using the orbit geometry of $Z$.
+\item \textbf{Try a purely spectral theorem.}
+For the positive Hodge Laplacians $\Delta_p$, the coexact heat
+trace is
+\[
+ \operatorname{Tr}_{\rm coex} e^{-tC^2}
+ =\operatorname{Tr}e^{-t\Delta_1}
+ -\operatorname{Tr}e^{-t\Delta_0}+b_0-b_1 .
+\]
+This follows by pairing exact one-forms with positive scalar
+modes. Compute the first three local heat coefficients and check
+whether equality with the round model forces constant curvature.
+If it does, use the multiplicity at the lowest frequency to test
+whether the deck group is one-sided before applying Theorem~\ref{missing}.
+\item \textbf{Quantify stability.}
+First assume bounded curvature, diameter and a positive lower
+injectivity radius. Seek compactness and convergence from a
+vanishing integrated Ricci deficit with fixed $\lambda$.
+Replace exact absence by a gap around $4\omega_0$ and determine
+which hypotheses prevent collapse. An explicit rate remains open
+in this programme.
+\item \textbf{Explore a probabilistic formulation.}
+Use Brownian bridges with parallel transport and the Weitzenb\"ock
+curvature potential for the one-form heat kernel. Subtract the
+scalar contribution as above. On the covering sphere, separate
+the identity term from paths ending at nontrivial deck translates.
+Test which short geodesic lengths and holonomy weights distinguish
+the octahedral and icosahedral examples.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{bar} C. B\"ar, \emph{The curl operator on odd-dimensional
+manifolds}, especially Theorem 5.5 and Corollary 5.7,
+\href{https://arxiv.org/abs/1702.02044}{arXiv:1702.02044}.
+\bibitem{geiges} H. Geiges and J. Gonzalo,
+\emph{Contact spheres and hyperk\"ahler geometry},
+\href{https://arxiv.org/abs/math/0110106}{arXiv:math/0110106}.
+\bibitem{kumar} O. Lechtenfeld and K. Kumar,
+\emph{On rational electromagnetic fields},
+\href{https://arxiv.org/abs/2002.01005}{arXiv:2002.01005}.
+\end{thebibliography}
+\end{document}
