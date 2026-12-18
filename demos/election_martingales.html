@@ -204,8 +204,8 @@ sub,sup{line-height:0;font-size:.72em}
       <fieldset>
         <legend>Supuestos de Taleb</legend>
         <div class="control">
-          <label for="sigmaT">Escala de incertidumbre, σ <output id="sigmaTOut" for="sigmaT">0.75</output></label>
-          <input id="sigmaT" type="range" min="0.10" max="1.50" step="0.01" value="0.75">
+          <label for="sigmaT">Escala de incertidumbre, σ <output id="sigmaTOut" for="sigmaT">0.40</output></label>
+          <input id="sigmaT" type="range" min="0.10" max="1.50" step="0.01" value="0.40">
           <small class="hint">Unidades sombra por √año. No es el margen de error de una encuesta: incluye riesgo de cola.</small>
         </div>
       </fieldset>
@@ -218,18 +218,18 @@ sub,sup{line-height:0;font-size:.72em}
         <small class="hint">Cuánto pesan la aprobación, la economía y la lealtad partidista. Alto: los choques se disipan rápido.</small>
       </div>
       <div class="control">
-        <label for="theta">Equilibrio estructural, θ <output id="thetaOut" for="theta">65.4%</output></label>
-        <input id="theta" type="range" min="50" max="75" step="0.1" value="65.4">
+        <label for="theta">Equilibrio estructural, θ <output id="thetaOut" for="theta">66%</output></label>
+        <input id="theta" type="range" min="50" max="75" step="0.1" value="66">
         <small class="hint">Voto de dos partidos al que la campaña revierte si no hay choques nuevos.</small>
       </div>
       <div class="control">
-        <label for="sigmaC">Volatilidad de campaña, σ<sub>c</sub> <output id="sigmaCOut" for="sigmaC">0.30</output></label>
-        <input id="sigmaC" type="range" min="0.05" max="1.00" step="0.01" value="0.30">
+        <label for="sigmaC">Volatilidad de campaña, σ<sub>c</sub> <output id="sigmaCOut" for="sigmaC">0.20</output></label>
+        <input id="sigmaC" type="range" min="0.05" max="1.00" step="0.01" value="0.20">
         <small class="hint">Sacudidas de campaña, no ruido de encuestas. Unidades sombra por √año.</small>
       </div>
       <div class="control">
-        <label for="sigmaBias">Sesgo sistemático, σ<sub>bias</sub> <output id="sigmaBiasOut" for="sigmaBias">0.18</output></label>
-        <input id="sigmaBias" type="range" min="0.00" max="0.40" step="0.01" value="0.18">
+        <label for="sigmaBias">Sesgo sistemático, σ<sub>bias</sub> <output id="sigmaBiasOut" for="sigmaBias">0.15</output></label>
+        <input id="sigmaBias" type="range" min="0.00" max="0.40" step="0.01" value="0.15">
         <small class="hint">Error común a todas las encuestas. No se promedia: o favorece a un candidato o al otro.</small>
       </div>
     </fieldset>
@@ -324,7 +324,7 @@ sub,sup{line-height:0;font-size:.72em}
     <div class="mini-card"><h4><em>y</em> = 50%</h4><p><em>B</em> = 50% para todo τ &gt; 0. La simetría del umbral fija el precio, sin importar la incertidumbre.</p></div>
   </div>
 
-  <p class="read"><strong>La calibración de σ no es un detalle.</strong> Con <em>Y</em> = 64.4% y τ = 0.5 años, σ = 0.20 da 96.9% y σ = 0.75 da 71.3%. La diferencia entre mirar solo el ruido de las encuestas y cargar el riesgo de cola es de casi 26 puntos de probabilidad.</p>
+  <p class="read"><strong>La calibración de σ no es un detalle.</strong> Con <em>Y</em> = 64.4% y τ = 0.5 años, σ = 0.20 da 96.9% y σ = 0.40 da 83.1%. La diferencia entre mirar solo el ruido de las encuestas y cargar el riesgo de cola es de casi 14 puntos de probabilidad.</p>
 
   <h3>4. Las tres conclusiones de Taleb</h3>
   <div class="grid-3">
@@ -393,7 +393,7 @@ sub,sup{line-height:0;font-size:.72em}
     <div><em>dX<sub>t</sub></em> = κ(θ<sub><em>x</em></sub> − <em>X<sub>t</sub></em>)<em>dt</em> + σ<sub>c</sub><em>dW<sub>t</sub></em>,</div>
     <div>Encuesta<sub>t</sub> = <em>X<sub>t</sub></em> + η + ε<sub>t</sub>, &nbsp; η ~ N(0, σ<sub>bias</sub>²).</div>
   </div>
-  <p class="read">κ mide la fuerza de la reversión: cuánto pesan la aprobación presidencial, la economía, la lealtad partidista y la polarización. θ<sub><em>x</em></sub> es el equilibrio en unidades sombra; en los controles, θ = <em>S</em>(θ<sub><em>x</em></sub>) se muestra como porcentaje de voto (65.4% en el escenario inicial). σ<sub>c</sub> es la volatilidad de la campaña; σ<sub>bias</sub> es el error común que no se promedia por muchas encuestas que se acumulen.</p>
+  <p class="read">κ mide la fuerza de la reversión: cuánto pesan la aprobación presidencial, la economía, la lealtad partidista y la polarización. θ<sub><em>x</em></sub> es el equilibrio en unidades sombra; en los controles, θ = <em>S</em>(θ<sub><em>x</em></sub>) se muestra como porcentaje de voto (66% en el escenario inicial). σ<sub>c</sub> es la volatilidad de la campaña; σ<sub>bias</sub> es el error común que no se promedia por muchas encuestas que se acumulen.</p>
 
   <h3>2. La fórmula y el reloj de la noche electoral</h3>
   <p class="read">Condicional a la información de hoy, <em>X<sub>T</sub></em> es normal con media y varianza conocidas. Al sumar el sesgo η, la varianza total incluye un término que no desaparece con el calendario:</p>
@@ -621,7 +621,7 @@ function ekrB(y, tau, p) {
 const naiveB = (y) => y > 0.5 ? 1 : (y < 0.5 ? 0 : 0.5);
 
 /* ---------- Estado y formato ---------- */
-const DEFAULTS = { y: 64.4, months: 6, sigmaT: 0.75, kappa: 2.0, theta: 65.4, sigmaC: 0.30, sigmaBias: 0.18 };
+const DEFAULTS = { y: 64.4, months: 6, sigmaT: 0.40, kappa: 2.0, theta: 66, sigmaC: 0.20, sigmaBias: 0.15 };
 const PRESETS = {
   dic:   { y: 64.4, months: 6 },
   mar:   { y: 65.0, months: 3 },
