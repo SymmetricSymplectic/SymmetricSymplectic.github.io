@@ -1,10 +1,10 @@
 {
   "demos": [
     {
-      "title": "El resorte que envejece",
-      "description": "Póster interactivo sobre el problema de Strogatz. Ajusta el envejecimiento del resorte y descubre cómo aparece un nuevo cruce por el equilibrio.",
+      "title": "El resorte que envejece: renormalización, dispersión simpléctica y topología de la última oscilación",
+      "description": "Póster interactivo en inglés y español. Compara las escalas de tiempo del resorte mediante la renormalización de Goldenfeld y los métodos geométricos de Arnold.",
       "url": "demos/aging-spring.html",
-      "lang": "es",
+      "lang": "en",
       "tags": ["EDO", "renormalización", "índice de Maslov"]
     },
     {

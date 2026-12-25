@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-es="El resorte que envejece · Póster interactivo — FelixNet">The Aging Spring · Interactive Poster — FelixNet</title>
-<meta name="description" data-es-description="¿Cuántas veces pasa la masa por su posición de equilibrio? Una nota sobre el problema del resorte que envejece, su espectro y el índice de Maslov." content="How many times does the mass pass through equilibrium? An interactive poster on the aging spring, its spectrum and the Maslov index.">
+<title data-es="El resorte que envejece: renormalización, dispersión simpléctica y topología de la última oscilación — FelixNet">The Aging Spring: Renormalization, Symplectic Scattering and the Topology of the Last Oscillation — FelixNet</title>
+<meta name="description" data-es-description="Escalas de tiempo del resorte que envejece. Una comparación interactiva entre la renormalización de Goldenfeld y los métodos geométricos de Arnold." content="Time scales of the aging spring. An interactive comparison of Goldenfeld’s renormalization group and Arnold’s geometric methods.">
 <link rel="icon" href="../resources/hannya.ico">
 <style>
 *{box-sizing:border-box}
@@ -86,6 +86,48 @@ footer p{margin:8px 0}
  nav.demo-chrome{gap:8px!important;padding:9px 14px!important}
  nav.demo-chrome .demo-chrome-links{order:3;flex-basis:100%;gap:6px 12px;font-size:13px}
 }
+.subtitle{display:block;font-size:.43em;letter-spacing:-.025em;line-height:1.12;margin-top:12px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+h3{font-size:1.15em;margin:16px 0 8px;line-height:1.3}
+.scales .pair{align-items:center}
+.scales figcaption{margin:6px 0}
+.comparison table{border-collapse:collapse;max-width:550px;width:100%;font-variant-numeric:tabular-nums;margin:12px 0}
+.comparison th,.comparison td{padding:5px 2px;border-bottom:1px solid;text-align:right}
+@media(max-width:760px){
+ .methods{grid-template-columns:1fr;gap:0}
+ .comparison table{font-size:clamp(11px,3.5vw,14px)}
+}
+@media print{
+ main{zoom:.59;display:grid;grid-template-columns:1fr 1fr;gap:12px;line-height:1.32}
+ header,.comparison,footer{grid-column:1/-1}
+ header{grid-template-columns:1.55fr 1fr}
+ header figure{max-width:330px;justify-self:center}
+ header p{max-width:none}
+ header h1 br{display:none}
+ h1{margin:4px 0 10px}
+ section{margin:0;min-width:0}
+ .notation,.introRow,.lab,.pair,.scales .pair{grid-template-columns:1fr;gap:6px}
+ .notation div{grid-template-columns:46px 1fr}
+ .notation dd{font-size:14px}
+ .lab>div{display:flex;gap:15px;align-items:center}
+ .lab dl{margin:0}
+ .lab svg,.pair svg{height:210px}
+ .lab figure,.pair figure{max-width:none}
+ .reverse figure{order:0}
+ h2{font-size:26px;margin:4px 0 7px}
+ .formula{font-size:20px}
+ .scales{grid-row:3/5}
+ section.pair{grid-template-columns:1.15fr 1fr;gap:14px}
+ section.pair svg{height:auto}
+ .scales .pair{grid-template-columns:1fr 1fr;gap:12px}
+ .scales .notation{gap:4px}
+ .comparison h3{margin:5px 0}
+ .methods{gap:16px}
+ .comparison p{line-height:1.25}
+ .comparison .formula{margin:5px 0}
+ .note{margin:6px 0}
+ h3,p+p{margin-top:7px}
+}
 </style>
 <link rel="stylesheet" href="../css/demos.css">
 </head>
@@ -106,7 +148,7 @@ footer p{margin:8px 0}
 <header>
 <div>
 <div class="eyebrow" data-es="Dinámica · Póster de investigación">Dynamics · Research poster</div>
-<h1 data-es="El resorte &lt;br&gt;que &lt;em class=&quot;c1&quot;&gt;envejece&lt;/em&gt;">The aging <br><em class="c1">spring</em></h1>
+<h1 data-es="El resorte que &lt;em class=&quot;c1&quot;&gt;envejece&lt;/em&gt;: &lt;span class=&quot;subtitle&quot;&gt;renormalización, dispersión simpléctica y topología de la última oscilación&lt;/span&gt;">The Aging <em class="c1">Spring</em>: <span class="subtitle">Renormalization, Symplectic Scattering and the Topology of the Last Oscillation</span></h1>
 <p data-es="Consideremos una masa sujeta a un resorte cuya rigidez disminuye con el tiempo. En ausencia de fricción y de fuerzas externas, el problema de valores iniciales que estudiaremos es">Consider a mass attached to a spring whose stiffness decreases with time. In the absence of friction and external forces, we study the initial value problem</p>
 <div class="formula">ẍ(t) + k(t)x(t) = 0, &nbsp; k(t) = e<sup>−εt<sup>p</sup></sup></div>
 <div class="muted small">x(0) = 1 &nbsp; · &nbsp; ẋ(0) = 0 &nbsp; · &nbsp; t ≥ 0 &nbsp; · &nbsp; ε, p &gt; 0</div>
@@ -163,11 +205,39 @@ footer p{margin:8px 0}
 <p data-es="Aquí Γ denota la función gamma de Euler. Al aproximarnos a ε&lt;sub&gt;n&lt;/sub&gt; por la izquierda, el tiempo del último paso por el equilibrio satisface t&lt;sub&gt;último&lt;/sub&gt; ∼ K&lt;sub&gt;n&lt;/sub&gt;/(ε&lt;sub&gt;n&lt;/sub&gt; − ε), donde K&lt;sub&gt;n&lt;/sub&gt; es una constante positiva que depende de n y de p. El símbolo ∼ indica que el cociente de ambos miembros tiende a uno.">Here Γ denotes Euler’s gamma function. As ε approaches ε<sub>n</sub> from below, the time of the last crossing satisfies t<sub>last</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), where K<sub>n</sub> is a positive constant depending on n and p. The symbol ∼ means that the ratio of the two sides tends to one.</p>
 </details>
 </section>
+<section class="scales">
+<div class="eyebrow" data-es="02 &amp;nbsp; Escalas de tiempo">02 &nbsp; Multiple time scales</div>
+<h2 data-es="¿Cuándo deja de oscilar el resorte?">When does the spring stop oscillating?</h2>
+<p data-es="Conviene distinguir varios tiempos. Fijemos p y hagamos tender ε a cero. Denotemos por Φ(t) = ∫₀&lt;sup&gt;t&lt;/sup&gt; ω(s) ds la fase acumulada y por z(t) = ∫&lt;sub&gt;t&lt;/sub&gt;&lt;sup&gt;∞&lt;/sup&gt; ω(s) ds la fase restante. Su suma Z es constante.">There are several distinct times in this question. Fix p and let ε tend to zero. We measure the accumulated phase by Φ(t) = ∫₀<sup>t</sup> ω(s) ds and the remaining phase by z(t) = ∫<sub>t</sub><sup>∞</sup> ω(s) ds. Their sum Z is constant.</p>
+<dl class="notation">
+<div><dt class="c1">t<sub>φ</sub></dt><dd data-es="&lt;strong&gt;Desfase.&lt;/strong&gt; La aproximación de frecuencia unitaria acumula un error de un radián cuando t − Φ(t) = 1. En primer orden, t&lt;sub&gt;φ&lt;/sub&gt; ∼ [2(p + 1)/ε]&lt;sup&gt;1/(p+1)&lt;/sup&gt;. El periodo inicial es 2π."><strong>Phase slip.</strong> The unit-frequency approximation runs one radian ahead when t − Φ(t) = 1. To leading order, t<sub>φ</sub> ∼ [2(p + 1)/ε]<sup>1/(p+1)</sup>. The initial oscillation period is 2π.</dd></div>
+<div><dt class="c1">τ</dt><dd data-es="&lt;strong&gt;Envejecimiento.&lt;/strong&gt; Al tiempo τ = ε&lt;sup&gt;−1/p&lt;/sup&gt; la rigidez se reduce a 1/e. Como t&lt;sub&gt;φ&lt;/sub&gt;/τ → 0, el desfase ya es apreciable cuando la rigidez aún es cercana a uno."><strong>Aging.</strong> At τ = ε<sup>−1/p</sup> the stiffness has fallen to 1/e. Since t<sub>φ</sub>/τ → 0, a substantial phase error develops while the stiffness is still close to one.</dd></div>
+<div><dt class="c2">T</dt><dd data-es="&lt;strong&gt;Centro de la transición.&lt;/strong&gt; Elegimos T de modo que quede un radián de fase, i.e., z(T) = 1. Si Z &amp;gt; 1 tal T es único. Cuando ε → 0, T ∼ [2 ln(1/ε)/(pε)]&lt;sup&gt;1/p&lt;/sup&gt;."><strong>Transition center.</strong> We choose z(T) = 1, leaving one radian of integrated frequency. For Z &gt; 1 this determines a unique T. As ε → 0, T ∼ [2 ln(1/ε)/(pε)]<sup>1/p</sup>.</dd></div>
+<div><dt class="c2">W</dt><dd data-es="&lt;strong&gt;Anchura de la transición.&lt;/strong&gt; Sea κ = −ω̇/ω. La escala local W = 1/κ(T) = 2T&lt;sup&gt;1−p&lt;/sup&gt;/(pε) es una duración. El cociente W/T tiende a cero aun cuando W crezca."><strong>Transition width.</strong> Let κ = −ω̇/ω. The local time scale W = 1/κ(T) = 2T<sup>1−p</sup>/(pε) is a duration. The ratio W/T tends to zero even when W grows.</dd></div>
+</dl>
+<div class="pair">
+<div>
+<h3 data-es="El último cero puede quedar lejos de T">The last zero need not be near T</h3>
+<p data-es="Para p = 1 tenemos T = (2/ε) ln(2/ε) y W = 2/ε. Al aproximarnos a ε&lt;sub&gt;n&lt;/sub&gt; por la izquierda, T permanece finito mientras que el tiempo del último cero tiende a infinito.">For p = 1 we have T = (2/ε) ln(2/ε) and W = 2/ε. As ε approaches ε<sub>n</sub> from below, T stays finite while the time of the last zero diverges.</p>
+<div class="formula">t<sub data-es="último">last</sub> ∼ K<sub>n</sub> / (ε<sub>n</sub> − ε)</div>
+<p data-es="La constante K&lt;sub&gt;n&lt;/sub&gt; &amp;gt; 0 depende de p y de n. En ε&lt;sub&gt;n&lt;/sub&gt; el cero adicional desaparece. Comparemos los dos casos siguientes.">Here K<sub>n</sub> &gt; 0 depends on p and n. At ε<sub>n</sub> itself the extra zero disappears. Compare the two settings below.</p>
+<div class="buttons"><button id="exact">ε = ε₁</button><button id="near" data-es="ε = ε₁ − 0,001">ε = ε₁ − 0.001</button></div>
+</div>
+<figure>
+<svg role="img" id="timeline"></svg>
+<figcaption id="scaleInfo"></figcaption>
+<p class="small" data-es="Usamos la misma ε que en la gráfica del desplazamiento. Cada renglón marca un instante en escala logarítmica. El intervalo sombreado tiene anchura W y centro T.">The chart uses the same ε as the displacement plot. Each row marks a time on a logarithmic axis. The shaded interval has width W and is centered at T.</p>
+</figure>
+</div>
+<details><summary data-es="El intervalo inicial para p &amp;lt; 1">The initial interval for p &lt; 1</summary>
+<p data-es="Si 0 &amp;lt; p &amp;lt; 1, κ/ω diverge al soltar la masa. La longitud del intervalo inicial en que κ/ω excede la unidad es asintótica a (pε/2)&lt;sup&gt;1/(1−p)&lt;/sup&gt;. Su efecto acumulado tiende a cero. Más adelante la aproximación adiabática vuelve a perder validez.">For 0 &lt; p &lt; 1, κ/ω diverges at release. The early interval on which κ/ω exceeds one has width asymptotic to (pε/2)<sup>1/(1−p)</sup>. Its integrated effect tends to zero. This is distinct from the late breakdown of adiabatic motion.</p>
+</details>
+</section>
 
 <section class="pair reverse">
-<div><div class="eyebrow" data-es="02 &amp;nbsp; Renormalización">02 &nbsp; Renormalization</div><h2 data-es="La fase restante">The remaining phase</h2>
-<p data-es="&lt;strong&gt;Definición.&lt;/strong&gt; Llamaremos fase restante en el instante t a la integral de la frecuencia angular instantánea desde t hasta infinito. Denotemos por Z su valor inicial, en radianes."><strong>Definition.</strong> We define the remaining phase at time t as the integral of the instantaneous angular frequency from t to infinity. Let Z denote its initial value in radians.</p>
-<div class="formula">z(t) = ∫<sub>t</sub><sup>∞</sup> ω(s) ds, &nbsp; Z = z(0).</div>
+<div><div class="eyebrow" data-es="03 &amp;nbsp; Renormalización">03 &nbsp; Renormalization</div><h2 data-es="La fase restante">The remaining phase</h2>
+<p data-es="Tomemos la fase restante z como variable independiente. Su valor inicial Z mide la integral de la frecuencia angular a lo largo de todo el movimiento, en radianes.">The remaining phase z serves as a new independent variable. Its initial value Z measures the total integrated frequency, in radians.</p>
+<div class="formula">Z = 2<sup>1/p</sup> Γ(1 + 1/p) τ.</div>
 <p data-es="Sea Z&lt;sub&gt;n&lt;/sub&gt; el valor de Z correspondiente a ε = ε&lt;sub&gt;n&lt;/sub&gt;. Para estudiar la aproximación Z&lt;sub&gt;n&lt;/sub&gt; ≈ π(n + ¼) graficamos el error Δ&lt;sub&gt;n&lt;/sub&gt; = Z&lt;sub&gt;n&lt;/sub&gt; − π(n + ¼). Para p = ½ la aproximación es por arriba y para p = 2 por abajo. En ambos casos la convergencia es lenta.">Let Z<sub>n</sub> be the value of Z at ε = ε<sub>n</sub>. To examine the approximation Z<sub>n</sub> ≈ π(n + ¼), we plot the error Δ<sub>n</sub> = Z<sub>n</sub> − π(n + ¼). The error approaches zero from above for p = ½ and from below for p = 2. Convergence is slow in both cases.</p>
 <details><summary data-es="Reducción a la ecuación de Bessel">Reduction to Bessel’s equation</summary><p data-es="Escribamos x(t) = Y(z(t)). Las primas indicarán derivación con respecto a z. Para z fijo y positivo, al hacer tender ε a cero obtenemos en el límite Y″ + Y′/z + Y = 0. Su solución regular normalizada por Y(0) = 1 (z = 0 corresponde al límite t → ∞) es J₀(z), donde J&lt;sub&gt;ν&lt;/sub&gt; denota la función de Bessel de primera especie y orden ν. La expansión que proponemos para p fijo y n grande da">Write x(t) = Y(z(t)), with primes denoting derivatives with respect to z. For fixed positive z, letting ε tend to zero gives the limiting equation Y″ + Y′/z + Y = 0. Its regular solution normalized by Y(0) = 1 is J₀(z), where J<sub>ν</sub> denotes the Bessel function of the first kind of order ν. Note that z = 0 corresponds to the limit t → ∞. For fixed p and large n, our proposed expansion gives</p>
 <div class="formula">Δ<sub>n</sub> = −π(1 − 1/p)/(4 ln n) <br>+ o(1/ln n).</div>
@@ -179,7 +249,7 @@ footer p{margin:8px 0}
 </section>
 
 <section class="pair">
-<div><div class="eyebrow" data-es="03 &amp;nbsp; Índice de Maslov">03 &nbsp; Maslov index</div><h2 data-es="Número de ceros de la solución">Counting the zeros of the solution</h2>
+<div><div class="eyebrow" data-es="04 &amp;nbsp; Índice de Maslov">04 &nbsp; Maslov index</div><h2 data-es="Número de ceros de la solución">Counting the zeros of the solution</h2>
 <p data-es="&lt;strong&gt;Proposición 2.&lt;/strong&gt; Para las condiciones iniciales dadas, el número de ceros positivos de x es uno más que el número de valores excepcionales mayores que ε."><strong>Proposition 2.</strong> For the given initial conditions, the number of positive zeros of x is one plus the number of exceptional values greater than ε.</p>
 <div class="formula">N = 1 + #{ n : ε<sub>n</sub> &gt; ε }</div>
 <p data-es="El símbolo # denota el número de elementos del conjunto. En particular, si ε = ε&lt;sub&gt;n&lt;/sub&gt;, se tienen exactamente n ceros. Al disminuir ε ligeramente aparece un cero adicional cuyo tiempo tiende a infinito cuando ε se aproxima a ε&lt;sub&gt;n&lt;/sub&gt; por la izquierda.">The symbol # denotes the number of elements in the set. In particular, at ε = ε<sub>n</sub> there are exactly n zeros. Decreasing ε slightly adds one more zero. Its time tends to infinity as ε approaches ε<sub>n</sub> from below.</p>
@@ -192,10 +262,49 @@ footer p{margin:8px 0}
 <div class="buttons"><button id="back" data-es="Ajustar ε ↑">Adjust ε ↑</button></div>
 </figure>
 </section>
+<section class="comparison">
+<div class="eyebrow" data-es="05 &amp;nbsp; Comparación de métodos">05 &nbsp; Comparison of methods</div>
+<h2 data-es="Del desfase a la velocidad de escape">From phase slip to escape velocity</h2>
+<p data-es="Aplicamos al resorte el método perturbativo del grupo de renormalización (RG) de Chen, Goldenfeld y Oono y lo comparamos con un argumento geométrico inspirado en Arnold. En ambos cálculos interviene la misma integral de la frecuencia. La diferencia radica en qué cantidades seguimos al tender la frecuencia a cero.">We apply the perturbative renormalization group (RG) of Chen, Goldenfeld and Oono to the aging spring and compare it with a geometric argument inspired by Arnold. Both calculations use the same frequency integral. They differ in what they track as the frequency tends to zero.</p>
+<div class="methods">
+<div>
+<h3 class="c1" data-es="Goldenfeld · Evolución de la amplitud y la fase">Goldenfeld · Running amplitude and phase</h3>
+<p data-es="Al desarrollar la solución alrededor de cos t aparece el término εt&lt;sup&gt;p+1&lt;/sup&gt; sen t / [2(p + 1)]. Éste crece hasta hacerse comparable con la oscilación inicial. Al incorporarlo en la fase obtenemos la primera estimación de t&lt;sub&gt;φ&lt;/sub&gt;.">Expanding about cos t gives a term εt<sup>p+1</sup> sin t / [2(p + 1)]. It grows until it is comparable to the leading oscillation. Absorbing this term into the phase gives the first estimate of t<sub>φ</sub>.</p>
+<div class="formula">x(t) ≈ ω(t)<sup>−1/2</sup> cos Φ(t)</div>
+<p data-es="Al renormalizar la amplitud y la fase obtenemos esta aproximación adiabática de primer orden. La envolvente crece al disminuir la rigidez. Cuando κ/ω es de orden uno, la frecuencia cambia apreciablemente en un radián y la aproximación pierde precisión.">Renormalizing both amplitude and phase gives this leading adiabatic approximation. The envelope grows as the spring weakens. When κ/ω is of order one, the frequency changes appreciably within a radian and the approximation loses accuracy.</p>
+</div>
+<div>
+<h3 class="c3" data-es="Arnold · Dispersión simpléctica">Arnold · Symplectic scattering</h3>
+<p data-es="Descontemos el movimiento libre. El par (x − tẋ, ẋ) tiende a (A, B) y la aplicación que lleva los datos iniciales a ese límite conserva áreas. Sea f la solución que tiende a uno con velocidad límite nula. Su wronskiano con x es constante.">Subtract the free motion. The pair (x − tẋ, ẋ) tends to (A, B) under an area-preserving map of initial data. Let f be the solution tending to one with zero limiting velocity. Its Wronskian with x is constant.</p>
+<div class="formula">B = fẋ − ḟx = −ḟ(0)</div>
+<p data-es="Para la masa que soltamos en reposo desde x = 1, esta identidad da exactamente la velocidad de escape con su signo. Sus ceros determinan los valores excepcionales. El índice de Maslov permite contar los cruces al variar ε.">For release from rest at x = 1 this identity gives the signed escape velocity exactly. Its zeros determine the exceptional values. The Maslov index then records how the crossing count changes as ε varies.</p>
+</div>
+</div>
+<h3 data-es="Empalme de ambas descripciones">Matching the two descriptions</h3>
+<p data-es="Sean w = ω(T) y Θ = Z − π/4. Cerca de la transición las escalas del desplazamiento y la velocidad son 1/√w y √w, respectivamente. Al empalmar la solución oscilatoria con las dos soluciones independientes de Bessel obtenemos, para z &amp;gt; 0 fijo cuando ε → 0,">Put w = ω(T) and Θ = Z − π/4. Near the transition the displacement scale is 1/√w and the velocity scale is √w. Matching the oscillatory solution to the two independent Bessel solutions gives, for fixed z &gt; 0 as ε → 0,</p>
+<div class="formula" data-es="√w x(t) = √(π/2) [cos Θ J₀(z) + sen Θ Y₀(z)] + o(1).">√w x(t) = √(π/2) [cos Θ J₀(z) + sin Θ Y₀(z)] + o(1).</div>
+<p data-es="J₀ es regular en cero y Y₀ es la función de Bessel de segunda especie. Al evaluar el wronskiano en z = 1 se cancela, en primer orden, el término en J₀. El coeficiente de Y₀ determina la velocidad de escape en primer orden.">J₀ is regular at zero and Y₀ is the Bessel function of the second kind. To leading order, evaluating the Wronskian at z = 1 eliminates the J₀ term. The coefficient of Y₀ determines the leading escape velocity.</p>
+<div class="formula c1" data-es="B / √w = −√(2/π) sen(Z − π/4) + o(1).">B / √w = −√(2/π) sin(Z − π/4) + o(1).</div>
+<p class="note" data-es="El error en esta escala es absoluto. Cerca de un valor excepcional puede exceder al término principal. Si p ≠ 1, prolongar el perfil límite Y₀ hasta t = ∞ daría erróneamente un crecimiento proporcional a t&lt;sup&gt;p&lt;/sup&gt;. Evaluar el invariante para z finito evita esta dificultad.">The error is absolute on this scale. Near an exceptional value it can exceed the leading term. For p ≠ 1, extending the limiting Y₀ profile all the way to t = ∞ would incorrectly predict growth proportional to t<sup>p</sup>. Evaluating the invariant at finite z avoids this problem.</p>
+<details><summary data-es="Evolución de los dos coeficientes en la transición">Two running coefficients in the transition region</summary>
+<p data-es="Escribamos x(t) = Y(z), J = J₀(z), H = Y₀(z) y b = zκ/ω. Las primas denotan derivación respecto de z. Impongamos Y = PJ + QH y Y′ = PJ′ + QH′. Por variación de parámetros en Y″ + (b/z)Y′ + Y = 0 obtenemos las ecuaciones exactas">Write x(t) = Y(z), J = J₀(z), H = Y₀(z) and b = zκ/ω. Primes denote differentiation with respect to z. Impose Y = PJ + QH and Y′ = PJ′ + QH′. Variation of parameters in Y″ + (b/z)Y′ + Y = 0 gives the exact equations</p>
+<div class="formula">(P′, Q′) = (π/2)(b − 1) Y′ (H, −J).</div>
+<p data-es="Para p = 1 se tiene b = 1 idénticamente. Para p &amp;gt; 0 fijo, b tiende a uno en intervalos compactos de z positivo cuando ε → 0. La ecuación de transición es universal, aunque los coeficientes siguen dependiendo de la fase inicial.">For p = 1 we have b = 1 identically. For any fixed p &gt; 0, b tends to one on compact intervals of positive z as ε → 0. Thus the transition equation is universal, although the coefficients still depend on the phase at release.</p>
+</details>
+<details><summary data-es="Verificación numérica para Z = 250">Numerical check at Z = 250</summary>
+<p data-es="Comparamos B/√w obtenido por integración directa con el término principal y una primera corrección. Sean D = −ln w y ν = −(1 − 1/p)/(2D). En el término principal multiplicamos la amplitud por 2&lt;sup&gt;ν&lt;/sup&gt;Γ(1 + ν) y sustituimos Θ por Θ − πν/2.">We compare B/√w from forward integration with the leading formula and a first correction. Set D = −ln w and ν = −(1 − 1/p)/(2D). In the leading term, multiply the amplitude by 2<sup>ν</sup>Γ(1 + ν) and replace Θ by Θ − πν/2.</p>
+<table><thead><tr><th>p</th><th data-es="Directa">Direct</th><th data-es="Principal">Leading</th><th data-es="Corregida">Corrected</th></tr></thead>
+<tbody><tr><th>½</th><td data-es="0,636175">0.636175</td><td data-es="0,683525">0.683525</td><td data-es="0,644959">0.644959</td></tr>
+<tr><th>1</th><td data-es="0,684144">0.684144</td><td data-es="0,683525">0.683525</td><td data-es="0,683525">0.683525</td></tr>
+<tr><th>2</th><td data-es="0,712195">0.712195</td><td data-es="0,683525">0.683525</td><td data-es="0,716614">0.716614</td></tr></tbody></table>
+<p data-es="En este ejemplo la corrección mejora ambas aproximaciones para p ≠ 1. Con Z = 50 y p = ½ la empeora. Las verificaciones numéricas no proporcionan cotas rigurosas del error.">The correction improves both examples with p ≠ 1 here. At Z = 50 and p = ½ it makes the approximation worse. These checks do not supply rigorous error bounds.</p>
+</details>
+</section>
 <footer>
 <div class="eyebrow" data-es="Método y referencias">Methods and references</div>
 <p data-es="Estos resultados son preliminares y están sujetos a revisión. Para p = 1 calculamos la trayectoria por el método de Runge–Kutta de cuarto orden y la velocidad límite mediante la solución en términos de funciones de Bessel. Para obtener los puntos de la gráfica de Δₙ integramos hacia atrás a partir de un tiempo en que la rigidez es ya despreciable. Los segmentos que unen los puntos se incluyen únicamente para facilitar la lectura.">These results are preliminary and subject to review. For p = 1 we computed the trajectory by the fourth-order Runge–Kutta method and the limiting velocity from the Bessel function solution. To obtain the points in the plot of Δₙ, we integrated backward from a time at which the stiffness was negligible. The segments connecting the points serve only as a visual guide.</p>
 <p data-es="El problema fue planteado por &lt;a href=&quot;https://x.com/stevenstrogatz&quot;&gt;Steven Strogatz&lt;/a&gt; a propósito del artículo de &lt;a href=&quot;https://doi.org/10.3934/dcds.2025102&quot;&gt;Krisner y Troy, DCDS 46 (2026)&lt;/a&gt;. Para los métodos geométricos véase V. I. Arnold, &lt;i&gt;Ordinary Differential Equations&lt;/i&gt;, §27, y &lt;i&gt;Geometrical Methods in the Theory of Ordinary Differential Equations&lt;/i&gt;, §§16–17. &lt;a href=&quot;https://dlmf.nist.gov/10.21&quot;&gt;Ceros de Bessel&lt;/a&gt;."><a href="https://x.com/stevenstrogatz">Steven Strogatz</a> posed this problem in connection with the paper by <a href="https://doi.org/10.3934/dcds.2025102">Krisner and Troy, DCDS 46 (2026)</a>. For the geometric methods see V. I. Arnold, <i>Ordinary Differential Equations</i>, §27, and <i>Geometrical Methods in the Theory of Ordinary Differential Equations</i>, §§16–17. See also <a href="https://dlmf.nist.gov/10.21">Zeros of Bessel functions</a>.</p>
+<p data-es="Para el método del grupo de renormalización véase &lt;a href=&quot;https://arxiv.org/abs/hep-th/9506161&quot;&gt;Chen, Goldenfeld y Oono (1996)&lt;/a&gt;. En la gráfica de tiempos resolvemos las ecuaciones de fase para p = 1. Localizamos numéricamente el último cero hasta t = 25/ε y usamos la asíntota A + Bt a partir de ahí.">For the renormalization group method see <a href="https://arxiv.org/abs/hep-th/9506161">Chen, Goldenfeld and Oono (1996)</a>. The timeline solves the phase equations for p = 1. We locate the last zero numerically up to t = 25/ε and use the asymptote A + Bt thereafter.</p>
 <a href="../proyectos.html#demos" data-es="← Volver a Proyectos">← Back to Projects</a>
 </footer>
 </main>
@@ -254,6 +363,41 @@ function velocity(z){
  return -sum/64;
 }
 let selected=-1;
+// Exact phase integrals for p=1. The last zero is measured independently.
+function timeline(eps,last,extrapolated){
+ const Z=2/eps,center=Z*Math.log(Z),tau=1/eps;
+ let lo=0,hi=Z+1;
+ for(let i=0;i<60;i++){
+  const mid=(lo+hi)/2;
+  if(mid+Z*Math.expm1(-mid/Z)<1)lo=mid;else hi=mid;
+ }
+ const rows=[
+  [tr('Phase slip','Desfase'),hi,teal],
+  [tr('Aging','Rigidez 1/e'),tau,teal],
+  [tr('Transition','Transición'),center,gold],
+  [tr('Last zero','Último cero'),last,purple]
+ ];
+ const W=frame('timeline',222),left=84,right=W-74;
+ const max=Math.max(1,Math.ceil(Math.log10(Math.max(last,center+Z/2))));
+ const X=v=>left+(right-left)*Math.log10(v)/max;
+ const num=v=>v>=1e4?v.toExponential(2).replace('.',tr('.',',')):fmt(v,v<100?2:1);
+ let s='';
+ for(let i=0;i<=max;i++){
+  const x=X(10**i);
+  s+=line(x,10,x,179);
+  if(i%Math.ceil(max*32/(right-left))===0||i===0)s+=label(x,198,'10'+String.fromCodePoint([8304,185,178,179,8308,8309,8310,8311,8312,8313][i]));
+ }
+ rows.forEach(([name,v,color],i)=>{
+  const y=28+i*43;
+  s+=label(0,y+4,name,ink,'start')+line(left,y,right,y,grid,'',2);
+  if(i===2)s+='<rect x="'+X(center-Z/2)+'" y="'+(y-12)+'" width="'+(X(center+Z/2)-X(center-Z/2))+'" height="24" fill="'+gold+'" opacity=".22"/>';
+  s+=line(left,y,X(v),y,color,'',2)+dot(X(v),y,color,4,paper)+label(W-1,y+4,num(v),color,'end');
+ });
+ const info='p = 1 · ε = '+fmt(eps,6)+' · W = '+num(Z)+(extrapolated?tr(' · Last zero extrapolated',' · Último cero extrapolado'):'');
+ $('timeline').innerHTML=s+label(W/2,219,tr('Time t','Tiempo t'));
+ $('timeline').setAttribute('aria-label',info+'. '+rows.map(([name,v])=>name+' '+num(v)).join(', '));
+ $('scaleInfo').textContent=info;
+}
 function motion(eps,B,N){
  const W=frame('motion',256),T=10/eps,pts=orbit(eps,T);
  const bound=Math.max(2,Math.ceil(Math.max(...pts.map(p=>Math.abs(p[1])))));
@@ -265,7 +409,14 @@ function motion(eps,B,N){
   s+=line(X(t),21,X(t),213)+label(X(t),231,fmt(t,0));
  }
  s+=label(W/2,252,tr('Time t','Tiempo t'));
- const end=orbit(eps,2.5*T).at(-1)[1]-1.5*T*B;
+ const extended=orbit(eps,2.5*T);
+ const end=extended.at(-1)[1]-1.5*T*B;
+ let last=0,crossings=0;
+ for(let j=1;j<extended.length;j++){
+  const [t,x]=extended[j],[a,b]=extended[j-1];
+  if(x*b<0||x===0){last=a+(t-a)*b/(b-x);crossings++}
+ }
+ timeline(eps,crossings<N?T-end/B:last,crossings<N);
 
  s+=path(pts.filter((_,i)=>i%3===0||i===pts.length-1).map(([t,x])=>[X(t),Y(x)]),teal,2.4);
  s+=line(X(.55*T),Y(end-.45*T*B),X(T),Y(end),gold,'6 5',2);
@@ -338,6 +489,12 @@ zeros.forEach((z,i)=>{
 });
 $('rate').oninput=()=>{selected=-1;update()};
 $('back').onclick=()=>{$('rate').focus({preventScroll:true});$('rate').scrollIntoView({block:'center'})};
+$('exact').onclick=()=>$('roots').firstElementChild.click();
+$('near').onclick=()=>{
+ selected=-1;
+ $('rate').value=2/zeros[0]-.001;
+ update();
+};
 function draw(){shift();update()}
 // Only static text fragments carry data-es. Controls, plots and open details stay mounted.
 const translations=[...document.querySelectorAll('[data-es]')].map(el=>[el,el.innerHTML]);
