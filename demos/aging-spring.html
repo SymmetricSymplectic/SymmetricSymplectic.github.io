@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El resorte que envejece · Póster interactivo — FelixNet</title>
+<meta name="description" content="Un resorte cada vez más débil puede lanzar la masa en dos direcciones. Explora las tasas excepcionales, la renormalización y el índice de Maslov.">
+<link rel="icon" href="../resources/hannya.ico">
+<style>
+*{box-sizing:border-box}
+body,figure,h1,h2,p{margin:0}
+main{max-width:var(--maxw);margin:auto;padding:0 24px 42px;line-height:1.55}
+header,.pair,.lab,.introRow{display:grid;gap:30px;align-items:center}
+header{grid-template-columns:4fr 5fr;padding:44px 0 30px}
+h1,h2,.formula,.big{font-family:Georgia,'Times New Roman',serif!important;font-weight:normal}
+h1{font-size:clamp(48px,6.2vw,82px);line-height:.97;letter-spacing:-.05em;margin:16px 0 20px}
+h2{font-size:clamp(29px,3.1vw,40px);letter-spacing:-.035em;line-height:1.1;margin:9px 0 14px}
+header p{font-size:17px;max-width:47ch}
+p+p,figure+p{margin-top:12px}
+.eyebrow,dt,figcaption,.micro{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.11em;text-transform:uppercase}
+figcaption{text-transform:none;font-weight:400;letter-spacing:.04em;text-align:center}
+.formula{font-size:clamp(20px,2vw,26px);margin:14px 0;line-height:1.4}
+.formula sup{font-size:.66em}
+section{padding:26px 30px;margin-bottom:18px;border:1px solid;border-radius:var(--radius)}
+.introRow{grid-template-columns:1.35fr 1fr;align-items:end;margin-bottom:18px}
+.lab{grid-template-columns:245px 1fr;gap:28px}
+.pair{grid-template-columns:1fr 1.3fr}
+.reverse{grid-template-columns:1.3fr 1fr}
+.reverse figure{order:-1}
+svg{display:block;width:100%;overflow:visible}
+figure,header>div,.lab>div{min-width:0}
+button{padding:8px 11px;cursor:pointer;border:1px solid;border-radius:6px;font-size:14px;font-variant-numeric:tabular-nums}
+button:hover{box-shadow:0 0 0 1px currentColor}
+.buttons{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.buttons button{flex:1}
+input{width:100%;margin:10px 0 12px;cursor:pointer}
+label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+output{font-weight:bold;font-size:20px;font-variant-numeric:tabular-nums}
+dl{display:flex;justify-content:space-between;margin:14px 0 5px;gap:12px}
+dd{margin:0;font-variant-numeric:tabular-nums;font-size:20px}
+.small,footer,details{font-size:14px}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin-top:8px}
+.note{padding:9px 14px;margin-top:15px;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+details{margin-top:16px}
+details p{padding-top:8px}
+footer{padding:8px 0}
+footer p{margin:8px 0}
+@media(max-width:760px){
+ main{padding:0 14px 25px}
+ header,.pair,.lab,.introRow{grid-template-columns:1fr;gap:14px}
+ header{padding:25px 5px 20px}
+ header figure{max-width:520px;width:100%;margin:auto}
+ .reverse figure{order:0}
+ section{padding:18px 14px}
+ h1 br{display:none}
+ .lab dl{justify-content:flex-start;gap:28px}
+}
+@media print{
+ @page{size:A3 portrait;margin:10mm}
+ .demo-chrome,button,input,.buttons,details,.lab .micro{display:none!important}
+ main{max-width:none;padding:0;font-size:14px}
+ header{padding:0 0 12px;grid-template-columns:1fr 1fr}
+ header figure{max-width:420px}
+ h1{font-size:54px}h2{font-size:30px}
+ section{padding:12px 18px;margin-bottom:10px;break-inside:avoid}
+ .pair figure{max-width:425px;justify-self:center;width:100%}
+ .lab figure{max-width:540px}
+}
+</style>
+<link rel="stylesheet" href="../css/demos.css">
+</head>
+<body>
+<nav class="demo-chrome">
+<a class="demo-chrome-brand" href="../index.html">FELIXNET</a>
+<span class="demo-chrome-links">
+<a href="../index.html">Inicio</a><a href="../journal.html">Journal</a>
+<a href="../archivo.html">Archivo</a><a href="../proyectos.html" aria-current="page">Proyectos</a>
+<a href="../sobre-mi.html">Sobre mí</a>
+</span>
+</nav>
+<main>
+<header>
+<div>
+<div class="eyebrow">Dinámica · Póster de investigación</div>
+<h1>El resorte <br>que <em class="c1">envejece</em></h1>
+<p>Soltamos una masa desde el reposo. El resorte pierde rigidez y la masa deja de oscilar. ¿Qué decide hacia dónde escapa?</p>
+<div class="formula">ẍ + e<sup>−εt<sup>p</sup></sup> x = 0</div>
+<div class="muted small">x(0) = 1 &nbsp; · &nbsp; ẋ(0) = 0 &nbsp; · &nbsp; ε, p &gt; 0</div>
+</div>
+<figure>
+<svg id="coil" viewBox="0 0 560 315" role="img" aria-label="Trayectoria en perspectiva de la masa. Las vueltas se ensanchan en posición y se estrechan en velocidad a medida que el resorte se debilita."></svg>
+<figcaption>Tiempo, posición y velocidad · p = 1 · ε = 0,035</figcaption>
+</figure>
+</header>
+
+<section>
+<div class="introRow">
+<div><div class="eyebrow">01 &nbsp; Dispersión</div><h2>Dos escapes y una frontera</h2>
+<p>A la larga, la trayectoria se parece a una recta, <i>x(t) ≈ A + Bt</i>. El signo de <i>B</i> decide la dirección del escape.</p></div>
+<p>Solo para ciertas tasas ε<sub>n</sub> la velocidad final se anula y la masa queda a una distancia finita. Elige una de ellas y mueve el control a ambos lados.</p>
+</div>
+<div class="lab">
+<div>
+<label for="rate">Tasa ε &nbsp;·&nbsp; p = 1 <output id="eps" for="rate"></output></label>
+<input type="range" id="rate" min="0.1" max="1" step="0.000001" value="0.18">
+<div class="micro muted">Tasas excepcionales</div>
+<div class="buttons" id="roots"></div>
+<dl><div><dt class="c1">Velocidad B</dt><dd id="speed"></dd></div><div><dt class="c3">Cruces N</dt><dd id="count"></dd></div></dl>
+<div id="state" class="small" role="status"></div>
+</div>
+<figure><svg id="motion" role="img" aria-label="Posición de la masa en función del tiempo"></svg>
+<div class="legend"><span class="c1">━ Posición x(t)</span><span class="c3">● Cruce por cero</span><span class="c2">┄ Recta final</span></div></figure>
+</div>
+<div id="late" class="note"></div>
+<details><summary>¿Dónde aparece la geometría simpléctica?</summary>
+<p>El cambio (x, ẋ) ↦ (x − tẋ, ẋ) descuenta el movimiento libre y conserva áreas. Su límite define una matriz de dispersión S que lleva los datos iniciales a (A, B), con det S = 1. Si f es la solución que tiende a 1 con velocidad nula, entonces B = f(0)ẋ(0) − f′(0)x(0). La recta B = 0 divide el plano de condiciones iniciales en dos regiones de escape.</p>
+<p>Para la salida desde el reposo, el espectro determina la velocidad mediante el producto infinito</p>
+<div class="formula">B = −Γ(1 + 1/p) ε<sup>−1/p</sup> ∏<sub>n≥1</sub> [1 − (ε<sub>n</sub>/ε)<sup>2/p</sup>].</div>
+<p>Al acercarnos a ε<sub>n</sub> desde abajo, el último cruce se retrasa según t<sub>último</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), con K<sub>n</sub> positivo.</p>
+</details>
+</section>
+
+<section class="pair reverse">
+<div><div class="eyebrow">02 &nbsp; Renormalización</div><h2>Un reloj que cuenta lo que falta</h2>
+<p>Medimos el tiempo por la fase que aún puede acumular el resorte. Al soltar la masa quedan Z radianes.</p>
+<div class="formula">Z = ∫₀<sup>∞</sup> e<sup>−εt<sup>p</sup>/2</sup> dt</div>
+<p>Para tasas excepcionales, Z<sub>n</sub> se acerca a π(n + ¼). La gráfica muestra la pequeña diferencia Δ<sub>n</sub>. Su signo cambia y la convergencia puede ser muy lenta.</p>
+<details><summary>La corrección de Bessel</summary><p>Cuando ε disminuye, la ecuación en la fase restante z se aproxima, para z fijo y positivo, a Y″ + Y′/z + Y = 0. La solución regular normalizada es J₀(z). Para p fijo y n grande, nuestra expansión predice</p>
+<div class="formula">Δ<sub>n</sub> = −π(1 − 1/p)/(4 ln n) <br>+ o(1/ln n).</div>
+<p>En p = 1 desaparece este término. Los valores exactos de Z<sub>n</sub> son los ceros positivos de J₁.</p></details>
+</div>
+<figure><svg id="shift" role="img" aria-label="Desviación de fase para cinco índices. Positiva con p igual a un medio y negativa con p igual a uno o dos."></svg>
+<div class="legend"><span class="c1">● p = ½</span><span class="c2">■ p = 1</span><span class="c3">◆ p = 2</span></div>
+<figcaption>Δₙ = Zₙ − π(n + ¼) · Escala logarítmica en n</figcaption></figure>
+</section>
+
+<section class="pair">
+<div><div class="eyebrow">03 &nbsp; Índice de Maslov</div><h2>Un cruce llega desde el infinito</h2>
+<p>Al disminuir ε, cada cambio de signo de B añade un cruce por el equilibrio. En el valor excepcional, el nuevo cruce todavía está en el infinito.</p>
+<div class="formula">N = 1 + #{ n : ε<sub>n</sub> &gt; ε }</div>
+<p>Cada cruce de la recta vertical en el plano (x, ẋ) cuenta una vez. El índice de Maslov registra estos encuentros con orientación.</p>
+<details><summary>Cómo se fija el signo</summary><p>Con Ω(u,v) = det(u,v), la forma de cruce en x = 0 vale −ẋ². Todas las intersecciones son transversales y en sentido horario. El índice temporal es −N. En la gráfica, el punto lleno pertenece al escalón y el hueco queda excluido.</p></details>
+</div>
+<figure><svg id="spectrum" role="img" aria-label="Velocidad de escape y escalera del número de cruces frente a la fase inicial, para p igual a uno"></svg>
+<div class="legend"><span class="c1">━ B = −J₁(Z)</span><span class="c3">━ N</span><span>┆ Selección</span></div>
+<figcaption>p = 1 · Z = 2/ε · <span id="selection"></span></figcaption>
+<div class="buttons"><button id="back">Ajustar ε ↑</button></div>
+</figure>
+</section>
+<footer>
+<div class="eyebrow">Método y referencias</div>
+<p>Resultados de trabajo, sujetos a revisión. El experimento usa Runge–Kutta de cuarto orden y la solución de Bessel para p = 1. La gráfica de Δₙ une muestras obtenidas por integración hacia atrás desde la región de rigidez despreciable. Las líneas entre muestras orientan la lectura.</p>
+<p>Problema propuesto por <a href="https://x.com/stevenstrogatz">Steven Strogatz</a> a partir de <a href="https://doi.org/10.3934/dcds.2025102">Krisner y Troy, DCDS 46 (2026)</a>. Métodos de V. I. Arnold, <i>Ordinary Differential Equations</i>, §27, y <i>Geometrical Methods in the Theory of Ordinary Differential Equations</i>, §§16–17. <a href="https://dlmf.nist.gov/10.21">Ceros de Bessel</a>.</p>
+<a href="../proyectos.html#demos">← Volver a Proyectos</a>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,n=3)=>x.toFixed(n).replace('.',',').replace('-','−');
+const css=name=>'var(--'+name+')';
+const [teal,gold,purple,ink,soft,grid,paper]=['c1','c2','c3','text','muted','line','surface'].map(css);
+const line=(x,y,X,Y,c=grid,d='',w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const label=(x,y,t,c=soft,a='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="13" text-anchor="'+a+'">'+t+'</text>';
+const dot=(x,y,c,r=4,b=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+b+'" stroke-width="1.6"/>';
+const path=(pts,c,w=2.5)=>'<path d="M'+pts.map(([x,y])=>x.toFixed(3)+','+y.toFixed(3)).join(' L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+function frame(id,h){
+ const el=$(id),w=Math.max(290,Math.round(el.getBoundingClientRect().width));
+ el.setAttribute('viewBox','0 0 '+w+' '+h);
+ return w;
+}
+// RK4 in physical time for the exponential spring.
+function orbit(eps,T,h=.02){
+ let x=1,v=0,pts=[[0,x,v]];
+ const n=Math.ceil(T/h);
+ h=T/n;
+ for(let i=0;i<n;i++){
+  const q=Math.exp(-eps*i*h),m=Math.exp(-eps*(i+.5)*h),r=Math.exp(-eps*(i+1)*h);
+  const a=-q*x,b=v+h*a/2,c=-m*(x+h*v/2),d=v+h*c/2,e=-m*(x+h*b/2),f=v+h*e,g=-r*(x+h*d);
+  x+=h*(v+2*b+2*d+f)/6;
+  v+=h*(a+2*c+2*e+g)/6;
+  pts.push([(i+1)*h,x,v]);
+ }
+ return pts;
+}
+function hero(){
+ // Oblique projection of (t,x,v), through the first part of the decay.
+ const data=orbit(.035,107,.035),project=([t,x,v])=>[76+3.95*t+61*v,184-.61*t-49*x+16*v];
+ let s='<defs><linearGradient id="wire"><stop stop-color="'+purple+'"/><stop offset=".52" stop-color="'+teal+'"/><stop offset="1" stop-color="'+gold+'"/></linearGradient></defs>';
+ s+=line(15,168,137,200)+line(76,94,76,265)+line(76,184,537,113,soft,'4 5');
+ s+=label(76,84,'x')+label(12,160,'ẋ')+label(544,116,'t');
+ for(let i=0;i<data.length;i+=6){
+  const [t,x,v]=data[i];
+  s+=line(...project([t,0,v]),...project(data[i]),grid,'',.8);
+ }
+ const pts=data.map(project);
+ s+=path(pts,'url(#wire)',3.2)+dot(...pts[0],purple,4)+dot(...pts.at(-1),gold,5);
+ $('coil').innerHTML=s;
+}
+const zeros=[3.8317059702075125,7.015586669815619,10.173468135062722,13.323691936314223,16.470630050877634,19.615858510468243];
+// Integral representation of J1 for 2 <= Z <= 20.
+function velocity(z){
+ let sum=0;
+ for(let j=0;j<64;j++){
+  const u=Math.PI*(j+.5)/64;
+  sum+=Math.cos(u-z*Math.sin(u));
+ }
+ return -sum/64;
+}
+let selected=-1;
+function motion(eps,B,N){
+ const W=frame('motion',256),T=10/eps,pts=orbit(eps,T);
+ const bound=Math.max(2,Math.ceil(Math.max(...pts.map(p=>Math.abs(p[1])))));
+ const X=t=>35+t*(W-50)/T,Y=x=>117-91*x/bound;
+ let s=label(7,14,'x',ink,'start'),visible=0;
+ for(const y of [-bound,0,bound])s+=line(X(0),Y(y),X(T),Y(y),y?grid:soft)+label(27,Y(y)+4,y,soft,'end');
+ for(let i=0;i<=4;i++){
+  const t=i*T/4;
+  s+=line(X(t),21,X(t),213)+label(X(t),231,fmt(t,0));
+ }
+ s+=label(W/2,252,'Tiempo t');
+ const end=orbit(eps,2.5*T).at(-1)[1]-1.5*T*B;
+
+ s+=path(pts.filter((_,i)=>i%3===0||i===pts.length-1).map(([t,x])=>[X(t),Y(x)]),teal,2.4);
+ s+=line(X(.55*T),Y(end-.45*T*B),X(T),Y(end),gold,'6 5',2);
+ for(let j=1;j<pts.length;j++){
+  const [t,x]=pts[j],[a,b]=pts[j-1];
+  if(x*b<0){
+   s+=dot(X(a+(t-a)*b/(b-x)),Y(0),purple,3.6,paper);
+   visible++;
+  }
+ }
+ $('motion').innerHTML=s;
+ $('late').textContent=selected>=0?'En ε'+String.fromCodePoint(8321+selected)+' la masa se aproxima a x ≈ '+fmt(end,2)+'. Si reduces un poco ε, aparecerá otro cruce muy tardío.':visible<N?'La ventana termina en t = '+fmt(T,1)+'. El último cruce ocurre después. El contador incluye todos los cruces, incluso los que quedan fuera de la gráfica.':'Se ven todos los cruces. Prueba ε₁ y disminuye ligeramente la tasa para que el próximo cruce quede fuera de la ventana.';
+}
+function shift(){
+ const W=frame('shift',250),X=n=>52+(W-72)*Math.log(n)/Math.log(80),Y=v=>94-450*v;
+ const ns=[1,2,5,20,80];
+ const values=[[.0953614,.1127981,.1145045,.1024817,.0898272],[-.0952848,-.0529968,-.0227314,-.0058945,-.0014874],[-.2410757,-.1917503,-.1444206,-.1004294,-.0754417]];
+ let s=label(8,15,'Δₙ (rad)',ink,'start');
+ for(const v of [.1,0,-.1,-.2])s+=line(52,Y(v),W-20,Y(v),v?grid:soft)+label(42,Y(v)+4,fmt(v,1),soft,'end');
+ for(const n of ns)s+=line(X(n),26,X(n),211)+label(X(n),230,n);
+ s+=label(W/2,248,'Índice n');
+ values.forEach((row,i)=>{
+  const c=[teal,gold,purple][i],pts=row.map((v,j)=>[X(ns[j]),Y(v)]);
+  s+=path(pts,c,2);
+  for(const [x,y] of pts)s+=i===0?dot(x,y,c,3.5):'<rect x="'+(x-4)+'" y="'+(y-4)+'" width="8" height="8" fill="'+c+'" transform="rotate('+(i===2?45:0)+' '+x+' '+y+')"/>';
+ });
+ $('shift').innerHTML=s;
+}
+function spectrum(z,B,N){
+ const W=frame('spectrum',270),X=t=>33+(W-48)*(t-2)/18,Y=b=>77-b*94,H=n=>247-14*n;
+ let s=label(12,15,'B',teal)+label(6,140,'N',purple);
+ for(const n of [1,3,5,7])s+=label(17,H(n)+4,n)+line(X(2),H(n),X(20),H(n));
+ for(const v of [-.5,0,.5])s+=label(26,Y(v)+4,fmt(v,1),soft,'end')+line(X(2),Y(v),X(20),Y(v),v?grid:soft);
+ for(const v of [2,5,8,11,14,17,20])s+=label(X(v),254,v);
+ s+=label(W/2,269,'Fase inicial Z');
+ s+=path(Array.from({length:361},(_,j)=>[X(2+j/20),Y(velocity(2+j/20))]),teal);
+ const knots=[2,...zeros,20];
+ for(let i=1;i<knots.length;i++){
+  const x=X(knots[i]);
+  s+=line(X(knots[i-1]),H(i),x,H(i),purple,'',2.5);
+  if(i<7)s+=line(x,77,x,H(i),soft,'2 5')+dot(x,77,teal,3)+dot(x,H(i),purple,3)+dot(x,H(i+1),paper,3,purple);
+ }
+ s+=line(X(z),12,X(z),239,ink,'4 4',1.5)+dot(X(z),Y(B),teal,5,paper)+dot(X(z),H(N),purple,5,paper);
+ $('spectrum').innerHTML=s;
+ $('selection').textContent='Z = '+fmt(z);
+}
+function update(){
+ const z=selected<0?2/Number($('rate').value):zeros[selected];
+ const eps=2/z,B=selected<0?velocity(z):0,N=1+zeros.filter(v=>v<z).length;
+ $('eps').textContent=fmt(eps,6);
+ $('speed').textContent=B===0?'0':(B>0?'+':'−')+(Math.abs(B)<.00005?Math.abs(B).toExponential(1).replace('.',','):fmt(Math.abs(B),4));
+ $('count').textContent=N;
+ $('state').textContent=B===0?'Movimiento acotado':B>0?'Escape hacia +∞ →':'← Escape hacia −∞';
+ [...$('roots').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(i===selected)));
+ motion(eps,B,N);
+ spectrum(z,B,N);
+}
+zeros.forEach((z,i)=>{
+ const btn=document.createElement('button');
+ btn.textContent='ε'+String.fromCodePoint(8321+i);
+ btn.title='ε = '+fmt(2/z,6);
+ btn.onclick=()=>{selected=i;$('rate').value=2/z;update()};
+ $('roots').append(btn);
+});
+$('rate').oninput=()=>{selected=-1;update()};
+$('back').onclick=()=>{$('rate').focus({preventScroll:true});$('rate').scrollIntoView({block:'center'})};
+function draw(){shift();update()}
+hero();draw();
+window.addEventListener('resize',draw);
+window.addEventListener('beforeprint',draw);
+window.addEventListener('afterprint',draw);
+</script>
+</body>
+</html>

@@ -1,6 +1,13 @@
 {
   "demos": [
     {
+      "title": "El resorte que envejece",
+      "description": "Póster interactivo sobre el problema de Strogatz. Ajusta el envejecimiento del resorte y descubre cómo aparece un nuevo cruce por el equilibrio.",
+      "url": "demos/aging-spring.html",
+      "lang": "es",
+      "tags": ["EDO", "renormalización", "índice de Maslov"]
+    },
+    {
       "title": "DVFP · De las observaciones al flujo de probabilidad",
       "description": "Reconstruye un sistema estocástico a partir de observaciones ordenadas y evoluciona la probabilidad sobre una malla de Voronoi aprendida (Fokker–Planck).",
       "url": "demos/dvfp_explorer.html",
