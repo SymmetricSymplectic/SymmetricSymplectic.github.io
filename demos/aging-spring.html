@@ -39,6 +39,11 @@ output{font-weight:bold;font-size:20px;font-variant-numeric:tabular-nums}
 dl{display:flex;justify-content:space-between;margin:14px 0 5px;gap:12px}
 dd{margin:0;font-variant-numeric:tabular-nums;font-size:20px}
 .small,footer,details{font-size:14px}
+.notation{display:grid;grid-template-columns:1fr 1fr;gap:15px 32px;margin:18px 0}
+.notation div{display:grid;grid-template-columns:62px 1fr;align-items:baseline}
+.notation dt{font:italic 21px Georgia,serif;text-transform:none;letter-spacing:normal}
+.notation dd{font-size:15px}
+.notation sup{font-size:.75em}
 .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 16px;font-size:13px;margin-top:8px}
 .note{padding:9px 14px;margin-top:15px;font-size:14px}
 summary{cursor:pointer;font-weight:600}
@@ -55,9 +60,16 @@ footer p{margin:8px 0}
  section{padding:18px 14px}
  h1 br{display:none}
  .lab dl{justify-content:flex-start;gap:28px}
+ .notation{grid-template-columns:1fr;gap:10px}
+ .notation div{grid-template-columns:52px 1fr}
 }
 @media print{
  @page{size:A3 portrait;margin:10mm}
+ main{zoom:.73;line-height:1.35}
+ .notation{gap:7px 28px;margin:9px 0}
+ .formula{margin:8px 0}
+ .introRow{margin-bottom:6px}
+ footer{font-size:13px}
  .demo-chrome,button,input,.buttons,details,.lab .micro{display:none!important}
  main{max-width:none;padding:0;font-size:14px}
  header{padding:0 0 12px;grid-template-columns:1fr 1fr}
@@ -84,9 +96,9 @@ footer p{margin:8px 0}
 <div>
 <div class="eyebrow">Dinámica · Póster de investigación</div>
 <h1>El resorte <br>que <em class="c1">envejece</em></h1>
-<p>Consideremos una masa sujeta a un resorte cuya rigidez disminuye con el tiempo. La desplazamos de su posición de equilibrio y la soltamos. Una vez que deja de oscilar, ¿necesariamente se va al infinito?</p>
-<div class="formula">ẍ + e<sup>−εt<sup>p</sup></sup> x = 0</div>
-<div class="muted small">x(0) = 1 &nbsp; · &nbsp; ẋ(0) = 0 &nbsp; · &nbsp; ε, p &gt; 0</div>
+<p>Consideremos una masa sujeta a un resorte cuya rigidez disminuye con el tiempo. En ausencia de fricción y de fuerzas externas, el problema de valores iniciales que estudiaremos es</p>
+<div class="formula">ẍ(t) + k(t)x(t) = 0, &nbsp; k(t) = e<sup>−εt<sup>p</sup></sup></div>
+<div class="muted small">x(0) = 1 &nbsp; · &nbsp; ẋ(0) = 0 &nbsp; · &nbsp; t ≥ 0 &nbsp; · &nbsp; ε, p &gt; 0</div>
 </div>
 <figure>
 <svg id="coil" viewBox="0 0 560 315" role="img" aria-label="Trayectoria en perspectiva de la masa. Las vueltas se ensanchan en posición y se estrechan en velocidad a medida que el resorte se debilita."></svg>
@@ -94,17 +106,36 @@ footer p{margin:8px 0}
 </figure>
 </header>
 
+<section aria-labelledby="notation">
+<div class="eyebrow">Planteamiento del problema</div>
+<h2 id="notation">Definiciones y parámetros</h2>
+<p>Elegimos las unidades de manera que la masa, la rigidez inicial y el desplazamiento inicial sean iguales a uno. Soltamos la masa desde el reposo.</p>
+<dl class="notation">
+<div><dt class="c1">t</dt><dd>Tiempo transcurrido desde que soltamos la masa. El instante inicial corresponde a t = 0.</dd></div>
+<div><dt class="c1">x(t)</dt><dd>Desplazamiento con respecto a la posición de equilibrio x = 0. El signo indica de qué lado del equilibrio se encuentra la masa.</dd></div>
+<div><dt class="c1">ẋ, ẍ</dt><dd>Velocidad y aceleración de la masa, respectivamente. Los puntos indican derivación con respecto a t.</dd></div>
+<div><dt class="c1">k(t)</dt><dd>Rigidez del resorte. La fuerza que éste ejerce sobre la masa es −k(t)x(t). La frecuencia angular instantánea del oscilador es ω(t) = √k(t).</dd></div>
+<div><dt class="c1">ε</dt><dd>Parámetro positivo que fija la escala de tiempo del envejecimiento. Para p fijo, cuanto mayor es ε, menos tarda el resorte en perder una misma fracción de su rigidez.</dd></div>
+<div><dt class="c1">p</dt><dd>Exponente positivo que determina cómo varía la tasa relativa de pérdida de rigidez, −k′(t)/k(t) = εpt<sup>p−1</sup>, para t &gt; 0. Ésta decrece si p &lt; 1, es constante si p = 1 y crece si p &gt; 1.</dd></div>
+</dl>
+<p class="note"><strong>Ejemplo.</strong> Sea τ el tiempo que tarda la rigidez en reducirse a 1/e de su valor inicial. De k(τ) = e<sup>−1</sup> se sigue que τ = ε<sup>−1/p</sup>. Para p = 1 y ε = 0,1 transcurren 10 unidades de tiempo.</p>
+<p><strong>Problema.</strong> Fijado p, determinar para qué valores de ε permanece acotada la solución y cuántas veces pasa la masa por su posición de equilibrio.</p>
+</section>
+
 <section>
 <div class="introRow">
-<div><div class="eyebrow">01 &nbsp; Dispersión</div><h2>¿Cuándo es acotada la solución?</h2>
-<p>La solución satisface <i>x(t) = A + Bt + o(1)</i> cuando t tiende a infinito. Por tanto, es acotada si y sólo si la velocidad límite B se anula. Para las condiciones iniciales dadas esto ocurre únicamente para ciertos valores de ε.</p></div>
-<p>Fijemos p = 1. Seleccionemos, por ejemplo, ε₁ y disminuyamos ligeramente ε. Vale la pena comparar el número de ceros que se observan en la gráfica con el que indica el contador.</p>
+<div><div class="eyebrow">01 &nbsp; Dispersión</div><h2>Soluciones acotadas</h2>
+<p><strong>Proposición 1.</strong> Existen dos constantes A y B tales que, cuando t tiende a infinito,</p>
+<div class="formula">x(t) = A + Bt + o(1), &nbsp; ẋ(t) → B.</div>
+<p>B es la velocidad límite y A la ordenada al origen de la recta asintótica. El término o(1) tiende a cero. En particular, la solución es acotada si y sólo si B = 0, en cuyo caso x(t) tiende a A.</p></div>
+<div><p><strong>Definición.</strong> Llamaremos <em>excepcionales</em> a los valores de ε para los cuales B = 0. Para cada p los enumeramos en orden decreciente, ε₁ &gt; ε₂ &gt; … &gt; ε<sub>n</sub> &gt; …, empezando en n = 1. Denotaremos por N el número de ceros de x en t &gt; 0.</p>
+<p><strong>Ejemplo.</strong> Fijemos p = 1. Seleccionemos ε₁ y disminuyamos ligeramente ε. Comparemos N con el número de ceros visibles en la gráfica.</p></div>
 </div>
 <div class="lab">
 <div>
-<label for="rate">Tasa ε &nbsp;·&nbsp; p = 1 <output id="eps" for="rate"></output></label>
+<label for="rate">Parámetro ε · p = 1 <output id="eps" for="rate"></output></label>
 <input type="range" id="rate" min="0.1" max="1" step="0.000001" value="0.18">
-<div class="micro muted">Tasas excepcionales</div>
+<div class="micro muted">Valores excepcionales</div>
 <div class="buttons" id="roots"></div>
 <dl><div><dt class="c1">Velocidad B</dt><dd id="speed"></dd></div><div><dt class="c3">Cruces N</dt><dd id="count"></dd></div></dl>
 <div id="state" class="small" role="status"></div>
@@ -113,21 +144,21 @@ footer p{margin:8px 0}
 <div class="legend"><span class="c1">━ Posición x(t)</span><span class="c3">● Cruce por cero</span><span class="c2">┄ Recta final</span></div></figure>
 </div>
 <div id="late" class="note"></div>
-<details><summary>La matriz de dispersión y las tasas excepcionales</summary>
+<details><summary>La matriz de dispersión y los valores excepcionales</summary>
 <p>Para el movimiento libre, x − tẋ y ẋ son constantes. En el problema que nos ocupa ambas cantidades tienen límite. La aplicación S que a cada condición inicial le asocia el par de límites (A, B) es lineal y conserva áreas, i.e., det S = 1.</p>
 <p>Sea f la solución que tiende a 1 y cuya derivada tiende a cero. Por la constancia del wronskiano, B = f(0)ẋ(0) − f′(0)x(0). Así, para ε y p fijos, las condiciones iniciales que dan lugar a soluciones acotadas constituyen una recta. A cada lado de ésta la masa escapa en un sentido distinto.</p>
 <p>Volvamos ahora a la condición inicial (1, 0) y hagamos variar ε. Si denotamos por ε<sub>n</sub> los valores para los cuales B se anula, podemos escribir la velocidad límite en términos de esos mismos valores mediante el producto infinito</p>
 <div class="formula">B = −Γ(1 + 1/p) ε<sup>−1/p</sup> ∏<sub>n≥1</sub> [1 − (ε<sub>n</sub>/ε)<sup>2/p</sup>].</div>
-<p>Al aproximarnos a ε<sub>n</sub> por la izquierda, el tiempo del último paso por el equilibrio satisface t<sub>último</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), con K<sub>n</sub> positivo.</p>
+<p>Aquí Γ denota la función gamma de Euler. Al aproximarnos a ε<sub>n</sub> por la izquierda, el tiempo del último paso por el equilibrio satisface t<sub>último</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), donde K<sub>n</sub> es una constante positiva que depende de n y de p. El símbolo ∼ indica que el cociente de ambos miembros tiende a uno.</p>
 </details>
 </section>
 
 <section class="pair reverse">
 <div><div class="eyebrow">02 &nbsp; Renormalización</div><h2>La fase restante</h2>
-<p>En lugar de preguntarnos qué fase ha acumulado el oscilador hasta el tiempo t, consideremos la que le falta por acumular de t a infinito. Al tiempo inicial ésta es</p>
-<div class="formula">Z = ∫₀<sup>∞</sup> e<sup>−εt<sup>p</sup>/2</sup> dt</div>
-<p>Evaluemos Z en cada una de las tasas excepcionales ε<sub>n</sub>. Para apreciar qué tanto difieren los valores obtenidos de π(n + ¼), graficamos la diferencia Δ<sub>n</sub>. Para p = ½ la aproximación es por arriba y para p = 2 por abajo. En ambos casos la convergencia es bastante lenta.</p>
-<details><summary>¿Cómo interviene la ecuación de Bessel?</summary><p>Denotemos por z la fase restante y tomémosla como variable independiente. Para z fijo y positivo, al hacer tender ε a cero obtenemos en el límite Y″ + Y′/z + Y = 0, cuya solución regular normalizada es J₀(z). La expansión que proponemos para p fijo y n grande da</p>
+<p><strong>Definición.</strong> Llamaremos fase restante en el instante t a la integral de la frecuencia angular instantánea desde t hasta infinito. Denotemos por Z su valor inicial, en radianes.</p>
+<div class="formula">z(t) = ∫<sub>t</sub><sup>∞</sup> ω(s) ds, &nbsp; Z = z(0).</div>
+<p>Sea Z<sub>n</sub> el valor de Z correspondiente a ε = ε<sub>n</sub>. Para estudiar la aproximación Z<sub>n</sub> ≈ π(n + ¼) graficamos el error Δ<sub>n</sub> = Z<sub>n</sub> − π(n + ¼). Para p = ½ la aproximación es por arriba y para p = 2 por abajo. En ambos casos la convergencia es lenta.</p>
+<details><summary>Reducción a la ecuación de Bessel</summary><p>Escribamos x(t) = Y(z(t)). Las primas indicarán derivación con respecto a z. Para z fijo y positivo, al hacer tender ε a cero obtenemos en el límite Y″ + Y′/z + Y = 0. Su solución regular normalizada por Y(0) = 1 (z = 0 corresponde al límite t → ∞) es J₀(z), donde J<sub>ν</sub> denota la función de Bessel de primera especie y orden ν. La expansión que proponemos para p fijo y n grande da</p>
 <div class="formula">Δ<sub>n</sub> = −π(1 − 1/p)/(4 ln n) <br>+ o(1/ln n).</div>
 <p>Precisamente en el caso p = 1 se anula el término de orden 1/ln n. En este caso conocemos los Z<sub>n</sub> exactamente, pues son los ceros positivos de J₁.</p></details>
 </div>
@@ -137,10 +168,11 @@ footer p{margin:8px 0}
 </section>
 
 <section class="pair">
-<div><div class="eyebrow">03 &nbsp; Índice de Maslov</div><h2>¿De dónde salió el cero adicional?</h2>
-<p>Si disminuimos ε, cada vez que B cambia de signo la solución adquiere un cero más. En ε<sub>n</sub> todavía no lo contamos. De ahí la desigualdad estricta en la expresión para el número N de ceros positivos de x.</p>
+<div><div class="eyebrow">03 &nbsp; Índice de Maslov</div><h2>Número de ceros de la solución</h2>
+<p><strong>Proposición 2.</strong> Para las condiciones iniciales dadas, el número de ceros positivos de x es uno más que el número de valores excepcionales mayores que ε.</p>
 <div class="formula">N = 1 + #{ n : ε<sub>n</sub> &gt; ε }</div>
-<p>En el plano (x, ẋ) contamos las intersecciones de la trayectoria con el eje de las velocidades. Todas se efectúan en el mismo sentido. El índice de Maslov lleva esta cuenta con signo.</p>
+<p>El símbolo # denota el número de elementos del conjunto. En particular, si ε = ε<sub>n</sub>, se tienen exactamente n ceros. Al disminuir ε ligeramente aparece un cero adicional cuyo tiempo tiende a infinito cuando ε se aproxima a ε<sub>n</sub> por la izquierda.</p>
+<p>En el plano (x, ẋ) cada cero corresponde a una intersección de la trayectoria con el eje de las velocidades. El índice de Maslov cuenta estas intersecciones con signo.</p>
 <details><summary>Convención de signos</summary><p>Tomando Ω(u,v) = det(u,v), la forma de cruce en x = 0 vale −ẋ². Como la posición y la velocidad no pueden anularse simultáneamente, los cruces son transversales y en sentido horario. El índice temporal es, por tanto, −N. En la gráfica incluimos en cada escalón el extremo marcado con un punto lleno y excluimos el marcado con un círculo vacío.</p></details>
 </div>
 <figure><svg id="spectrum" role="img" aria-label="Velocidad de escape y escalera del número de cruces frente a la fase inicial, para p igual a uno"></svg>
@@ -232,7 +264,7 @@ function motion(eps,B,N){
   }
  }
  $('motion').innerHTML=s;
- $('late').textContent=selected>=0?'Para ε = ε'+String.fromCodePoint(8321+selected)+' la posición tiende a un valor finito, aproximadamente '+fmt(end,2)+'. Disminuyamos un poco ε y veamos qué ocurre con el último cero.':visible<N?'La gráfica llega hasta t = '+fmt(T,1)+'. El cero que nos falta ocurre después de ese tiempo. De ahí la diferencia entre las dos cuentas.':'En este caso se alcanzan a ver todos los ceros. Para ver un caso en que esto no sucede, seleccionemos ε₁ y disminuyamos ligeramente ε.';
+ $('late').textContent=selected>=0?'Para ε = ε'+String.fromCodePoint(8321+selected)+' el desplazamiento tiende a un valor finito, aproximadamente '+fmt(end,2)+'. Disminuyamos un poco ε y veamos qué ocurre con el último cero.':visible<N?'La gráfica llega hasta t = '+fmt(T,1)+'. El cero que nos falta ocurre después de ese tiempo. De ahí la diferencia entre las dos cuentas.':'En este caso se alcanzan a ver todos los ceros. Para ver un caso en que esto no sucede, seleccionemos ε₁ y disminuyamos ligeramente ε.';
 }
 function shift(){
  const W=frame('shift',250),X=n=>52+(W-72)*Math.log(n)/Math.log(80),Y=v=>94-450*v;
