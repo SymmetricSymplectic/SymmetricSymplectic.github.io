@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>El resorte que envejece · Póster interactivo — FelixNet</title>
-<meta name="description" content="Un resorte cada vez más débil puede lanzar la masa en dos direcciones. Explora las tasas excepcionales, la renormalización y el índice de Maslov.">
+<meta name="description" content="¿Cuántas veces pasa la masa por su posición de equilibrio? Una nota sobre el problema del resorte que envejece, su espectro y el índice de Maslov.">
 <link rel="icon" href="../resources/hannya.ico">
 <style>
 *{box-sizing:border-box}
@@ -84,7 +84,7 @@ footer p{margin:8px 0}
 <div>
 <div class="eyebrow">Dinámica · Póster de investigación</div>
 <h1>El resorte <br>que <em class="c1">envejece</em></h1>
-<p>Soltamos una masa desde el reposo. El resorte pierde rigidez y la masa deja de oscilar. ¿Qué decide hacia dónde escapa?</p>
+<p>Consideremos una masa sujeta a un resorte cuya rigidez disminuye con el tiempo. La desplazamos de su posición de equilibrio y la soltamos. Una vez que deja de oscilar, ¿necesariamente se va al infinito?</p>
 <div class="formula">ẍ + e<sup>−εt<sup>p</sup></sup> x = 0</div>
 <div class="muted small">x(0) = 1 &nbsp; · &nbsp; ẋ(0) = 0 &nbsp; · &nbsp; ε, p &gt; 0</div>
 </div>
@@ -96,9 +96,9 @@ footer p{margin:8px 0}
 
 <section>
 <div class="introRow">
-<div><div class="eyebrow">01 &nbsp; Dispersión</div><h2>Dos escapes y una frontera</h2>
-<p>A la larga, la trayectoria se parece a una recta, <i>x(t) ≈ A + Bt</i>. El signo de <i>B</i> decide la dirección del escape.</p></div>
-<p>Solo para ciertas tasas ε<sub>n</sub> la velocidad final se anula y la masa queda a una distancia finita. Elige una de ellas y mueve el control a ambos lados.</p>
+<div><div class="eyebrow">01 &nbsp; Dispersión</div><h2>¿Cuándo es acotada la solución?</h2>
+<p>La solución satisface <i>x(t) = A + Bt + o(1)</i> cuando t tiende a infinito. Por tanto, es acotada si y sólo si la velocidad límite B se anula. Para las condiciones iniciales dadas esto ocurre únicamente para ciertos valores de ε.</p></div>
+<p>Fijemos p = 1. Seleccionemos, por ejemplo, ε₁ y disminuyamos ligeramente ε. Vale la pena comparar el número de ceros que se observan en la gráfica con el que indica el contador.</p>
 </div>
 <div class="lab">
 <div>
@@ -113,22 +113,23 @@ footer p{margin:8px 0}
 <div class="legend"><span class="c1">━ Posición x(t)</span><span class="c3">● Cruce por cero</span><span class="c2">┄ Recta final</span></div></figure>
 </div>
 <div id="late" class="note"></div>
-<details><summary>¿Dónde aparece la geometría simpléctica?</summary>
-<p>El cambio (x, ẋ) ↦ (x − tẋ, ẋ) descuenta el movimiento libre y conserva áreas. Su límite define una matriz de dispersión S que lleva los datos iniciales a (A, B), con det S = 1. Si f es la solución que tiende a 1 con velocidad nula, entonces B = f(0)ẋ(0) − f′(0)x(0). La recta B = 0 divide el plano de condiciones iniciales en dos regiones de escape.</p>
-<p>Para la salida desde el reposo, el espectro determina la velocidad mediante el producto infinito</p>
+<details><summary>La matriz de dispersión y las tasas excepcionales</summary>
+<p>Para el movimiento libre, x − tẋ y ẋ son constantes. En el problema que nos ocupa ambas cantidades tienen límite. La aplicación S que a cada condición inicial le asocia el par de límites (A, B) es lineal y conserva áreas, i.e., det S = 1.</p>
+<p>Sea f la solución que tiende a 1 y cuya derivada tiende a cero. Por la constancia del wronskiano, B = f(0)ẋ(0) − f′(0)x(0). Así, para ε y p fijos, las condiciones iniciales que dan lugar a soluciones acotadas constituyen una recta. A cada lado de ésta la masa escapa en un sentido distinto.</p>
+<p>Volvamos ahora a la condición inicial (1, 0) y hagamos variar ε. Si denotamos por ε<sub>n</sub> los valores para los cuales B se anula, podemos escribir la velocidad límite en términos de esos mismos valores mediante el producto infinito</p>
 <div class="formula">B = −Γ(1 + 1/p) ε<sup>−1/p</sup> ∏<sub>n≥1</sub> [1 − (ε<sub>n</sub>/ε)<sup>2/p</sup>].</div>
-<p>Al acercarnos a ε<sub>n</sub> desde abajo, el último cruce se retrasa según t<sub>último</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), con K<sub>n</sub> positivo.</p>
+<p>Al aproximarnos a ε<sub>n</sub> por la izquierda, el tiempo del último paso por el equilibrio satisface t<sub>último</sub> ∼ K<sub>n</sub>/(ε<sub>n</sub> − ε), con K<sub>n</sub> positivo.</p>
 </details>
 </section>
 
 <section class="pair reverse">
-<div><div class="eyebrow">02 &nbsp; Renormalización</div><h2>Un reloj que cuenta lo que falta</h2>
-<p>Medimos el tiempo por la fase que aún puede acumular el resorte. Al soltar la masa quedan Z radianes.</p>
+<div><div class="eyebrow">02 &nbsp; Renormalización</div><h2>La fase restante</h2>
+<p>En lugar de preguntarnos qué fase ha acumulado el oscilador hasta el tiempo t, consideremos la que le falta por acumular de t a infinito. Al tiempo inicial ésta es</p>
 <div class="formula">Z = ∫₀<sup>∞</sup> e<sup>−εt<sup>p</sup>/2</sup> dt</div>
-<p>Para tasas excepcionales, Z<sub>n</sub> se acerca a π(n + ¼). La gráfica muestra la pequeña diferencia Δ<sub>n</sub>. Su signo cambia y la convergencia puede ser muy lenta.</p>
-<details><summary>La corrección de Bessel</summary><p>Cuando ε disminuye, la ecuación en la fase restante z se aproxima, para z fijo y positivo, a Y″ + Y′/z + Y = 0. La solución regular normalizada es J₀(z). Para p fijo y n grande, nuestra expansión predice</p>
+<p>Evaluemos Z en cada una de las tasas excepcionales ε<sub>n</sub>. Para apreciar qué tanto difieren los valores obtenidos de π(n + ¼), graficamos la diferencia Δ<sub>n</sub>. Para p = ½ la aproximación es por arriba y para p = 2 por abajo. En ambos casos la convergencia es bastante lenta.</p>
+<details><summary>¿Cómo interviene la ecuación de Bessel?</summary><p>Denotemos por z la fase restante y tomémosla como variable independiente. Para z fijo y positivo, al hacer tender ε a cero obtenemos en el límite Y″ + Y′/z + Y = 0, cuya solución regular normalizada es J₀(z). La expansión que proponemos para p fijo y n grande da</p>
 <div class="formula">Δ<sub>n</sub> = −π(1 − 1/p)/(4 ln n) <br>+ o(1/ln n).</div>
-<p>En p = 1 desaparece este término. Los valores exactos de Z<sub>n</sub> son los ceros positivos de J₁.</p></details>
+<p>Precisamente en el caso p = 1 se anula el término de orden 1/ln n. En este caso conocemos los Z<sub>n</sub> exactamente, pues son los ceros positivos de J₁.</p></details>
 </div>
 <figure><svg id="shift" role="img" aria-label="Desviación de fase para cinco índices. Positiva con p igual a un medio y negativa con p igual a uno o dos."></svg>
 <div class="legend"><span class="c1">● p = ½</span><span class="c2">■ p = 1</span><span class="c3">◆ p = 2</span></div>
@@ -136,11 +137,11 @@ footer p{margin:8px 0}
 </section>
 
 <section class="pair">
-<div><div class="eyebrow">03 &nbsp; Índice de Maslov</div><h2>Un cruce llega desde el infinito</h2>
-<p>Al disminuir ε, cada cambio de signo de B añade un cruce por el equilibrio. En el valor excepcional, el nuevo cruce todavía está en el infinito.</p>
+<div><div class="eyebrow">03 &nbsp; Índice de Maslov</div><h2>¿De dónde salió el cero adicional?</h2>
+<p>Si disminuimos ε, cada vez que B cambia de signo la solución adquiere un cero más. En ε<sub>n</sub> todavía no lo contamos. De ahí la desigualdad estricta en la expresión para el número N de ceros positivos de x.</p>
 <div class="formula">N = 1 + #{ n : ε<sub>n</sub> &gt; ε }</div>
-<p>Cada cruce de la recta vertical en el plano (x, ẋ) cuenta una vez. El índice de Maslov registra estos encuentros con orientación.</p>
-<details><summary>Cómo se fija el signo</summary><p>Con Ω(u,v) = det(u,v), la forma de cruce en x = 0 vale −ẋ². Todas las intersecciones son transversales y en sentido horario. El índice temporal es −N. En la gráfica, el punto lleno pertenece al escalón y el hueco queda excluido.</p></details>
+<p>En el plano (x, ẋ) contamos las intersecciones de la trayectoria con el eje de las velocidades. Todas se efectúan en el mismo sentido. El índice de Maslov lleva esta cuenta con signo.</p>
+<details><summary>Convención de signos</summary><p>Tomando Ω(u,v) = det(u,v), la forma de cruce en x = 0 vale −ẋ². Como la posición y la velocidad no pueden anularse simultáneamente, los cruces son transversales y en sentido horario. El índice temporal es, por tanto, −N. En la gráfica incluimos en cada escalón el extremo marcado con un punto lleno y excluimos el marcado con un círculo vacío.</p></details>
 </div>
 <figure><svg id="spectrum" role="img" aria-label="Velocidad de escape y escalera del número de cruces frente a la fase inicial, para p igual a uno"></svg>
 <div class="legend"><span class="c1">━ B = −J₁(Z)</span><span class="c3">━ N</span><span>┆ Selección</span></div>
@@ -150,8 +151,8 @@ footer p{margin:8px 0}
 </section>
 <footer>
 <div class="eyebrow">Método y referencias</div>
-<p>Resultados de trabajo, sujetos a revisión. El experimento usa Runge–Kutta de cuarto orden y la solución de Bessel para p = 1. La gráfica de Δₙ une muestras obtenidas por integración hacia atrás desde la región de rigidez despreciable. Las líneas entre muestras orientan la lectura.</p>
-<p>Problema propuesto por <a href="https://x.com/stevenstrogatz">Steven Strogatz</a> a partir de <a href="https://doi.org/10.3934/dcds.2025102">Krisner y Troy, DCDS 46 (2026)</a>. Métodos de V. I. Arnold, <i>Ordinary Differential Equations</i>, §27, y <i>Geometrical Methods in the Theory of Ordinary Differential Equations</i>, §§16–17. <a href="https://dlmf.nist.gov/10.21">Ceros de Bessel</a>.</p>
+<p>Estos resultados son preliminares y están sujetos a revisión. Para p = 1 calculamos la trayectoria por el método de Runge–Kutta de cuarto orden y la velocidad límite mediante la solución en términos de funciones de Bessel. Para obtener los puntos de la gráfica de Δₙ integramos hacia atrás a partir de un tiempo en que la rigidez es ya despreciable. Los segmentos que unen los puntos se incluyen únicamente para facilitar la lectura.</p>
+<p>El problema fue planteado por <a href="https://x.com/stevenstrogatz">Steven Strogatz</a> a propósito del artículo de <a href="https://doi.org/10.3934/dcds.2025102">Krisner y Troy, DCDS 46 (2026)</a>. Para los métodos geométricos véase V. I. Arnold, <i>Ordinary Differential Equations</i>, §27, y <i>Geometrical Methods in the Theory of Ordinary Differential Equations</i>, §§16–17. <a href="https://dlmf.nist.gov/10.21">Ceros de Bessel</a>.</p>
 <a href="../proyectos.html#demos">← Volver a Proyectos</a>
 </footer>
 </main>
@@ -231,7 +232,7 @@ function motion(eps,B,N){
   }
  }
  $('motion').innerHTML=s;
- $('late').textContent=selected>=0?'En ε'+String.fromCodePoint(8321+selected)+' la masa se aproxima a x ≈ '+fmt(end,2)+'. Si reduces un poco ε, aparecerá otro cruce muy tardío.':visible<N?'La ventana termina en t = '+fmt(T,1)+'. El último cruce ocurre después. El contador incluye todos los cruces, incluso los que quedan fuera de la gráfica.':'Se ven todos los cruces. Prueba ε₁ y disminuye ligeramente la tasa para que el próximo cruce quede fuera de la ventana.';
+ $('late').textContent=selected>=0?'Para ε = ε'+String.fromCodePoint(8321+selected)+' la posición tiende a un valor finito, aproximadamente '+fmt(end,2)+'. Disminuyamos un poco ε y veamos qué ocurre con el último cero.':visible<N?'La gráfica llega hasta t = '+fmt(T,1)+'. El cero que nos falta ocurre después de ese tiempo. De ahí la diferencia entre las dos cuentas.':'En este caso se alcanzan a ver todos los ceros. Para ver un caso en que esto no sucede, seleccionemos ε₁ y disminuyamos ligeramente ε.';
 }
 function shift(){
  const W=frame('shift',250),X=n=>52+(W-72)*Math.log(n)/Math.log(80),Y=v=>94-450*v;
