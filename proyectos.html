@@ -154,8 +154,9 @@
             </ul>
 
             <h2>Notas</h2>
-            <h3 id="girsanov">El teorema de Girsanov en Lean 4</h3>
-            <p>A partir de MathFin, formalizamos la corrección de deriva de Girsanov para integrales brownianas en un horizonte finito. Bajo la condición de Novikov, demostramos que la integral corregida es una martingala local bajo la nueva medida. Basta que el integrando sea predecible y tenga energía finita casi seguramente, incluso si la esperanza de esa energía es infinita.</p>
+            <h3 id="girsanov">El cambio de medida de Girsanov en Lean 4</h3>
+            <p>Bajo la condición de Novikov, demostramos que la densidad del cambio de medida es una martingala. Esto garantiza que la probabilidad de un evento conocido en el tiempo <i>s</i> es la misma si calculamos la densidad en <i>s</i> o en un tiempo posterior. MathFinLib incorporó la demostración y un ejemplo de pago binario el 31 de diciembre de 2026 (UTC) en el <a href="https://github.com/formal-applied-math/mathfinlib/pull/1499">PR #1499</a> (<a href="https://github.com/formal-applied-math/mathfinlib/commit/cde6db37bb87351cec7d1690e3c30a10ad5b1d35">commit <code>cde6db37</code></a>).</p>
+            <p>En un trabajo aparte formalizamos la corrección de deriva de Girsanov para integrales brownianas en un horizonte finito. Bajo la condición de Novikov, la integral corregida es una martingala local bajo la nueva medida. Basta que el integrando sea predecible y tenga energía finita casi seguramente, incluso si la esperanza de esa energía es infinita.</p>
         </div>
     </main>
 
