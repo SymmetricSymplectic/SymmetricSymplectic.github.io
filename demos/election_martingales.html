@@ -402,22 +402,48 @@ sub,sup{line-height:0;font-size:.72em}
 <section id="mexico-2018">
 <div class="eyebrow">04 &nbsp; Primera prueba</div>
 <h2>2018: el cruce ya estaba ahí</h2>
-<p>Antes del caso principal, la misma auditoría sobre la elección presidencial de 2018. La tabla reproduce las probabilidades ya calculadas para esos hitos —lectura ingenua con σ = 0.20, Taleb con σ<sub>T</sub> = 0.40 y el motor EKR— y no se recalcula con los controles de 2024: es una tabla fija de auditoría, no del laboratorio.</p>
+<p>Antes del caso principal, la misma auditoría sobre la elección presidencial de 2018. Los parámetros son los de la calibración —los controles de §01 y §02— y el único que cambia es el ancla: en 2018 no había un presidente saliente cuya aprobación fijara θ, así que θ = 60%, la media de <em>Y</em> durante la campaña. La tabla se recalcula con los controles; con la calibración, diciembre lee ingenua 89.1%, Taleb 73.8% y EKR 84.4%.</p>
+<fieldset class="panel">
+<legend>Laboratorio 2018</legend>
+<div class="control">
+<label for="y18">Voto de dos partidos, <em>Y</em> <output id="y18Out" for="y18">60.0%</output></label>
+<input id="y18" type="range" min="35" max="75" step="0.1" value="60.0">
+<small class="hint">López Obrador contra Anaya, excluyendo a Meade. El umbral es <em>K</em> = 50% de ese duelo.</small>
+</div>
+<div class="control">
+<label for="months18">Tiempo hasta la elección, τ <output id="months18Out" for="months18">6.5 meses</output></label>
+<input id="months18" type="range" min="0" max="12" step="0.01" value="6.48">
+<small class="hint">Se convierte a años: τ = meses / 12. Diciembre de 2017 es τ = 0.54.</small>
+</div>
+<div class="control">
+<label for="theta18">Equilibrio estructural, θ <output id="theta18Out" for="theta18">60.0%</output></label>
+<input id="theta18" type="range" min="50" max="75" step="0.1" value="60">
+<small class="hint">Media de <em>Y</em> en la campaña. El ancla de 2024 (66%, aprobación) no se transfiere: pruébalo.</small>
+</div>
+</fieldset>
+<div class="toolbar" role="group" aria-label="Hitos de la campaña de 2018">
+<button type="button" data-preset18="dic17">Diciembre 2017</button>
+<button type="button" data-preset18="mar18">Marzo 2018</button>
+<button type="button" data-preset18="may18">Mayo 2018</button>
+<button type="button" data-preset18="cierre18">Cierre de casillas</button>
+</div>
+<div class="stats">
+<div class="card"><strong id="statT18">—</strong><span>Taleb · probabilidad de victoria</span></div>
+<div class="card"><strong id="statE18">—</strong><span>EKR · probabilidad de victoria</span></div>
+<div class="card"><strong id="statN18">—</strong><span>Ingenua (σ = 0.20) · sin riesgo de cola</span></div>
+<div class="card"><strong id="statGap18">—</strong><span>Brecha Taleb − EKR</span></div>
+</div>
+<p id="status18" class="status-line" role="status"></p>
 <div class="scroll panel">
 <table class="mexico">
 <caption class="sr-only">Probabilidades por hito de la campaña de México 2018</caption>
-<thead><tr><th scope="col">Hito</th><th scope="col"><em>Y</em></th><th scope="col">Ingenua (σ = 0.20)</th><th scope="col">Taleb</th><th scope="col">EKR</th><th scope="col">Brecha Taleb − EKR</th></tr></thead>
-<tbody>
-<tr><td>Diciembre 2017</td><td data-label="Y">60.0%</td><td data-label="Ingenua (σ = 0.20)">89.2%</td><td data-label="Taleb" class="c1">73.8%</td><td data-label="EKR" class="c2">84.4%</td><td data-label="Brecha Taleb − EKR">−10.6 pp</td></tr>
-<tr><td>Marzo 2018</td><td data-label="Y">57.9%</td><td data-label="Ingenua (σ = 0.20)">90.3%</td><td data-label="Taleb" class="c1">74.6%</td><td data-label="EKR" class="c2">82.2%</td><td data-label="Brecha Taleb − EKR">−7.6 pp</td></tr>
-<tr><td>Mayo 2018</td><td data-label="Y">64.7%</td><td data-label="Ingenua (σ = 0.20)">100%</td><td data-label="Taleb" class="c1">98.4%</td><td data-label="EKR" class="c2">94.1%</td><td data-label="Brecha Taleb − EKR">+4.2 pp</td></tr>
-<tr><td>Cierre de casillas</td><td data-label="Y">64.9%</td><td data-label="Ingenua (σ = 0.20)">100%</td><td data-label="Taleb" class="c1">100%</td><td data-label="EKR" class="c2">96.5%</td><td data-label="Brecha Taleb − EKR">+3.5 pp</td></tr>
-</tbody>
+<thead><tr><th scope="col">Hito</th><th scope="col" class="lower">τ (años)</th><th scope="col"><em>Y</em></th><th scope="col">Ingenua (σ = 0.20)</th><th scope="col">Taleb</th><th scope="col">EKR</th><th scope="col">Brecha Taleb − EKR</th></tr></thead>
+<tbody id="mexico2018Body"></tbody>
 </table>
 </div>
 <p class="small">La brecha se calcula sin redondear; por eso puede diferir en una décima de la resta de las cifras mostradas.</p>
-<p>La lectura ingenua casi no dudó nunca: con σ = 0.20, una ventaja como la de diciembre de 2017 ya valía 89.2%. Taleb, en cambio, descontó el calendario y se quedó en 73.8%; EKR, sostenido por el ancla de fundamentos pero con el techo de σ<sub>bias</sub>, marcó 84.4%. La brecha Taleb − EKR recorrió −10.6, −7.6, +4.2 y +3.5 puntos: el cruce ocurrió entre marzo y mayo, cuando el descuento por calendario de Taleb se apagó más rápido que el techo por sesgo de EKR. El patrón de signos se mantiene para σ<sub>T</sub> entre 0.30 y 0.50, así que el cruce no es un artefacto de la calibración puntual.</p>
-<p><strong>Ejemplo.</strong> Compara diciembre y mayo. En diciembre el orden es ingenua &gt; EKR &gt; Taleb; en mayo es ingenua &gt; Taleb &gt; EKR. Ningún modelo cambió de opinión sobre quién iba arriba: cambió qué incertidumbre dominaba. Lejos de la elección domina el calendario; cerca, domina el sesgo que sólo el conteo revela.</p>
+<p>La lectura ingenua casi no dudó nunca: con σ = 0.20, una ventaja como la de diciembre de 2017 ya valía 89.1%. Taleb, en cambio, descontó el calendario y se quedó en 73.8%; EKR, sostenido por el ancla de fundamentos pero con el techo de σ<sub>bias</sub>, marcó 84.4%. La brecha Taleb − EKR recorrió −10.7, −7.7, +4.2 y +3.6 puntos: el cruce ocurrió entre marzo y mayo, cuando el descuento por calendario de Taleb se apagó más rápido que el techo por sesgo de EKR. El patrón de signos se mantiene para σ<sub>T</sub> entre 0.30 y 0.50, así que el cruce no es un artefacto de la calibración puntual.</p>
+<p><strong>Ejemplo.</strong> Deja el laboratorio en diciembre de 2017 y mueve θ de 60% a 66%, el ancla de 2024. EKR salta de 84.4% a 92.4% sin que ninguna encuesta cambie: el ancla es un supuesto sobre fundamentos, no un dato, y entre elecciones es el único parámetro que se mueve. Compara también diciembre y mayo con θ = 60%: en diciembre el orden es ingenua &gt; EKR &gt; Taleb; en mayo es ingenua &gt; Taleb &gt; EKR. Ningún modelo cambió de opinión sobre quién iba arriba: cambió qué incertidumbre dominaba. Lejos de la elección domina el calendario; cerca, domina el sesgo que sólo el conteo revela.</p>
 <div class="note">
 <p><strong>Qué no prueba esta prueba.</strong> Una elección es una sola realización: que el ganador haya ganado no valida la dinámica de ningún modelo. Lo que 2018 muestra es la estructura —el orden de los modelos y el cruce— que 2024 repetirá.</p>
 </div>
@@ -505,7 +531,7 @@ sub,sup{line-height:0;font-size:.72em}
 
 <footer>
 <div class="eyebrow">Método y referencias</div>
-<p>Las probabilidades se calculan con las fórmulas cerradas de las Proposiciones 1 y 2 y de §02; las trayectorias se simulan con las transiciones gaussianas exactas de cada proceso, con una semilla fija para que las comparaciones sean reproducibles («Otra muestra» cambia la semilla). La lectura ingenua es la Proposición 1 con σ = 0.20 y la regla del escalón es su límite τ → 0. Los hitos de 2024 se recalculan con los controles; la tabla de 2018 es fija. Las cifras intermedias de 2024 son un escenario didáctico, no una serie oficial, y las tablas originales de la conversación redondean: aquí todo se recalcula con las fórmulas y los supuestos se muestran en los controles.</p>
+<p>Las probabilidades se calculan con las fórmulas cerradas de las Proposiciones 1 y 2 y de §02; las trayectorias se simulan con las transiciones gaussianas exactas de cada proceso, con una semilla fija para que las comparaciones sean reproducibles («Otra muestra» cambia la semilla). La lectura ingenua es la Proposición 1 con σ = 0.20 y la regla del escalón es su límite τ → 0. Los hitos de 2018 y 2024 se recalculan con los controles; en 2018 el ancla es θ = 60% y los demás parámetros son los de §01 y §02. Las cifras intermedias de 2024 son un escenario didáctico, no una serie oficial, y las tablas originales de la conversación redondean: aquí todo se recalcula con las fórmulas y los supuestos se muestran en los controles.</p>
 <ul class="source-list">
 <li>Nassim Nicholas Taleb, <em>Election Predictions as Martingales: An Arbitrage Approach</em>, arXiv:1703.06351. <a href="https://arxiv.org/abs/1703.06351">arxiv.org/abs/1703.06351</a></li>
 <li>Aubrey Clayton, <em>Election predictions are arbitrage-free: response to Taleb</em>, arXiv:1907.01576. <a href="https://arxiv.org/abs/1907.01576">arxiv.org/abs/1907.01576</a></li>
@@ -580,10 +606,23 @@ const MEXICO = [
 ];
 let selectedMilestone = 0;
 let pathSeed = 20240602;
+const MEXICO2018 = [
+  { label: 'Dic 2017', tau: 0.54, y: 0.600 },
+  { label: 'Mar 2018', tau: 0.30, y: 0.579 },
+  { label: 'May 2018', tau: 0.10, y: 0.647 },
+  { label: 'Cierre de casillas', tau: 0.00, y: 0.649 }
+];
+const DEFAULTS18 = { y: 60.0, months: 6.48, theta: 60 };
+const PRESETS18 = {
+  dic17:   { y: 60.0, months: 6.48 },
+  mar18:   { y: 57.9, months: 3.6 },
+  may18:   { y: 64.7, months: 1.2 },
+  cierre18:{ y: 64.9, months: 0 }
+};
 
 const pct = (x, d = 1) => (100 * x).toFixed(d) + '%';
 const signed = (x, d = 1) => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(d) + ' pp';
-const fmtTime = (m) => m === 0 ? '0 meses' : (m < 1 ? Math.round(m * 30) + ' días' : (m === 1 ? '1 mes' : m + ' meses'));
+const fmtTime = (m) => m === 0 ? '0 meses' : (m < 1 ? Math.round(m * 30) + ' días' : (Math.round(m * 10) / 10).toFixed(1).replace(/\.0$/, '') + (Math.round(m * 10) / 10 === 1 ? ' mes' : ' meses'));
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
 function readParams() {
@@ -918,6 +957,24 @@ function renderMexico(p) {
     `;
   }
 }
+function renderMexico2018(p) {
+  const tbody = $('mexico2018Body');
+  if (!tbody) return;
+  tbody.innerHTML = MEXICO2018.map((pt) => {
+    const bt = talebB(pt.y, p.sigmaT, pt.tau);
+    const be = ekrB(pt.y, pt.tau, p);
+    const bn = talebB(pt.y, 0.20, pt.tau);
+    return `<tr>
+      <td>${pt.label}</td>
+      <td data-label="τ">${pt.tau.toFixed(2)}</td>
+      <td data-label="Y">${pct(pt.y)}</td>
+      <td data-label="Ingenua (σ = 0.20)">${pct(bn)}</td>
+      <td data-label="Taleb" class="c1">${pct(bt)}</td>
+      <td data-label="EKR" class="c2">${pct(be)}</td>
+      <td data-label="Brecha Taleb − EKR">${signed((bt - be) * 100)}</td>
+    </tr>`;
+  }).join('');
+}
 function drawMexicoChart(p) {
   const canvas = $('mexicoChart');
   const narrow = canvas && canvas.clientWidth < 420;
@@ -1030,6 +1087,25 @@ function update() {
   renderClockTable(p);
   renderMexico(p);
   drawMexicoChart(p);
+
+  // Laboratorio 2018: mismos parámetros, ancla propia
+  const y18 = clamp(+$('y18').value / 100, 0.001, 0.999);
+  const months18 = +$('months18').value;
+  const theta18 = clamp(+$('theta18').value / 100, 0.001, 0.999);
+  const tau18 = months18 / 12;
+  const p18 = { ...p, theta: theta18 };
+  const bT18 = talebB(y18, p.sigmaT, tau18);
+  const bE18 = ekrB(y18, tau18, p18);
+  const bN18 = talebB(y18, 0.20, tau18);
+  $('y18Out').textContent = pct(y18);
+  $('months18Out').textContent = fmtTime(months18);
+  $('theta18Out').textContent = pct(theta18);
+  $('statT18').textContent = pct(bT18);
+  $('statE18').textContent = pct(bE18);
+  $('statN18').textContent = pct(bN18);
+  $('statGap18').textContent = signed((bT18 - bE18) * 100);
+  $('status18').textContent = `Con Y = ${pct(y18)}, ${fmtTime(months18)} por delante y θ = ${pct(theta18)}, Taleb asigna ${pct(bT18)}, EKR ${pct(bE18)} y la lectura ingenua ${pct(bN18)}. La brecha Taleb − EKR es de ${signed((bT18 - bE18) * 100)}.`;
+  renderMexico2018(p18);
 }
 
 /* ---------- Controles ---------- */
@@ -1038,7 +1114,7 @@ function scheduleUpdate() {
   if (rafId) return;
   rafId = requestAnimationFrame(() => { rafId = 0; update(); });
 }
-for (const id of ['y', 'months', 'sigmaT', 'kappa', 'theta', 'sigmaC', 'sigmaBias']) {
+for (const id of ['y', 'months', 'sigmaT', 'kappa', 'theta', 'sigmaC', 'sigmaBias', 'y18', 'months18', 'theta18']) {
   $(id).addEventListener('input', scheduleUpdate);
 }
 for (const btn of document.querySelectorAll('[data-preset]')) {
@@ -1050,6 +1126,15 @@ for (const btn of document.querySelectorAll('[data-preset]')) {
     update();
   });
 }
+for (const btn of document.querySelectorAll('[data-preset18]')) {
+  btn.addEventListener('click', () => {
+    const preset = PRESETS18[btn.dataset.preset18];
+    if (!preset) return;
+    $('y18').value = preset.y;
+    $('months18').value = preset.months;
+    update();
+  });
+}
 $('reset').addEventListener('click', () => {
   $('y').value = DEFAULTS.y;
   $('months').value = DEFAULTS.months;
@@ -1058,6 +1143,9 @@ $('reset').addEventListener('click', () => {
   $('theta').value = DEFAULTS.theta;
   $('sigmaC').value = DEFAULTS.sigmaC;
   $('sigmaBias').value = DEFAULTS.sigmaBias;
+  $('y18').value = DEFAULTS18.y;
+  $('months18').value = DEFAULTS18.months;
+  $('theta18').value = DEFAULTS18.theta;
   selectedMilestone = 0;
   for (const b of document.querySelectorAll('[data-milestone]')) b.setAttribute('aria-pressed', String(b.dataset.milestone === '0'));
   update();
